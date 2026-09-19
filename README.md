@@ -5,11 +5,14 @@ Minimal Astro portfolio for applied AI, backend, and full-stack positioning.
 ## Commands
 
 ```bash
-npm run dev
-npm run build
+npm run dev     # local preview
+npm run build   # typecheck + production build
 ```
 
-Local dev runs at `http://127.0.0.1:4321/`.
+Local preview runs at `http://localhost:4321/`.
+
+> Note: `npm run preview` is not supported with the Vercel adapter — use
+> `npm run dev` for local preview instead.
 
 ## Content
 
