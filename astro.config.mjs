@@ -7,5 +7,5 @@ export default defineConfig({
   site: "https://www.byanujpatel.online",
   output: "static",
   adapter: vercel(),
-  integrations: [mdx(), sitemap()],
+  integrations: [mdx(), sitemap({ filter: (page) => !page.includes("/go/") })],
 });
