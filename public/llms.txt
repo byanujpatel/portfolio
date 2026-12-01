@@ -2,8 +2,8 @@
 
 > Anuj Patel is an AI engineer and developer advocate who builds real-time voice AI agents, AI agents and RAG systems, ships client prototypes in 2–3 days, and publishes open-source builds and breakdowns. Open to remote roles with global teams.
 
-Portfolio: https://byanujpatel.online
-Full details: https://byanujpatel.online/llms-full.txt
+Portfolio: https://www.byanujpatel.online
+Full details: https://www.byanujpatel.online/llms-full.txt
 
 ## Roles he fits
 - Developer Advocate / DevRel
@@ -16,9 +16,9 @@ Full details: https://byanujpatel.online/llms-full.txt
 - OCR + LLM healthcare extraction at 95%+ accuracy.
 
 ## Projects (demo + public code)
-- [Vani](https://byanujpatel.online/projects/vani/): real-time multilingual voice tutor (LiveKit, Sarvam AI).
-- [Smriti](https://byanujpatel.online/projects/smriti/): voice-first health memory for seniors with dated, cited answers (Groq Whisper, Llama 3.3, Supermemory).
-- [Awaaz](https://byanujpatel.online/projects/awaaz/): anonymous voice reports sent encrypted over Logos Messaging.
+- [Vani](https://www.byanujpatel.online/projects/vani/): real-time multilingual voice tutor (LiveKit, Sarvam AI).
+- [Smriti](https://www.byanujpatel.online/projects/smriti/): voice-first health memory for seniors with dated, cited answers (Groq Whisper, Llama 3.3, Supermemory).
+- [Awaaz](https://www.byanujpatel.online/projects/awaaz/): anonymous voice reports sent encrypted over Logos Messaging.
 
 ## Contact
 - Book a 15-minute call: https://cal.com/anuj-patel-xhrcwq/intro-call

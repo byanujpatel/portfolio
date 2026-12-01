@@ -1,7 +1,7 @@
 // Single source of content for the site. Wording follows ../KNOWLEDGE-BASE.md.
 
 export const site = {
-  url: "https://byanujpatel.online",
+  url: "https://www.byanujpatel.online",
   name: "Anuj Patel",
   role: "AI Engineer & Developer Advocate",
   availability: "Open to remote roles · Works globally",
