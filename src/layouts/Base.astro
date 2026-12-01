@@ -1,0 +1,142 @@
+---
+import "../styles/site.css";
+import { site, socials, now } from "../data/site";
+
+interface Props {
+  title: string;
+  description: string;
+  path?: string;
+  schema?: Record<string, unknown>;
+  ogType?: string;
+}
+
+const { title, description, path = "/", schema, ogType = "website" } = Astro.props;
+const canonical = new URL(path, site.url).toString();
+const ogImage = `${site.url}/og-image.png`;
+const isHome = path === "/";
+const nav = [
+  { label: "Story", href: "/#story" },
+  { label: "Work", href: "/#work" },
+  { label: "Now", href: "/#now" },
+  { label: "Hire me", href: "/#faq" },
+  { label: "Coffee", href: "/#coffee" },
+];
+---
+
+<!doctype html>
+<html lang="en" data-now-updated={now.updated}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={site.name} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#f3eee4" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" />
+    <meta name="google-site-verification" content="l4kqyExiNKJyqOllK04zRTyC_zlqxPWtiZ96hEyyD9Q" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@byanujpatel" />
+    <meta name="twitter:creator" content="@byanujpatel" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/" aria-label={`${site.name}, home`}>
+          <span class="mark" aria-hidden="true">a</span>
+          <span>{site.name}</span>
+        </a>
+        <nav class="nav" aria-label="Main">
+          {nav.map((item) => <a href={isHome ? item.href.slice(1) : item.href}>{item.label}</a>)}
+        </nav>
+        <a class="btn btn-ink btn-sm" href={site.bookingUrl} target="_blank" rel="noopener">Book a call</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <span class="sig">Made with chai, code and mountain air.</span>
+        <span>
+          {socials.map((s, i) => (
+            <>
+              {i > 0 && " · "}
+              <a href={s.href} target="_blank" rel="noopener me">{s.label}</a>
+            </>
+          ))}
+          {" · "}<a href={site.coffeeUrl} target="_blank" rel="noopener">☕ Buy me a coffee</a>
+        </span>
+        <span>© {new Date().getFullYear()} {site.name}</span>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+      <span id="toast-text"></span>
+      <button type="button" id="toast-close" aria-label="Dismiss">×</button>
+    </div>
+
+    <script>
+      const header = document.querySelector(".site-header");
+      const onScroll = () => header?.classList.toggle("scrolled", window.scrollY > 8);
+      onScroll();
+      window.addEventListener("scroll", onScroll, { passive: true });
+
+      // Returning visitors: a small "welcome back" note, plus what's new since last time.
+      try {
+        const NOW_UPDATED = document.documentElement.dataset.nowUpdated || "";
+        const last = localStorage.getItem("ap:lastVisit");
+        const visits = Number(localStorage.getItem("ap:visits") || "0") + 1;
+        localStorage.setItem("ap:visits", String(visits));
+        localStorage.setItem("ap:lastVisit", new Date().toISOString());
+        const toast = document.getElementById("toast");
+        const text = document.getElementById("toast-text");
+        if (last && toast && text) {
+          const isNew = NOW_UPDATED && new Date(NOW_UPDATED) > new Date(last);
+          text.innerHTML = isNew
+            ? 'Welcome back. There\'s something new: <a href="/#now">see what I\'m building now</a>'
+            : visits >= 3
+              ? 'Visit #' + visits + '. You\'re basically a regular now. <a href="/#coffee">The coffee\'s on you?</a>'
+              : 'Welcome back. <a href="/#now">Here\'s what I\'m working on now</a>';
+          toast.hidden = false;
+          requestAnimationFrame(() => setTimeout(() => toast.classList.add("show"), 900));
+          const hide = () => toast.classList.remove("show");
+          document.getElementById("toast-close")?.addEventListener("click", hide);
+          setTimeout(hide, 9000);
+        }
+      } catch {}
+
+      const items = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver((entries) => {
+          for (const e of entries) if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+        }, { rootMargin: "0px 0px -8% 0px" });
+        items.forEach((el) => io.observe(el));
+      } else {
+        items.forEach((el) => el.classList.add("in"));
+      }
+    </script>
+    <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
+  </body>
+</html>

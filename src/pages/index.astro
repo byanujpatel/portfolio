@@ -1,483 +1,469 @@
 ---
-import { projects, stack } from "../data/portfolio";
-import { ownerProfile } from "../data/owner-profile";
+import Base from "../layouts/Base.astro";
+import {
+  site, socials, proof, capabilities, projects, production, alsoShipped, channels, roles, stack, faqs,
+  journey, now, offClock,
+} from "../data/site";
 
-const site = `https://${ownerProfile.identity.domain}`;
-const title = "Anuj Patel — Applied AI & Backend Engineer";
-const description =
-  "Anuj Patel builds voice agents, LLM apps, and Python backends. View working demos, tech stack, and contact links — GitHub, LinkedIn, X, email, and booking.";
-const email = ownerProfile.conversion.email;
-const bookingUrl = ownerProfile.conversion.bookingUrl;
-const liveUrl = ownerProfile.conversion.primaryUrl;
+// ---------- Structured data ----------
+const personId = `${site.url}/#person`;
 const schema = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: ownerProfile.identity.fullName,
-  url: site,
-  jobTitle: "Applied AI & Backend Engineer",
-  description,
-  sameAs: ownerProfile.socials.map((social) => social.href),
-  knowsAbout: ["Voice AI", "LLM applications", "Python", "FastAPI", "AI agents", "Backend development"],
+  "@graph": [
+    { "@type": "ProfilePage", "@id": `${site.url}/#profile`, url: `${site.url}/`, name: site.title, mainEntity: { "@id": personId } },
+    {
+      "@type": "Person",
+      "@id": personId,
+      name: site.name,
+      url: `${site.url}/`,
+      ...(site.photo ? { image: `${site.url}${site.photo}` } : {}),
+      jobTitle: site.role,
+      description: `${site.name} is an AI engineer and developer advocate who builds real-time voice AI agents, AI agents and RAG systems, ships client prototypes in 2–3 days, and publishes open-source builds and breakdowns. Before AI, he revived 50+ mountain springs in the Himalayas.`,
+      email: `mailto:${site.email}`,
+      sameAs: [...socials.map((s) => s.href), site.coffeeUrl],
+      knowsAbout: [
+        "Real-time voice AI", "Voice agents", "AI agents", "Retrieval-Augmented Generation", "LLM pipelines",
+        "Developer relations", "LiveKit", "Sarvam AI", "Python", "FastAPI", "LangGraph", "Water conservation",
+      ],
+      alumniOf: { "@type": "CollegeOrUniversity", name: "University of Göttingen" },
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${site.url}/#faq`,
+      mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+    },
+  ],
 };
+
+// ---------- Latest writing from Substack (fetched at build time) ----------
+type Post = { title: string; link: string; date: string };
+let posts: Post[] = [];
+try {
+  const res = await fetch("https://byanujpatel.substack.com/feed", { signal: AbortSignal.timeout(6000) });
+  if (res.ok) {
+    const xml = await res.text();
+    posts = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].slice(0, 5).map((m) => {
+      const item = m[1];
+      const title = item.match(/<title><!\[CDATA\[([\s\S]*?)\]\]><\/title>/)?.[1]?.trim() ?? "";
+      const link = item.match(/<link>([\s\S]*?)<\/link>/)?.[1]?.trim() ?? "";
+      const raw = item.match(/<pubDate>([\s\S]*?)<\/pubDate>/)?.[1] ?? "";
+      const date = raw ? new Date(raw).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "";
+      return { title, link, date };
+    }).filter((p) => p.title && p.link);
+  }
+} catch {
+  posts = [];
+}
+
+// ---------- Topographic lines that become sound waves ----------
+const W = 1440, H = 900;
+const lines = Array.from({ length: 11 }, (_, i) => {
+  const base = 120 + i * 68;
+  const amp = 18 + Math.sin(i * 1.7) * 14 + (i > 6 ? (i - 6) * 9 : 0);
+  const freq = 0.0032 + i * 0.00035;
+  const phase = i * 0.9;
+  let d = `M -40 ${base}`;
+  for (let x = -40; x <= W + 40; x += 24) {
+    const y = base + Math.sin(x * freq + phase) * amp + Math.sin(x * freq * 2.7 + phase) * (amp * 0.35);
+    d += ` L ${x} ${y.toFixed(1)}`;
+  }
+  return d;
+});
+
+const nowDate = new Date(now.updated).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+const marquee = ["Voice agents", "RAG", "AI agents", "LiveKit", "Sarvam AI", "Evals & guardrails", "Prototypes in 2–3 days", "Building in public", "Mountain springs"];
+const ext = { target: "_blank", rel: "noopener" };
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <meta name="author" content={ownerProfile.identity.fullName} />
-    <meta name="google-site-verification" content="l4kqyExiNKJyqOllK04zRTyC_zlqxPWtiZ96hEyyD9Q" />
-    <link rel="canonical" href={`${site}/`} />
-    <link rel="icon" href="/favicon.ico" sizes="any" />
-    <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
-    <meta property="og:type" content="profile" />
-    <meta property="og:url" content={`${site}/`} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:image" content={`${site}/og-image.png`} />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={`${site}/og-image.png`} />
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
-  </head>
-  <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <div class="page">
-      <header class="site-header">
-        <a class="brand" href="#main" aria-label="Anuj Patel home">
-          <span class="monogram" aria-hidden="true">AP</span>
-          <span>Anuj Patel</span>
-        </a>
-        <nav aria-label="Main navigation">
-          <a href="#work">Work</a>
-          <a href="#stack">Stack</a>
-          <a href="#about">About</a>
-          <a href="#contact">Contact</a>
-        </nav>
-        <a class="header-cta" href={bookingUrl} target="_blank" rel="noopener noreferrer">Book intro call <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10"/></svg></a>
-      </header>
-
-      <main id="main">
-        <!-- HERO -->
-        <section class="hero" aria-labelledby="intro-title">
-          <p class="availability"><span class="dot" aria-hidden="true"></span>Available for AI / backend / full-stack roles &amp; freelance</p>
-          <p class="location-line">Applied AI &amp; Backend Engineer — India (IST), remote-friendly</p>
-          <h1 id="intro-title">Anuj Patel<br /><span>Voice AI, LLM apps &amp; backends that ship.</span></h1>
-          <p class="intro">
-            I build voice agents, LLM products, and the Python backends behind them.
-            VANI and Smriti are solo-built working demos — talk to them, try them live, and read the code.
-            For founders, startups, and teams turning a sharp idea into a live product.
-          </p>
-          <div class="actions">
-            <a class="button primary" href="#work">View my work <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5"/></svg></a>
-            <a class="quiet-link" href={bookingUrl} target="_blank" rel="noopener noreferrer">Book an intro call <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10"/></svg></a>
-            <a class="quiet-link" href={liveUrl} target="_blank" rel="noopener noreferrer">Try Smriti live <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10"/></svg></a>
-          </div>
-          <div class="hero-meta">
-            <div class="socials" aria-label="Social and contact links">
-              {ownerProfile.socials.map((social) => (
-                <a href={social.href} target="_blank" rel="noopener noreferrer">{social.label} <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10"/></svg></a>
-              ))}
-              <a href={`mailto:${email}`}>Email <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10"/></svg></a>
-            </div>
-            <p class="meta-line">Based in India · Works globally · <a class="inline-link" href={`mailto:${email}`}>{email}</a></p>
-            <p class="roles">Focus: {ownerProfile.identity.roles.join(" · ")}</p>
-          </div>
-          <div class="strip" aria-label="Core focus areas">
-            <span>Python</span><span>FastAPI</span><span>Voice AI</span><span>LLM apps</span><span>Agents</span><span>RAG</span><span>Memory systems</span><span>React</span><span>TypeScript</span><span>Working demos</span>
-          </div>
-        </section>
-
-        <!-- WORK -->
-        <section id="work" aria-labelledby="work-title">
-          <div class="section-heading">
-            <h2 id="work-title">Less pitch. More proof.</h2>
-            <p class="section-note">Every project has a live demo or recording plus public code. Hosted apps may take a moment to wake up.</p>
-          </div>
-          <div class="projects">
-            {projects.map((project) => (
-              <article class="project reveal">
-                <div class="project-head">
-                  <p class="project-type">{project.type}</p>
-                  <h3>{project.name}</h3>
-                </div>
-                <div class="project-body">
-                  <p class="project-problem"><strong>Problem:</strong> {project.problem}</p>
-                  <p class="project-solution"><strong>What I built:</strong> {project.solution}</p>
-                  <ul class="tags" aria-label={`${project.name} tech stack`}>
-                    {project.stack.map((tool) => <li>{tool}</li>)}
-                  </ul>
-                </div>
-                <div class="project-links">
-                  {project.links.map((link) => (
-                    <a
-                      href={link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class={link.label === "Live" ? "link-live" : undefined}
-                    >
-                      {link.label === "Live" ? "Try live app" : link.label === "Demo" ? "Watch demo" : "View code"} <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10"/></svg>
-                    </a>
-                  ))}
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <!-- STACK -->
-        <section id="stack" aria-labelledby="stack-title">
-          <div class="section-heading">
-            <h2 id="stack-title">A stack built for shipping AI products.</h2>
-            <p class="section-note">Python-first backend, LLM and voice pipelines, and clean product UI.</p>
-          </div>
-          <dl class="stack-ledger">
-            {stack.map((group) => (
-              <div class="stack-row">
-                <dt>{group.group}</dt>
-                <dd>{group.tools.join("  ·  ")}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-
-        <!-- ABOUT / SERVICES -->
-        <section id="about" aria-labelledby="about-title">
-          <div class="section-heading">
-            <h2 id="about-title">From the interface to the API.</h2>
-          </div>
-          <div class="about-grid">
-            <div class="about-copy">
-              <p class="lead">{ownerProfile.identity.headline}</p>
-              <p>{ownerProfile.identity.intro}</p>
-              <p class="muted">I work remote-first with founders and teams globally — async updates, overlap hours, and a live demo you can share with users, not slides.</p>
-            </div>
-            <div class="services">
-              {ownerProfile.services.map((service) => (
-                <article>
-                  <h3>{service.name}</h3>
-                  <p>{service.text}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <!-- ASK -->
-        <section id="ask" class="ask-panel" aria-labelledby="ask-title">
-          <div>
-            <h2 id="ask-title">Talk to the portfolio.</h2>
-            <p class="ask-intro">Ask about projects, stack, or how to get in touch. Short answers, grounded in the work above.</p>
-            <p class="ask-privacy">AI guide, not Anuj. Questions may be sent to Groq to generate an answer. Don’t share sensitive information.</p>
-          </div>
-          <div class="ask-interface">
-            <div class="ask-suggestions" aria-label="Suggested questions">
-              <button type="button" data-question="What did Anuj build?">What has he built?</button>
-              <button type="button" data-question="What is Anuj's tech stack?">Tech stack</button>
-              <button type="button" data-question="How can I contact Anuj?">Get in touch</button>
-            </div>
-            <form id="ask-form">
-              <label for="ask-question">Your question</label>
-              <div class="ask-input-row">
-                <input id="ask-question" name="question" maxlength="600" required placeholder="e.g. What is Anuj best for?" autocomplete="off" />
-                <button type="submit" class="button primary">Ask <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10"/></svg></button>
-              </div>
-            </form>
-            <div class="ask-response" aria-live="polite" aria-atomic="true">
-              <p id="ask-status">Start with a question. The work above is the source of truth.</p>
-              <p id="ask-answer"></p>
-            </div>
-            <noscript><p>Enable JavaScript to use the guide, or email me directly.</p></noscript>
-          </div>
-        </section>
-
-        <!-- CONTACT -->
-        <section id="contact" class="contact" aria-labelledby="contact-title">
-          <div>
-            <h2 id="contact-title">Hiring or building?<br /><span>Let’s talk.</span></h2>
-            <p class="contact-sub">Tell me about your team or what you want to build. I reply by email — or grab a time directly.</p>
-            <div class="contact-actions">
-              <a class="button primary" href={bookingUrl} target="_blank" rel="noopener noreferrer">Book an intro call <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10"/></svg></a>
-              <a class="button ghost-dark" href={`mailto:${email}?subject=Project%20inquiry%20for%20Anuj%20Patel`}>Email Anuj <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10"/></svg></a>
-            </div>
-            <p class="contact-email">Direct: <a class="inline-link" href={`mailto:${email}`}>{email}</a></p>
-          </div>
-          <div class="contact-cards" aria-label="All contact and social links">
-            {ownerProfile.socials.map((social) => (
-              <a class="contact-card" href={social.href} target="_blank" rel="noopener noreferrer">
-                <strong>{social.label}</strong>
-                <small>{social.href.replace("https://", "")}</small>
-                <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10"/></svg>
-              </a>
-            ))}
-            <a class="contact-card" href={`mailto:${email}`}>
-              <strong>Email</strong>
-              <small>{email}</small>
-              <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10"/></svg>
-            </a>
-            <a class="contact-card" href={bookingUrl} target="_blank" rel="noopener noreferrer">
-              <strong>Cal.com</strong>
-              <small>Book a 15-min intro call</small>
-              <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10"/></svg>
-            </a>
-            <a class="contact-card" href={liveUrl} target="_blank" rel="noopener noreferrer">
-              <strong>Smriti live</strong>
-              <small>Try the working demo</small>
-              <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10"/></svg>
-            </a>
-          </div>
-        </section>
-      </main>
-
-      <footer>
-        <span>© {new Date().getFullYear()} Anuj Patel · byanujpatel.online</span>
-        <div class="footer-links">
-          {ownerProfile.socials.map((social) => (
-            <a href={social.href} target="_blank" rel="noopener noreferrer">{social.label} <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10"/></svg></a>
-          ))}
-          <a href={`mailto:${email}`}>Email <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10"/></svg></a>
+<Base title={site.title} description={site.description} schema={schema} ogType="profile">
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <svg class="topo" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      {lines.map((d) => <path class="wave" d={d} />)}
+    </svg>
+    <div class="wrap hero-grid">
+      <div>
+        <span class="status"><span class="dot" aria-hidden="true"></span>{site.availability}</span>
+        <p class="hello">Hi, I'm {site.name}.</p>
+        <h1 id="hero-title">I build AI that <em>listens</em><span class="sun">.</span></h1>
+        <p class="role">
+          <strong>AI engineer & developer advocate.</strong> Before code, I revived 50+ mountain springs in the Himalayas.
+          Now I build real-time voice agents, RAG systems and AI agents that hold up with real users, and explain them so developers trust them.
+        </p>
+        <div class="actions">
+          <a class="btn btn-ink" href={site.bookingUrl} {...ext}>
+            Book a 15-min call
+            <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" /></svg>
+          </a>
+          <a class="btn" href="#work">See my work</a>
         </div>
-        <a href="#main">Back to top <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"/></svg></a>
-      </footer>
+        <a class="coffee-link" href="#coffee"><span aria-hidden="true">☕</span> or buy me a coffee</a>
+      </div>
+
+      <figure class="polaroid">
+        <span class="tape" aria-hidden="true"></span>
+        <div class="shot">
+          <picture>
+            <source srcset="/images/desk-in-the-mountains.webp" type="image/webp" />
+            <img src="/images/desk-in-the-mountains.jpg" alt="Anuj Patel's laptop open on a balcony, code on screen, with Himalayan peaks behind" width="720" height="900" fetchpriority="high" decoding="async" />
+          </picture>
+        </div>
+        <figcaption><span>Today's office</span><span>no filter</span></figcaption>
+      </figure>
     </div>
+  </section>
 
-    <script>
-      const form = document.querySelector<HTMLFormElement>("#ask-form");
-      const input = document.querySelector<HTMLInputElement>("#ask-question");
-      const status = document.querySelector<HTMLElement>("#ask-status");
-      const answer = document.querySelector<HTMLElement>("#ask-answer");
-      let pending = false;
-      form?.addEventListener("submit", async (event) => {
-        event.preventDefault();
-        if (pending || !input || !status || !answer) return;
-        const question = input.value.trim();
-        if (!question) { input.focus(); return; }
-        pending = true;
-        const controls = document.querySelectorAll<HTMLButtonElement>(".ask-interface button");
-        controls.forEach((button) => { button.disabled = true; });
-        form.setAttribute("aria-busy", "true");
-        status.textContent = "Checking the portfolio…";
-        answer.textContent = "";
-        const controller = new AbortController();
-        const timeout = window.setTimeout(() => controller.abort(), 15000);
-        try {
-          const response = await fetch("/api/ask", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ question }),
-            signal: controller.signal,
-          });
-          const data = await response.json();
-          if (!response.ok || typeof data.answer !== "string") throw new Error("Unavailable");
-          status.textContent = data.mode === "live"
-            ? "AI-generated · Verify against the project links above"
-            : "Quick answer · From saved portfolio information";
-          answer.textContent = data.answer;
-        } catch {
-          status.textContent = "The guide couldn’t respond. Try again or email Anuj below.";
-        } finally {
-          window.clearTimeout(timeout);
-          pending = false;
-          controls.forEach((button) => { button.disabled = false; });
-          form.removeAttribute("aria-busy");
-        }
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      {[...marquee, ...marquee].map((m) => <span>{m}</span>)}
+    </div>
+  </div>
+
+  <!-- PROOF -->
+  <section aria-label="Proof">
+    <div class="wrap">
+      <div class="proof">
+        {proof.map((p) => <div class="reveal"><strong>{p.value}</strong><span>{p.label}</span></div>)}
+      </div>
+      <p class="proof-note">Government platform built at Tech Bharat AI for Andhra Pradesh government departments.</p>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section id="story" class="section" aria-labelledby="story-title">
+    <div class="wrap">
+      <div class="head">
+        <p class="mono">01 · The path so far</p>
+        <div>
+          <h2 id="story-title">From mountain <em>springs</em> to voice that listens.</h2>
+          <p class="lede">An unusual route into AI. It's why I care about the whole system around a model, not just the model.</p>
+        </div>
+      </div>
+      <ol class="section-body journey">
+        {journey.map((j) => (
+          <li class="stop reveal">
+            <p class="when">{j.when}</p>
+            <h3>{j.place}</h3>
+            <p class="coords">{j.coords}</p>
+            <p class="t">{j.title}</p>
+            <p>{j.lesson}</p>
+          </li>
+        ))}
+      </ol>
+      <figure class="vista reveal">
+        <picture>
+          <source srcset="/images/evening-in-the-mountains.webp" type="image/webp" />
+          <img src="/images/evening-in-the-mountains.jpg" alt="Evening light over snow-dusted Himalayan peaks above a green valley" width="1800" height="1350" loading="lazy" decoding="async" />
+        </picture>
+        <figcaption><span class="mono">Field note</span>The view I build with. Most of my code ships from somewhere like this.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- WHAT I DO -->
+  <section class="section" aria-labelledby="do-title">
+    <div class="wrap">
+      <div class="head">
+        <p class="mono">02 · For your team</p>
+        <h2 id="do-title">Build it, explain it, <em>ship it</em> with the people who use it.</h2>
+      </div>
+      <div class="section-body caps">
+        {capabilities.map((c, i) => (
+          <article class="cap reveal">
+            <span class="n">0{i + 1}</span>
+            <h3>{c.title}</h3>
+            <p>{c.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work" class="section" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="head">
+        <p class="mono">03 · Work</p>
+        <div>
+          <h2 id="work-title">Things I've built that you can <em>try</em>.</h2>
+          <p class="lede">Every project has a demo to watch and code to read. The live app is linked from the code.</p>
+        </div>
+      </div>
+      <div class="section-body projects">
+        {projects.map((p) => (
+          <article class="project reveal">
+            <div>
+              <p class="kind">{p.kind}</p>
+              <h3>{p.name}{p.meaning && <small lang="hi">{p.meaning}</small>}</h3>
+              <p class="one">{p.oneLiner}</p>
+              <div class="links">
+                {p.demo && (
+                  <a class="btn btn-ink btn-sm" href={p.demo} {...ext}>
+                    Watch demo
+                    <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7-4.5z" /></svg>
+                  </a>
+                )}
+                {p.code && (
+                  <a class="btn btn-sm" href={p.code} {...ext}>
+                    View code
+                    <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" /></svg>
+                  </a>
+                )}
+              </div>
+              <a class="more" href={`/projects/${p.slug}/`}>How it works →</a>
+            </div>
+            <dl>
+              <div><dt>Problem</dt><dd>{p.problem}</dd></div>
+              <div><dt>What I built</dt><dd>{p.built}</dd></div>
+              <div><dt>Stack</dt><dd><ul class="chips">{p.stack.map((t) => <li>{t}</li>)}</ul></dd></div>
+            </dl>
+          </article>
+        ))}
+
+        <article class="project production reveal">
+          <div>
+            <p class="kind">{production.kind}</p>
+            <h3>{production.name}</h3>
+            <p class="one">{production.text}</p>
+            <span class="badge">{production.note}</span>
+          </div>
+          <dl>
+            <div><dt>Stack</dt><dd><ul class="chips">{production.stack.map((t) => <li>{t}</li>)}</ul></dd></div>
+            <div><dt>Also shipped</dt><dd><ul class="also">{alsoShipped.map((a) => <li>{a}</li>)}</ul></dd></div>
+          </dl>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFF THE CLOCK -->
+  <section class="section" aria-labelledby="off-title">
+    <div class="wrap">
+      <div class="head">
+        <p class="mono">04 · Off the clock</p>
+        <h2 id="off-title">The person behind the <em>pull requests</em>.</h2>
+      </div>
+      <div class="section-body off">
+        {offClock.map((o) => (
+          <article class="reveal"><h3>{o.title}</h3><p>{o.text}</p></article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- NOW + WRITING -->
+  <section id="now" class="section" aria-labelledby="now-title">
+    <div class="wrap">
+      <div class="head">
+        <p class="mono">05 · Now</p>
+        <div>
+          <h2 id="now-title">What I'm <em>building</em> this week.</h2>
+          <p class="lede">I update this regularly, so it's worth checking back.</p>
+        </div>
+      </div>
+      <div id="writing" class="section-body now-wrap">
+        <div class="now reveal">
+          <p class="mono">Updated {nowDate}</p>
+          <h3>Right now</h3>
+          <ul>{now.items.map((i) => <li>{i}</li>)}</ul>
+        </div>
+        <div class="reveal">
+          <p class="mono" style="margin-bottom:12px">Latest from Beyond the Demo</p>
+          {posts.length > 0 ? (
+            <div class="posts">
+              {posts.map((p) => (
+                <a href={p.link} {...ext}><strong>{p.title}</strong><time>{p.date}</time></a>
+              ))}
+            </div>
+          ) : (
+            <p class="lede">New posts every week on <a href="https://byanujpatel.substack.com" {...ext} style="color:var(--spring)">Beyond the Demo</a>.</p>
+          )}
+          <div class="channels">
+            {channels.map((c) => <a class="btn btn-sm" href={c.href} {...ext}>{c.label}: {c.cta}</a>)}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROLES + FAQ -->
+  <section id="faq" class="section" aria-labelledby="faq-title">
+    <div class="wrap split">
+      <div>
+        <p class="mono" style="color:var(--sun)">06 · For recruiters</p>
+        <h2 id="faq-title" style="margin-top:12px">Roles where I'd add the <em>most</em>.</h2>
+        <ul class="roles">{roles.map((r) => <li>{r}</li>)}</ul>
+        <p class="stack-line"><strong>Stack:</strong> {stack.join(" · ")}</p>
+      </div>
+      <div class="faq">
+        {faqs.map((f) => (
+          <details><summary>{f.q}</summary><p>{f.a}</p></details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ASK -->
+  <section id="ask" class="section" aria-labelledby="ask-title">
+    <div class="wrap">
+      <div class="ask">
+        <div>
+          <p class="mono">07 · Ask the portfolio</p>
+          <h2 id="ask-title" style="margin-top:12px">Go on, ask it <em>anything</em>.</h2>
+          <p class="lede">A small AI agent that answers from what's on this page: projects, stack, roles and how to reach me.</p>
+          <p class="fine">AI guide, not Anuj. Questions are sent to Groq to generate an answer, so don't share anything sensitive.</p>
+        </div>
+        <div>
+          <div class="ask-suggest" aria-label="Suggested questions">
+            <button type="button" data-q="Why should we hire Anuj?">Why hire Anuj?</button>
+            <button type="button" data-q="What has Anuj shipped to production?">What has he shipped?</button>
+            <button type="button" data-q="Can Anuj build a voice agent for us?">Voice agents?</button>
+            <button type="button" data-q="What does Anuj do outside work?">Off the clock</button>
+          </div>
+          <form id="ask-form">
+            <label for="ask-q" style="position:absolute;left:-9999px">Your question</label>
+            <div class="ask-row">
+              <input id="ask-q" name="q" maxlength="600" required placeholder="e.g. What's his strongest project?" autocomplete="off" />
+              <button type="submit">Ask</button>
+            </div>
+          </form>
+          <div class="ask-out" aria-live="polite">
+            <p id="ask-status">Answers in a sentence or two.</p>
+            <p id="ask-answer"></p>
+          </div>
+        </div>
+        <div class="ask-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COFFEE -->
+  <section id="coffee" class="section" aria-labelledby="coffee-title">
+    <div class="wrap">
+      <div class="coffee reveal">
+        <div class="mug" aria-hidden="true">
+          <svg viewBox="0 0 120 120">
+            <g class="steam"><path d="M44 30c-6-8 6-12 0-20" /><path d="M60 30c-6-8 6-12 0-20" /><path d="M76 30c-6-8 6-12 0-20" /></g>
+            <path d="M26 42h68v34a26 26 0 0 1-26 26H52a26 26 0 0 1-26-26z" fill="#17140f" />
+            <path d="M94 52h6a12 12 0 0 1 0 24h-6" fill="none" stroke="#17140f" stroke-width="7" />
+            <path d="M34 50h52" stroke="#e0592a" stroke-width="4" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div>
+          <p class="mono" style="color:var(--sun)">08 · Fuel the next build</p>
+          <h2 id="coffee-title" style="margin-top:10px">Like what I build? <em>Buy me a coffee.</em></h2>
+          <p>If my builds, posts or videos helped you, a coffee keeps the next one going. Every cup goes into late-night debugging and open-source code.</p>
+          <div class="cups" role="group" aria-label="How many coffees">
+            <button type="button" data-cups="1" aria-pressed="true">1 cup</button>
+            <button type="button" data-cups="3" aria-pressed="false">3 cups</button>
+            <button type="button" data-cups="5" aria-pressed="false">5 cups</button>
+          </div>
+          <p class="cheer" id="cheer">One coffee = one more late-night build.</p>
+        </div>
+        <a class="btn btn-sun" id="coffee-btn" href={site.coffeeUrl} {...ext}>Buy me a coffee</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <p class="mono" style="color:var(--sun)">Let's talk</p>
+      <h2 id="contact-title">Hiring, or building <em>something</em>?</h2>
+      <p class="lede">I'd be glad to talk. Book 15 minutes, tell me what you're working on, and we'll both know quickly whether there's a fit.</p>
+      <div class="actions">
+        <a class="btn btn-ink" href={site.bookingUrl} {...ext}>
+          Book a 15-min call
+          <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" /></svg>
+        </a>
+        <a class="btn" href={`mailto:${site.email}?subject=Hello%20Anuj`}>Email me</a>
+      </div>
+      <p class="small">{site.email} · I reply within a day.</p>
+      <div class="everywhere">
+        {socials.map((s) => (
+          <a href={s.href} target="_blank" rel="noopener me">
+            <span><strong>{s.label}</strong><small>{s.handle}</small></span>
+            <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" /></svg>
+          </a>
+        ))}
+        <a href={site.bookingUrl} {...ext}>
+          <span><strong>Cal.com</strong><small>15-min intro call</small></span>
+          <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" /></svg>
+        </a>
+        <a href={site.coffeeUrl} {...ext}>
+          <span><strong>Buy me a coffee</strong><small>buymeacoffee.com/byanujpatel</small></span>
+          <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" /></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // ---- Ask the portfolio ----
+  const panel = document.querySelector<HTMLElement>(".ask");
+  const form = document.querySelector<HTMLFormElement>("#ask-form");
+  const input = document.querySelector<HTMLInputElement>("#ask-q");
+  const status = document.querySelector<HTMLElement>("#ask-status");
+  const answer = document.querySelector<HTMLElement>("#ask-answer");
+  let busy = false;
+
+  form?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (busy || !input || !status || !answer) return;
+    const question = input.value.trim();
+    if (!question) return input.focus();
+    busy = true;
+    panel?.classList.add("thinking");
+    const buttons = document.querySelectorAll<HTMLButtonElement>(".ask button");
+    buttons.forEach((b) => (b.disabled = true));
+    status.textContent = "Listening…";
+    answer.textContent = "";
+    const controller = new AbortController();
+    const t = window.setTimeout(() => controller.abort(), 15000);
+    try {
+      const res = await fetch("/api/ask", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question }),
+        signal: controller.signal,
       });
-      document.querySelectorAll<HTMLButtonElement>("[data-question]").forEach((button) => {
-        button.addEventListener("click", () => {
-          if (!input || pending) return;
-          input.value = button.dataset.question || "";
-          form?.requestSubmit();
-        });
-      });
-      if ("IntersectionObserver" in window) {
-        const observer = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("arrived");
-              observer.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.08 });
-        document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
-      } else {
-        document.querySelectorAll(".reveal").forEach((el) => el.classList.add("arrived"));
-      }
-    </script>
-  </body>
-</html>
+      const data = await res.json();
+      if (!res.ok || typeof data.answer !== "string") throw new Error();
+      status.textContent = data.mode === "live" ? "AI answer · check the project links above" : "Quick answer from saved portfolio info";
+      answer.textContent = data.answer;
+    } catch {
+      status.textContent = "The guide couldn't answer just now. Try again, or email me.";
+    } finally {
+      window.clearTimeout(t);
+      busy = false;
+      panel?.classList.remove("thinking");
+      buttons.forEach((b) => (b.disabled = false));
+    }
+  });
 
-<style is:global>
-  :root { color-scheme: light; --ink: #16181d; --muted: #565b68; --faint: #626673; --line: #e4e5ea; --bg: #fbfbfa; --card: #ffffff; --accent: #4f46c8; --accent-soft: #eef0ff; --accent-ink: #3733a0; --radius: 12px; }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 28px; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 16px; line-height: 1.7; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
-  ::selection { background: var(--ink); color: #fff; }
-  ::-webkit-scrollbar { width: 11px; }
-  ::-webkit-scrollbar-track { background: var(--bg); }
-  ::-webkit-scrollbar-thumb { background: #c6c8d2; border-radius: 8px; border: 3px solid var(--bg); }
-  a { color: inherit; text-decoration: none; text-underline-offset: 4px; }
-  a:hover { color: var(--accent); }
-  a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-  input { caret-color: var(--accent); }
-  input::placeholder { color: #6d7180; opacity: 1; }
-  h1, h2, h3, p { margin: 0; }
-  h1, h2, h3 { text-wrap: balance; }
-  .icon { width: 0.95em; height: 0.95em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .page { width: min(1160px, calc(100% - 48px)); margin: 0 auto; }
-  .skip-link { position: absolute; left: 16px; top: -80px; z-index: 20; background: #fff; padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; }
-  .skip-link:focus { top: 12px; }
+  document.querySelectorAll<HTMLButtonElement>("[data-q]").forEach((b) =>
+    b.addEventListener("click", () => {
+      if (!input || busy) return;
+      input.value = b.dataset.q || "";
+      form?.requestSubmit();
+    }),
+  );
 
-  .site-header { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 24px; min-height: 72px; background: color-mix(in srgb, var(--bg) 88%, white); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; }
-  .monogram { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; background: var(--ink); color: #fff; font-size: 14px; font-weight: 800; letter-spacing: -0.5px; }
-  .site-header nav { display: flex; gap: 22px; margin-left: auto; font-size: 14px; font-weight: 550; color: #3c404b; font-variant-numeric: tabular-nums; }
-  .header-cta { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 650; border: 1px solid var(--ink); border-radius: 8px; padding: 9px 14px; background: #fff; white-space: nowrap; }
-  .header-cta:hover { background: var(--ink); color: #fff; }
-
-  .hero { padding: 88px 0 0; border-bottom: 1px solid var(--line); overflow: clip; }
-  .availability { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #2f6b4f; background: #eef6f0; border: 1px solid #d5e7da; border-radius: 999px; padding: 6px 14px; margin-bottom: 26px; }
-  .availability .dot { width: 8px; height: 8px; border-radius: 50%; background: #2e9e62; animation: pulse 2.4s ease-in-out infinite; }
-  @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(46,158,98,0.35); } 50% { box-shadow: 0 0 0 6px rgba(46,158,98,0); } }
-  .location-line { font-size: 14px; font-weight: 600; color: var(--faint); margin-bottom: 18px; }
-  h1 { font-size: clamp(3.5rem, 8.4vw, 6rem); line-height: 1.0; letter-spacing: -0.032em; font-weight: 780; max-width: 14ch; animation: heroIn 0.9s cubic-bezier(0.16,1,0.3,1) both; }
-  h1 span { display: block; color: #6d707c; font-weight: 620; }
-  h2 { font-size: clamp(2rem, 4.4vw, 3rem); letter-spacing: -0.03em; line-height: 1.08; font-weight: 720; margin-bottom: 14px; }
-  .intro { margin-top: 26px; max-width: 64ch; font-size: clamp(1.05rem, 1.6vw, 1.25rem); line-height: 1.65; color: var(--muted); animation: heroIn 0.9s cubic-bezier(0.16,1,0.3,1) 0.08s both; }
-  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; margin-top: 34px; animation: heroIn 0.9s cubic-bezier(0.16,1,0.3,1) 0.16s both; }
-  .button { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 13px 24px; border: 1px solid #d6d7de; border-radius: 10px; background: #fff; font-size: 15px; font-weight: 650; }
-  .button:hover { border-color: var(--ink); color: var(--ink); }
-  .button.primary { background: var(--ink); border-color: var(--ink); color: #fff; }
-  .button.primary:hover { background: #2c2e36; color: #fff; }
-  .quiet-link { display: inline-flex; align-items: center; gap: 7px; font-size: 15px; font-weight: 650; color: var(--accent-ink); border-bottom: 2px solid transparent; padding: 6px 0; }
-  .quiet-link:hover { color: var(--accent); border-bottom-color: var(--accent); }
-  @keyframes heroIn { from { opacity: 0; transform: translateY(22px); filter: blur(6px); } to { opacity: 1; transform: none; filter: blur(0); } }
-  .hero-meta { margin-top: 44px; border-top: 1px solid var(--line); padding-top: 22px; animation: heroIn 0.9s cubic-bezier(0.16,1,0.3,1) 0.24s both; }
-  .socials { display: flex; flex-wrap: wrap; gap: 8px 26px; font-size: 14px; font-weight: 600; }
-  .socials a { display: inline-flex; align-items: center; gap: 6px; padding: 6px 0; border-bottom: 1px solid transparent; }
-  .socials a:hover { border-bottom-color: var(--accent); }
-  .meta-line, .roles { margin-top: 12px; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
-  .inline-link { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
-
-  .strip { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 36px; padding-top: 26px; border-top: 1px solid var(--line); }
-  .strip span { padding: 8px 16px; font-size: 13px; font-weight: 650; color: var(--accent-ink); background: var(--accent-soft); border: 1px solid #dfe2ff; border-radius: 999px; white-space: nowrap; }
-
-  section { padding: 72px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 72px; }
-  section:last-of-type { border-bottom: 0; }
-  .section-heading { margin-bottom: 40px; max-width: 78ch; }
-  .section-heading h2 { margin-bottom: 12px; }
-  .section-note { margin-top: 14px; max-width: 52ch; font-size: 15px; color: var(--muted); line-height: 1.65; }
-
-  .projects { display: grid; gap: 0; border-top: 1px solid var(--line); }
-  .project { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 8px 44px; padding: 40px 8px; border-bottom: 1px solid var(--line); border-left: 3px solid transparent; transition: background 200ms ease, border-color 200ms ease; }
-  .project:first-child { background: linear-gradient(var(--accent-soft), var(--accent-soft)) padding-box; border-left-color: var(--accent); border-radius: 0 14px 14px 0; }
-  .project:hover { background: #fff; border-left-color: var(--ink); }
-  .project:first-child:hover { background: #fff; border-left-color: var(--accent); }
-  .project-head { display: grid; gap: 10px; align-content: start; }
-  .project-type { font-size: 13px; font-weight: 700; color: var(--accent-ink); }
-  .project h3 { font-size: clamp(2.4rem, 5vw, 3.9rem); letter-spacing: -0.032em; line-height: 0.98; font-weight: 780; overflow-wrap: break-word; }
-  .project-body { display: grid; gap: 10px; align-content: start; padding-top: 6px; }
-  .project-problem, .project-solution { font-size: 16px; line-height: 1.65; color: var(--muted); max-width: 56ch; }
-  .project-problem strong, .project-solution strong { color: var(--ink); font-weight: 650; }
-  .tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 12px 0 0; padding: 0; }
-  .tags li { font-size: 12.5px; font-weight: 600; color: #444754; background: #f3f4f7; border: 1px solid #e7e8ee; border-radius: 6px; padding: 5px 10px; }
-  .project-links { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 18px; font-size: 15px; font-weight: 650; }
-  .project-links a { display: inline-flex; align-items: center; gap: 7px; color: var(--accent-ink); border-bottom: 2px solid transparent; padding-bottom: 2px; }
-  .project-links a:hover { color: var(--accent); border-bottom-color: var(--accent); }
-  .project-links a .icon { transition: transform 200ms ease; }
-  .project-links a:hover .icon { transform: translate(2px, -2px); }
-  .link-live { color: var(--accent); }
-
-  .stack-ledger { margin: 0; border-top: 1px solid var(--line); }
-  .stack-row { display: grid; grid-template-columns: minmax(140px, 220px) 1fr; gap: 8px 32px; padding: 26px 8px; border-bottom: 1px solid var(--line); align-items: baseline; }
-  .stack-row dt { font-size: 14px; font-weight: 700; color: var(--faint); }
-  .stack-row dd { margin: 0; font-size: clamp(1.25rem, 2.6vw, 1.9rem); font-weight: 680; letter-spacing: -0.022em; line-height: 1.3; }
-
-  .about-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 56px; align-items: start; }
-  .about-copy .lead { font-size: clamp(1.4rem, 2.4vw, 1.8rem); font-weight: 680; letter-spacing: -0.02em; line-height: 1.3; margin-bottom: 18px; }
-  .about-copy p { color: var(--muted); font-size: 16px; max-width: 52ch; }
-  .about-copy p + p { margin-top: 14px; }
-  .services { display: grid; gap: 0; border-top: 1px solid var(--line); }
-  .services article { padding: 24px 0; border-bottom: 1px solid var(--line); }
-  .services h3 { font-size: clamp(1.2rem, 2vw, 1.45rem); letter-spacing: -0.02em; margin-bottom: 8px; font-weight: 700; }
-  .services p { font-size: 15px; color: var(--muted); max-width: 52ch; }
-
-  .ask-panel { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 56px; }
-  .ask-intro { color: var(--muted); font-size: 16px; margin-top: 14px; max-width: 44ch; }
-  .ask-privacy { font-size: 13px; color: var(--faint); margin-top: 12px; max-width: 44ch; }
-  .ask-interface { display: grid; gap: 14px; align-content: start; }
-  .ask-suggestions { display: flex; flex-wrap: wrap; gap: 8px; }
-  .ask-suggestions button { border: 1px solid #d6d7de; background: #fff; border-radius: 999px; padding: 9px 15px; font-size: 13px; font-weight: 550; cursor: pointer; }
-  .ask-suggestions button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
-  .ask-suggestions button:disabled, .ask-interface form button:disabled { opacity: 0.55; cursor: wait; }
-  .ask-interface form { background: #fff; border: 1px solid #d6d7de; border-radius: 12px; padding: 14px; }
-  .ask-interface form:focus-within { border-color: var(--accent); }
-  .ask-interface label { display: block; font-size: 12px; font-weight: 650; color: var(--muted); margin-bottom: 8px; }
-  .ask-input-row { display: flex; gap: 10px; }
-  .ask-input-row input { flex: 1; min-width: 0; border: 0; background: transparent; font: inherit; padding: 10px 4px; }
-  .ask-input-row input:focus { outline: none; }
-  .ask-input-row .button { min-height: 44px; }
-  .ask-response { background: #fff; border: 1px dashed #cfd0da; border-radius: 12px; padding: 16px 18px; min-height: 96px; }
-  .ask-response p:first-child { font-size: 12px; font-weight: 650; color: var(--faint); margin-bottom: 8px; }
-  #ask-answer { font-size: 15px; color: #33353d; }
-  #ask-answer:empty { display: none; }
-
-  .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; background: var(--ink); color: #fff; border: 0; border-radius: 20px; padding: clamp(32px, 4vw, 52px); margin-top: 24px; }
-  .contact h2 { color: #fff; }
-  .contact h2 span { color: #a9a3ff; }
-  .contact ::selection { background: #fff; color: var(--ink); }
-  .contact-sub { margin-top: 16px; color: #c3c6d2; font-size: 16px; max-width: 44ch; }
-  .contact-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
-  .contact .button.primary { background: #fff; border-color: #fff; color: var(--ink); }
-  .contact .button.primary:hover { background: var(--accent-soft); border-color: var(--accent-soft); color: var(--ink); }
-  .button.ghost-dark { background: transparent; border: 1px solid rgba(255,255,255,0.35); color: #fff; }
-  .button.ghost-dark:hover { border-color: #fff; color: #fff; }
-  .contact-email { margin-top: 18px; font-size: 14px; color: #c3c6d2; }
-  .contact-email .inline-link { color: #fff; }
-  .contact-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-content: start; }
-  .contact-card { position: relative; display: grid; gap: 2px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.16); border-radius: 12px; padding: 16px 18px; }
-  .contact-card:hover { border-color: #fff; color: #fff; }
-  .contact-card strong { font-size: 15px; }
-  .contact-card small { font-size: 12.5px; color: #c3c6d2; overflow-wrap: anywhere; }
-  .contact-card .icon { position: absolute; top: 16px; right: 16px; color: #a9a3ff; }
-
-  footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 32px 0 40px; font-size: 13px; color: var(--muted); }
-  .footer-links { display: flex; flex-wrap: wrap; gap: 18px; font-weight: 600; }
-  .footer-links a, footer > a { display: inline-flex; align-items: center; gap: 5px; }
-
-  .reveal { opacity: 0; transform: translateY(18px); }
-  .reveal.arrived { opacity: 1; transform: none; transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1); }
-
-  @media (max-width: 900px) {
-    .about-grid, .ask-panel, .contact { grid-template-columns: 1fr; }
-    .section-heading { margin-bottom: 30px; }
-    .project { grid-template-columns: 1fr; gap: 16px; padding: 32px 4px; }
-    .stack-row { grid-template-columns: 1fr; gap: 6px; }
-  }
-  @media (max-width: 640px) {
-    .page { width: calc(100% - 32px); }
-    .site-header nav a:nth-child(3) { display: none; }
-    .site-header { gap: 14px; }
-    .site-header nav { gap: 14px; font-size: 13px; }
-    .header-cta { padding: 8px 10px; font-size: 12px; }
-    .hero { padding: 52px 0 0; }
-    h1 { letter-spacing: -0.028em; }
-    .intro { font-size: 1.02rem; }
-    section { padding: 52px 0; }
-    .project h3 { font-size: clamp(2.1rem, 11vw, 2.8rem); }
-    .contact { padding: 28px 22px; border-radius: 16px; }
-    .contact-cards { grid-template-columns: 1fr; }
-    .ask-input-row { flex-direction: column; }
-    .ask-input-row .button { justify-content: center; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    h1, .intro, .actions, .hero-meta { animation: none; }
-    .reveal { opacity: 1; transform: none; }
-    .reveal.arrived { transition: none; }
-    .availability .dot { animation: none; }
-  }
-</style>
+  // ---- Coffee picker ----
+  const cheers: Record<string, string> = {
+    "1": "One coffee = one more late-night build.",
+    "3": "Three coffees ship a whole prototype.",
+    "5": "Five? You're funding the next open-source repo.",
+  };
+  const cheer = document.getElementById("cheer");
+  const coffeeBtn = document.getElementById("coffee-btn");
+  document.querySelectorAll<HTMLButtonElement>("[data-cups]").forEach((b) =>
+    b.addEventListener("click", () => {
+      document.querySelectorAll<HTMLButtonElement>("[data-cups]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      const n = b.dataset.cups || "1";
+      if (cheer) cheer.textContent = cheers[n];
+      if (coffeeBtn) coffeeBtn.textContent = n === "1" ? "Buy me a coffee" : `Buy me ${n} coffees`;
+    }),
+  );
+</script>

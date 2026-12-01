@@ -1,151 +1,128 @@
 import type { APIRoute } from "astro";
-import { profile } from "@/data/portfolio";
-import { ownerProfile } from "@/data/owner-profile";
+import { site, socials, projects, production, alsoShipped, roles, stack, faqs, journey, offClock, now } from "@/data/site";
 
 export const prerender = false;
 
 const MODEL = "openai/gpt-oss-120b";
-const EMAIL = ownerProfile.conversion.email;
 
 const knowledgeBase = `
 ABOUT
-- Name: ${profile.name}
-- Role: ${profile.role}
-- Location: ${profile.location}
-- Status: ${profile.status}
-- Email: ${EMAIL}
-- Positioning: ${profile.headline} — ${profile.subhead}
+- ${site.name}, ${site.role}. ${site.availability}.
+- ${site.intro}
+- Can do for a team: build a working AI prototype in 2–3 days and take it to production; explain it through demos, tutorials, talks and workshops; work with customers to scope, ship and iterate.
+- Background: MSc agriculture (University of Göttingen), a year reviving 50+ Himalayan springs, then frontend, backend and AI.
 
-CONFIRMED PROJECTS
-- VANI: Voice AI agent. Talk, ask, and get answers by voice. Built on Sarvam AI with LLMs in Python. Solo-built working demo with public demo and GitHub links.
-- Smriti: Voice-first health companion for families. Tracks medications, routines, and health updates. Voice, memory, and LLMs in Python. Solo-built working demo, live on Render.
-- Content Repurposing Engine: docs, URLs, and PDFs -> platform-ready content drafts. Python, FastAPI, LLMs, Streamlit. Live app and GitHub.
-- TrendChain AI: crypto trend engine. YouTube, Hacker News, CoinGecko, and news -> crypto content ideas. Python, LLMs, CoinGecko, Hacker News. Live app and GitHub.
+PRODUCTION WORK (numbers are confirmed and may be quoted)
+- ${production.name} (${production.kind}): ${production.text} Code is private.
+${alsoShipped.map((a) => `- ${a}`).join("\n")}
 
-RULES OF FACT
-- VANI and Smriti are confirmed working demos Anuj built solo.
-- No performance, timing, or usage metrics are confirmed. Never state or invent numbers.
-- Stack he works in: Python, FastAPI, LLM apps, voice pipelines, agents, RAG, React, Next.js, TypeScript, Node, Express.
+PROJECTS (each has a demo and public code)
+${projects.map((p) => `- ${p.name} (${p.kind}): ${p.oneLiner} ${p.built} Stack: ${p.stack.join(", ")}. Demo: ${p.demo}. Code: ${p.code}.${p.live ? ` Live: ${p.live}.` : ""}`).join("\n")}
 
-LINKS
-- VANI demo: https://x.com/byanujpatel/status/2089730103928598667 | GitHub: https://github.com/byanujpatel/Sarvam-AI/tree/main/VANI-Project
-- Smriti live: https://smriti-health-companion.onrender.com/ | GitHub: https://github.com/byanujpatel/Smriti-Health-Companion
-- Content Repurposing Engine live: https://repurposemycontent.streamlit.app | GitHub: https://github.com/byanujpatel/content-repurposing-engine
-- TrendChain AI live: https://crypto-trend-finder.streamlit.app | GitHub: https://github.com/byanujpatel/TrendChain-AI/tree/main
+ROLES HE FITS: ${roles.join(", ")}.
+STACK: ${stack.join(", ")}.
+TEACHING: talks for residency programs; hands-on AI workshops with 10x Impact Labs.
+
+JOURNEY
+${journey.map((j) => `- ${j.when} · ${j.place}: ${j.title}. ${j.lesson}`).join("\n")}
+
+OFF THE CLOCK
+${offClock.map((o) => `- ${o.title}: ${o.text}`).join("\n")}
+
+NOW (updated ${now.updated})
+${now.items.map((i) => `- ${i}`).join("\n")}
+
+SUPPORT: people who like his work can buy him a coffee at ${site.coffeeUrl}
+
+CONTACT
+- Book a 15-minute call: ${site.bookingUrl}
+- Email: ${site.email} (replies within a day)
+${socials.map((s) => `- ${s.label}: ${s.href}`).join("\n")}
+
+FAQ
+${faqs.map((f) => `Q: ${f.q}\nA: ${f.a}`).join("\n")}
 `.trim();
 
 function fallbackAnswer(question: string) {
-  const lower = question.toLowerCase();
+  const q = question.toLowerCase();
+  const has = (...words: string[]) => words.some((w) => q.includes(w));
 
-  if (
-    lower.includes("write code") ||
-    lower.includes("sum function") ||
-    lower.includes("python function") ||
-    lower.includes("leetcode")
-  ) {
-    return "This agent is for Anuj's portfolio: projects, stack, and availability. Ask why Anuj fits an applied AI or backend role.";
+  if (has("write code", "leetcode", "homework", "function")) {
+    return "I only answer questions about Anuj's work, roles and how to reach him.";
   }
-
-  if (lower.includes("founder") || lower.includes("hire")) {
-    return "Anuj fits founder-led teams that need AI MVPs shipped: UX, APIs, LLM calls, and working demos.";
+  if (has("hire", "why", "fit", "role", "job")) {
+    return `Anuj is an AI engineer and developer advocate open to remote roles: ${roles.join(", ")}. He has shipped AI used by 10+ government departments and builds prototypes in 2–3 days.`;
   }
-
-  if (lower.includes("vani") || lower.includes("voice agent")) {
-    return "VANI is a solo-built working voice AI agent on Sarvam AI: talk, ask, and get answers by voice.";
+  if (has("production", "shipped", "government", "scale", "client")) {
+    return "At Tech Bharat AI he built an AI translation platform used by 10+ Andhra Pradesh government departments: 200+ daily users, 10K+ documents a week. He owned the LLM pipeline end to end.";
   }
-
-  if (
-    lower.includes("smriti") ||
-    lower.includes("health") ||
-    lower.includes("medication") ||
-    lower.includes("companion")
-  ) {
-    return "Smriti is Anuj's solo-built working voice health companion: families track medications, routines, and health updates by voice.";
+  if (has("vani", "voice")) {
+    return "Yes. Vani is his real-time multilingual voice agent (LiveKit + Sarvam AI), and Smriti and Awaaz are voice-first apps. Each has a demo and public code.";
   }
-
-  if (lower.includes("trend") || lower.includes("crypto") || lower.includes("youtube")) {
-    return "TrendChain AI: YouTube, Hacker News, CoinGecko, and news data -> crypto content ideas. Live app and GitHub.";
+  if (has("smriti", "health", "memory")) {
+    return projects.find((p) => p.slug === "smriti")!.built;
   }
-
-  if (lower.includes("content") || lower.includes("repurpos")) {
-    return "Content Repurposing Engine: docs, URLs, and PDFs -> platform-ready content drafts. Live app and GitHub.";
+  if (has("awaaz", "anonymous", "privacy")) {
+    return projects.find((p) => p.slug === "awaaz")!.built;
   }
-
-  if (lower.includes("demo") || lower.includes("live")) {
-    return "Confirmed working demos Anuj built solo: VANI and Smriti (both live), plus Content Repurposing Engine and TrendChain AI.";
+  if (has("outside", "hobby", "off the clock", "personal", "fun")) {
+    return "Before AI he spent a year in the Himalayas reviving 50+ mountain springs. He loves mountains, mentors, strangers' stories and building in public.";
   }
-
-  if (lower.includes("project") || lower.includes("strongest")) {
-    return "Projects: VANI (voice AI agent), Smriti (voice health companion), Content Repurposing Engine, TrendChain AI. VANI and Smriti are solo-built working demos.";
+  if (has("coffee", "support", "donate", "tip")) {
+    return `Kind of you. You can buy him a coffee at ${site.coffeeUrl}.`;
   }
-
-  if (lower.includes("backend") || lower.includes("full")) {
-    return "Backend-leaning full-stack: Python, FastAPI, APIs, LLM workflows, and clean product UI.";
+  if (has("stack", "tech", "tools")) {
+    return `Stack: ${stack.join(", ")}.`;
   }
-
-  return "Anuj builds applied AI products: LLM apps, FastAPI backends, voice agents, and full-stack MVPs. Ask about VANI, Smriti, Content Repurposing Engine, or TrendChain AI.";
+  if (has("contact", "email", "call", "reach", "book")) {
+    return `Book a 15-minute call at ${site.bookingUrl} or email ${site.email}. He replies within a day.`;
+  }
+  if (has("fast", "prototype", "poc", "how long")) {
+    return "Usually 2–3 days for a working prototype, a week at most for complex ones.";
+  }
+  return `Anuj builds voice agents, RAG systems and AI agents, and explains them in public. Ask about Vani, Smriti, Awaaz, his production work, or how to reach him.`;
 }
 
 export const POST: APIRoute = async ({ request }) => {
   let question: unknown;
-
   try {
-    const body = await request.json();
-    question = body?.question;
+    question = (await request.json())?.question;
   } catch {
     return Response.json({ error: "Invalid JSON." }, { status: 400 });
   }
-
-  if (typeof question !== "string") {
-    return Response.json({ error: "Send a question as a string." }, { status: 400 });
-  }
+  if (typeof question !== "string") return Response.json({ error: "Send a question as a string." }, { status: 400 });
 
   const trimmed = question.trim();
-
-  if (!trimmed) {
-    return Response.json({ error: "Ask a question first." }, { status: 400 });
-  }
-
-  if (trimmed.length > 600) {
-    return Response.json({ error: "Keep the question under 600 characters." }, { status: 413 });
-  }
+  if (!trimmed) return Response.json({ error: "Ask a question first." }, { status: 400 });
+  if (trimmed.length > 600) return Response.json({ error: "Keep the question under 600 characters." }, { status: 413 });
 
   const apiKey = import.meta.env.GROQ_API_KEY || process.env.GROQ_API_KEY;
-
-  if (!apiKey) {
-    return Response.json({ answer: fallbackAnswer(trimmed), mode: "fallback" });
-  }
+  if (!apiKey) return Response.json({ answer: fallbackAnswer(trimmed), mode: "fallback" });
 
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 10000);
 
   try {
-    const groqResponse = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+    const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
       method: "POST",
       signal: controller.signal,
-      headers: {
-        authorization: `Bearer ${apiKey}`,
-        "content-type": "application/json",
-      },
+      headers: { authorization: `Bearer ${apiKey}`, "content-type": "application/json" },
       body: JSON.stringify({
         model: MODEL,
         temperature: 0.35,
-        max_completion_tokens: 220,
+        max_completion_tokens: 260,
         messages: [
           {
             role: "system",
-            content: `You are the portfolio agent for ${profile.name}. Answer visitors who are deciding whether to hire or contact him.
+            content: `You are the portfolio agent for ${site.name}. Visitors are recruiters, hiring managers, founders and developers deciding whether to talk to him.
 
 Rules:
-- Speak in third person about Anuj.
-- Be direct, specific, and plain.
-- Use only the knowledge base.
-- Never state or invent metrics, numbers, or timings. The knowledge base has none.
-- VANI and Smriti are confirmed working demos he built solo.
-- Keep answers under 30 words.
-- If the knowledge base does not answer it, say that and suggest emailing ${EMAIL}.
-- Do not answer coding, homework, or general AI questions.
-- No corporate fluff.
+- Speak about Anuj in the third person. Be warm, direct and specific.
+- Use only the knowledge base. You may quote its numbers exactly; never invent or round new ones.
+- The government platform was built at Tech Bharat AI and is used by Andhra Pradesh government departments. Never say he worked directly for the government, and never call it open source.
+- Keep answers under 45 words. When it fits, end by suggesting a 15-minute call.
+- If the knowledge base doesn't answer it, say so and suggest emailing ${site.email}.
+- Don't answer coding, homework or general questions unrelated to Anuj.
 
 Knowledge base:
 ${knowledgeBase}`,
@@ -154,18 +131,10 @@ ${knowledgeBase}`,
         ],
       }),
     });
-
-    if (!groqResponse.ok) {
-      return Response.json({ answer: fallbackAnswer(trimmed), mode: "fallback" });
-    }
-
-    const data = await groqResponse.json();
+    if (!res.ok) return Response.json({ answer: fallbackAnswer(trimmed), mode: "fallback" });
+    const data = await res.json();
     const answer = data?.choices?.[0]?.message?.content?.trim();
-
-    return Response.json({
-      answer: answer || fallbackAnswer(trimmed),
-      mode: answer ? "live" : "fallback",
-    });
+    return Response.json({ answer: answer || fallbackAnswer(trimmed), mode: answer ? "live" : "fallback" });
   } catch {
     return Response.json({ answer: fallbackAnswer(trimmed), mode: "fallback" });
   } finally {
