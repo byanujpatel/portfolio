@@ -43,4 +43,4 @@ Allow: /
 User-agent: *
 Disallow: /api/
 
-Sitemap: https://byanujpatel.online/sitemap-index.xml
+Sitemap: https://www.byanujpatel.online/sitemap-index.xml
