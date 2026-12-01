@@ -5,7 +5,7 @@ import vercel from "@astrojs/vercel";
 
 export default defineConfig({
   site: "https://byanujpatel.online",
-  output: "server",
+  output: "static",
   adapter: vercel(),
   integrations: [mdx(), sitemap()],
 });
