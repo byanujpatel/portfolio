@@ -103,6 +103,12 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; }
 .polaroid figcaption span:last-child { font-family: var(--mono); font-style: normal; font-size: 11px; color: var(--faint); align-self: center; }
 .tape { position: absolute; top: -12px; left: 50%; width: 92px; height: 26px; transform: translateX(-50%) rotate(-3deg); background: rgba(224,89,42,.25); border-radius: 2px; }
 
+/* Vista photo */
+.vista { position: relative; margin-top: 56px; border-radius: 26px; overflow: hidden; box-shadow: 0 40px 80px -50px rgba(23,20,15,.6); }
+.vista img { width: 100%; height: clamp(280px, 48vw, 560px); object-fit: cover; object-position: center 60%; }
+.vista figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 60px 28px 22px; background: linear-gradient(transparent, rgba(10,12,10,.72)); color: #f3eee4; font-family: var(--serif); font-style: italic; font-size: clamp(1.1rem, 2.2vw, 1.6rem); display: flex; flex-direction: column; gap: 4px; }
+.vista figcaption .mono { font-family: var(--mono); font-style: normal; font-size: 11px; color: #f3c6b3; }
+
 /* Marquee */
 .marquee { border-block: 1px solid var(--line); overflow: hidden; background: var(--paper-2); }
 .marquee-track { display: flex; gap: 48px; width: max-content; padding: 14px 0; animation: scroll 38s linear infinite; font-family: var(--serif); font-size: clamp(1.2rem, 2.4vw, 1.6rem); color: var(--ink-2); white-space: nowrap; }

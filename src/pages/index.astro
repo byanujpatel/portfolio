@@ -70,12 +70,6 @@ const lines = Array.from({ length: 11 }, (_, i) => {
   return d;
 });
 
-const shotLines = Array.from({ length: 9 }, (_, i) => {
-  let d = `M 0 ${80 + i * 45}`;
-  for (let x = 0; x <= 400; x += 20) d += ` L ${x} ${(80 + i * 45 + Math.sin(x * 0.02 + i) * (10 + i * 2)).toFixed(1)}`;
-  return d;
-});
-
 const nowDate = new Date(now.updated).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 const marquee = ["Voice agents", "RAG", "AI agents", "LiveKit", "Sarvam AI", "Evals & guardrails", "Prototypes in 2–3 days", "Building in public", "Mountain springs"];
 const ext = { target: "_blank", rel: "noopener" };
@@ -109,18 +103,12 @@ const ext = { target: "_blank", rel: "noopener" };
       <figure class="polaroid">
         <span class="tape" aria-hidden="true"></span>
         <div class="shot">
-          {site.photo ? (
-            <img src={site.photo} alt={`${site.name}`} width="560" height="700" fetchpriority="high" />
-          ) : (
-            <>
-              <svg viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true">
-                {shotLines.map((d) => <path d={d} />)}
-              </svg>
-              <span class="initials" aria-hidden="true">a.</span>
-            </>
-          )}
+          <picture>
+            <source srcset="/images/desk-in-the-mountains.webp" type="image/webp" />
+            <img src="/images/desk-in-the-mountains.jpg" alt="Anuj Patel's laptop open on a balcony, code on screen, with Himalayan peaks behind" width="720" height="900" fetchpriority="high" decoding="async" />
+          </picture>
         </div>
-        <figcaption><span>Mid-build, somewhere uphill</span><span>29.38°N 79.45°E</span></figcaption>
+        <figcaption><span>Today's office</span><span>no filter</span></figcaption>
       </figure>
     </div>
   </section>
@@ -162,6 +150,13 @@ const ext = { target: "_blank", rel: "noopener" };
           </li>
         ))}
       </ol>
+      <figure class="vista reveal">
+        <picture>
+          <source srcset="/images/evening-in-the-mountains.webp" type="image/webp" />
+          <img src="/images/evening-in-the-mountains.jpg" alt="Evening light over snow-dusted Himalayan peaks above a green valley" width="1800" height="1350" loading="lazy" decoding="async" />
+        </picture>
+        <figcaption><span class="mono">Field note</span>The view I build with. Most of my code ships from somewhere like this.</figcaption>
+      </figure>
     </div>
   </section>
 
