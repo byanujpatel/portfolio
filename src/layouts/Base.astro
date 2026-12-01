@@ -1,6 +1,7 @@
 ---
 import "../styles/site.css";
-import { site, socials, now } from "../data/site";
+import Analytics from "@vercel/analytics/astro";
+import { site, socials, now, go } from "../data/site";
 
 interface Props {
   title: string;
@@ -56,6 +57,7 @@ const nav = [
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
     {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />}
+    <Analytics />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -68,7 +70,7 @@ const nav = [
         <nav class="nav" aria-label="Main">
           {nav.map((item) => <a href={isHome ? item.href.slice(1) : item.href}>{item.label}</a>)}
         </nav>
-        <a class="btn btn-ink btn-sm" href={site.bookingUrl} target="_blank" rel="noopener">Book a call</a>
+        <a class="btn btn-ink btn-sm" href={go("call")} target="_blank" rel="noopener" data-from="header">Book a call</a>
       </div>
     </header>
 
@@ -86,7 +88,7 @@ const nav = [
               <a href={s.href} target="_blank" rel="noopener me">{s.label}</a>
             </>
           ))}
-          {" · "}<a href={site.coffeeUrl} target="_blank" rel="noopener">☕ Buy me a coffee</a>
+          {" · "}<a href={go("coffee")} target="_blank" rel="noopener" data-from="footer">☕ Buy me a coffee</a>
         </span>
         <span>© {new Date().getFullYear()} {site.name}</span>
       </div>
@@ -98,6 +100,18 @@ const nav = [
     </div>
 
     <script>
+      import { track } from "@vercel/analytics";
+      // Custom events (recorded on Vercel Pro). On Hobby, /go/* page views carry the click counts.
+      document.addEventListener("click", (e) => {
+        const a = (e.target as HTMLElement)?.closest?.("a");
+        if (!a) return;
+        const href = a.getAttribute("href") || "";
+        const from = a.dataset.from || a.closest("section")?.id || "page";
+        if (href.startsWith("/go/")) track("outbound_click", { target: href.split("/")[2], from });
+        else if (href.startsWith("mailto:")) track("email_click", { from });
+        else if (href === "#work" || href === "#coffee") track("cta_click", { target: href.slice(1), from });
+      });
+
       const header = document.querySelector(".site-header");
       const onScroll = () => header?.classList.toggle("scrolled", window.scrollY > 8);
       onScroll();

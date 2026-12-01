@@ -12,6 +12,7 @@
     "@astrojs/mdx": "latest",
     "@astrojs/sitemap": "latest",
     "@astrojs/vercel": "latest",
+    "@vercel/analytics": "^2.0.1",
     "astro": "latest"
   },
   "devDependencies": {

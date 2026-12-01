@@ -2,7 +2,7 @@
 import Base from "../layouts/Base.astro";
 import {
   site, socials, proof, capabilities, projects, production, alsoShipped, channels, roles, stack, faqs,
-  journey, now, offClock,
+  journey, now, offClock, go,
 } from "../data/site";
 
 // ---------- Structured data ----------
@@ -91,7 +91,7 @@ const ext = { target: "_blank", rel: "noopener" };
           Now I build real-time voice agents, RAG systems and AI agents that hold up with real users, and explain them so developers trust them.
         </p>
         <div class="actions">
-          <a class="btn btn-ink" href={site.bookingUrl} {...ext}>
+          <a class="btn btn-ink" href={go("call")} {...ext}>
             Book a 15-min call
             <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" /></svg>
           </a>
@@ -198,13 +198,13 @@ const ext = { target: "_blank", rel: "noopener" };
               <p class="one">{p.oneLiner}</p>
               <div class="links">
                 {p.demo && (
-                  <a class="btn btn-ink btn-sm" href={p.demo} {...ext}>
+                  <a class="btn btn-ink btn-sm" href={go(`${p.slug}-demo`)} {...ext}>
                     Watch demo
                     <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7-4.5z" /></svg>
                   </a>
                 )}
                 {p.code && (
-                  <a class="btn btn-sm" href={p.code} {...ext}>
+                  <a class="btn btn-sm" href={go(`${p.slug}-code`)} {...ext}>
                     View code
                     <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" /></svg>
                   </a>
@@ -276,10 +276,10 @@ const ext = { target: "_blank", rel: "noopener" };
               ))}
             </div>
           ) : (
-            <p class="lede">New posts every week on <a href="https://byanujpatel.substack.com" {...ext} style="color:var(--spring)">Beyond the Demo</a>.</p>
+            <p class="lede">New posts every week on <a href={go("substack")} {...ext} style="color:var(--spring)">Beyond the Demo</a>.</p>
           )}
           <div class="channels">
-            {channels.map((c) => <a class="btn btn-sm" href={c.href} {...ext}>{c.label}: {c.cta}</a>)}
+            {channels.map((c) => <a class="btn btn-sm" href={go(c.key)} {...ext}>{c.label}: {c.cta}</a>)}
           </div>
         </div>
       </div>
@@ -360,7 +360,7 @@ const ext = { target: "_blank", rel: "noopener" };
           </div>
           <p class="cheer" id="cheer">One coffee = one more late-night build.</p>
         </div>
-        <a class="btn btn-sun" id="coffee-btn" href={site.coffeeUrl} {...ext}>Buy me a coffee</a>
+        <a class="btn btn-sun" id="coffee-btn" href={go("coffee")} {...ext}>Buy me a coffee</a>
       </div>
     </div>
   </section>
@@ -372,7 +372,7 @@ const ext = { target: "_blank", rel: "noopener" };
       <h2 id="contact-title">Hiring, or building <em>something</em>?</h2>
       <p class="lede">I'd be glad to talk. Book 15 minutes, tell me what you're working on, and we'll both know quickly whether there's a fit.</p>
       <div class="actions">
-        <a class="btn btn-ink" href={site.bookingUrl} {...ext}>
+        <a class="btn btn-ink" href={go("call")} {...ext}>
           Book a 15-min call
           <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" /></svg>
         </a>
@@ -381,16 +381,16 @@ const ext = { target: "_blank", rel: "noopener" };
       <p class="small">{site.email} · I reply within a day.</p>
       <div class="everywhere">
         {socials.map((s) => (
-          <a href={s.href} target="_blank" rel="noopener me">
+          <a href={go(s.key)} target="_blank" rel="noopener">
             <span><strong>{s.label}</strong><small>{s.handle}</small></span>
             <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" /></svg>
           </a>
         ))}
-        <a href={site.bookingUrl} {...ext}>
+        <a href={go("call")} {...ext}>
           <span><strong>Cal.com</strong><small>15-min intro call</small></span>
           <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" /></svg>
         </a>
-        <a href={site.coffeeUrl} {...ext}>
+        <a href={go("coffee")} {...ext}>
           <span><strong>Buy me a coffee</strong><small>buymeacoffee.com/byanujpatel</small></span>
           <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" /></svg>
         </a>

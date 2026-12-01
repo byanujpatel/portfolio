@@ -39,8 +39,9 @@ Allow: /
 User-agent: YouBot
 Allow: /
 
-# Keep API out of indexes
+# Keep API and tracked redirects out of indexes
 User-agent: *
 Disallow: /api/
+Disallow: /go/
 
 Sitemap: https://www.byanujpatel.online/sitemap-index.xml

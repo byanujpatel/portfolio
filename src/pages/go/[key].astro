@@ -1,0 +1,37 @@
+---
+import Analytics from "@vercel/analytics/astro";
+import { goTargets } from "../../data/site";
+
+export function getStaticPaths() {
+  return Object.entries(goTargets).map(([key, t]) => ({ params: { key }, props: { label: t.label, href: t.href } }));
+}
+
+const { label, href } = Astro.props as { label: string; href: string };
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{label} · Anuj Patel</title>
+    <link rel="canonical" href={href} />
+    <meta http-equiv="refresh" content={`2; url=${href}`} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style>
+      body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #f3eee4; color: #17140f; font: 16px/1.5 ui-sans-serif, -apple-system, "Segoe UI", sans-serif; }
+      p { text-align: center; }
+      a { color: #0f6e74; font-weight: 600; }
+    </style>
+    <Analytics />
+  </head>
+  <body data-href={href}>
+    <p>Taking you to {label}…<br /><a href={href}>Continue</a></p>
+    <script>
+      // Give the analytics beacon a moment to send, then forward.
+      const target = document.body.dataset.href;
+      if (target) setTimeout(() => location.replace(target), 350);
+    </script>
+  </body>
+</html>

@@ -17,12 +17,12 @@ export const site = {
 } as const;
 
 export const socials = [
-  { label: "LinkedIn", handle: "in/byanujpatel", href: "https://www.linkedin.com/in/byanujpatel" },
-  { label: "X", handle: "@byanujpatel", href: "https://x.com/byanujpatel" },
-  { label: "GitHub", handle: "byanujpatel", href: "https://github.com/byanujpatel" },
-  { label: "Substack", handle: "Beyond the Demo", href: "https://byanujpatel.substack.com" },
-  { label: "YouTube", handle: "@byanujpatel", href: "https://www.youtube.com/@byanujpatel" },
-  { label: "Medium", handle: "@byanujpatel", href: "https://byanujpatel.medium.com" },
+  { key: "linkedin", label: "LinkedIn", handle: "in/byanujpatel", href: "https://www.linkedin.com/in/byanujpatel" },
+  { key: "x", label: "X", handle: "@byanujpatel", href: "https://x.com/byanujpatel" },
+  { key: "github", label: "GitHub", handle: "byanujpatel", href: "https://github.com/byanujpatel" },
+  { key: "substack", label: "Substack", handle: "Beyond the Demo", href: "https://byanujpatel.substack.com" },
+  { key: "youtube", label: "YouTube", handle: "@byanujpatel", href: "https://www.youtube.com/@byanujpatel" },
+  { key: "medium", label: "Medium", handle: "@byanujpatel", href: "https://byanujpatel.medium.com" },
 ] as const;
 
 export const proof = [
@@ -119,6 +119,7 @@ export const alsoShipped = [
 
 export const channels = [
   {
+    key: "substack",
     label: "Substack",
     title: "Beyond the Demo",
     text: "Weekly breakdowns of voice agents, RAG and agents: the code, the numbers and what broke.",
@@ -126,6 +127,7 @@ export const channels = [
     cta: "Subscribe",
   },
   {
+    key: "youtube",
     label: "YouTube",
     title: "Build videos",
     text: "Demos and walkthroughs of what I build, from voice pipelines to agents.",
@@ -133,6 +135,7 @@ export const channels = [
     cta: "Watch",
   },
   {
+    key: "medium",
     label: "Medium",
     title: "Guides",
     text: "Plain-English guides, like how RAG gives AI knowledge about your company.",
@@ -140,6 +143,7 @@ export const channels = [
     cta: "Read",
   },
   {
+    key: "call",
     label: "Talks & workshops",
     title: "Teaching",
     text: "Talks for residency programs and hands-on AI workshops with 10x Impact Labs.",
@@ -240,3 +244,20 @@ export const offClock = [
   { title: "Strangers' stories", text: "Travellers who quit, got laid off, or just got bored, and ended up at the same hostel table in Jaipur." },
   { title: "Building in public", text: "Every build, failure and lesson goes out on LinkedIn, X and Substack." },
 ] as const;
+
+// Tracked outbound links. Each /go/<key>/ page records a Vercel Analytics page view,
+// then forwards the visitor. That gives per-destination click counts on the free plan.
+export const goTargets: Record<string, { label: string; href: string }> = {
+  call: { label: "Book a 15-min call", href: site.bookingUrl },
+  coffee: { label: "Buy me a coffee", href: site.coffeeUrl },
+  ...Object.fromEntries(socials.map((s) => [s.key, { label: s.label, href: s.href }])),
+  ...Object.fromEntries(
+    projects.flatMap((p) => [
+      ...(p.demo ? [[`${p.slug}-demo`, { label: `${p.name} demo`, href: p.demo }]] : []),
+      ...(p.code ? [[`${p.slug}-code`, { label: `${p.name} code`, href: p.code }]] : []),
+      ...(p.live ? [[`${p.slug}-live`, { label: `${p.name} live app`, href: p.live }]] : []),
+    ]),
+  ),
+};
+
+export const go = (key: string) => `/go/${key}/`;

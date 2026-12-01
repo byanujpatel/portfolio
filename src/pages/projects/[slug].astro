@@ -1,6 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { site, projects, type Project } from "../../data/site";
+import { site, projects, go, type Project } from "../../data/site";
 
 export function getStaticPaths() {
   return projects.map((p) => ({ params: { slug: p.slug }, props: { project: p } }));
@@ -67,9 +67,9 @@ const ext = { target: "_blank", rel: "noopener" };
       {project.meaning && <p class="meaning" lang="hi">{project.meaning}</p>}
       <p class="one">{project.oneLiner}</p>
       <div class="links">
-        {project.demo && <a class="btn btn-ink" href={project.demo} {...ext}>Watch demo</a>}
-        {project.code && <a class="btn" href={project.code} {...ext}>View code</a>}
-        {project.live && <a class="btn" href={project.live} {...ext}>Try the live app</a>}
+        {project.demo && <a class="btn btn-ink" href={go(`${project.slug}-demo`)} {...ext}>Watch demo</a>}
+        {project.code && <a class="btn" href={go(`${project.slug}-code`)} {...ext}>View code</a>}
+        {project.live && <a class="btn" href={go(`${project.slug}-live`)} {...ext}>Try the live app</a>}
       </div>
 
       <div class="detail-grid">
@@ -83,7 +83,7 @@ const ext = { target: "_blank", rel: "noopener" };
         <h2 style="margin-top:44px">Stack</h2>
         <ul class="chips" style="margin-top:12px">{project.stack.map((t) => <li>{t}</li>)}</ul>
         <h2 style="margin-top:44px">Want something <em>like this</em>?</h2>
-        <p>I build working prototypes in 2–3 days. <a href={site.bookingUrl} {...ext} style="color:var(--spring);font-weight:600">Book a 15-minute call</a> and tell me what you're working on. Or, if this helped you, <a href={site.coffeeUrl} {...ext} style="color:var(--sun);font-weight:600">buy me a coffee</a>.</p>
+        <p>I build working prototypes in 2–3 days. <a href={go("call")} {...ext} style="color:var(--spring);font-weight:600">Book a 15-minute call</a> and tell me what you're working on. Or, if this helped you, <a href={go("coffee")} {...ext} style="color:var(--sun);font-weight:600">buy me a coffee</a>.</p>
       </div>
     </div>
   </article>
