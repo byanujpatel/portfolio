@@ -1,0 +1,182 @@
+// Single source of content for the site. Wording follows ../KNOWLEDGE-BASE.md.
+
+export const site = {
+  url: "https://byanujpatel.online",
+  name: "Anuj Patel",
+  role: "AI Engineer & Developer Advocate",
+  availability: "Open to remote roles · Works globally",
+  intro:
+    "I build voice agents, RAG systems and AI agents that hold up with real users, and I explain them so developers and customers trust them.",
+  email: "byanujpatel@gmail.com",
+  bookingUrl: "https://cal.com/anuj-patel-xhrcwq/intro-call",
+  photo: "", // set to "/anuj.jpg" once the photo is in public/
+  title: "Anuj Patel | AI Engineer & Developer Advocate, Voice AI",
+  description:
+    "Anuj Patel builds real-time voice AI agents, AI agents and RAG systems. Shipped AI used by 10+ government departments. Live demos, code and client POCs.",
+} as const;
+
+export const socials = [
+  { label: "LinkedIn", handle: "in/byanujpatel", href: "https://www.linkedin.com/in/byanujpatel" },
+  { label: "X", handle: "@byanujpatel", href: "https://x.com/byanujpatel" },
+  { label: "GitHub", handle: "byanujpatel", href: "https://github.com/byanujpatel" },
+  { label: "Substack", handle: "Beyond the Demo", href: "https://byanujpatel.substack.com" },
+  { label: "YouTube", handle: "@byanujpatel", href: "https://www.youtube.com/@byanujpatel" },
+  { label: "Medium", handle: "@byanujpatel", href: "https://byanujpatel.medium.com" },
+] as const;
+
+export const proof = [
+  { value: "10+", label: "government departments use an AI platform I built" },
+  { value: "10K+", label: "documents a week through that pipeline" },
+  { value: "2–3 days", label: "from idea to a working prototype" },
+] as const;
+
+export const capabilities = [
+  {
+    title: "Build",
+    text: "A working AI prototype in 2–3 days, then taken to production with evals, guardrails and human review.",
+  },
+  {
+    title: "Explain",
+    text: "Demos, tutorials, talks and workshops that help developers understand and adopt what you've built.",
+  },
+  {
+    title: "Work with customers",
+    text: "Scope the problem with them, ship something they can use, and turn their feedback into the next version.",
+  },
+] as const;
+
+export type Project = {
+  slug: string;
+  name: string;
+  kind: string;
+  oneLiner: string;
+  problem: string;
+  built: string;
+  stack: string[];
+  demo?: string;
+  code?: string;
+  live?: string;
+};
+
+export const projects: Project[] = [
+  {
+    slug: "vani",
+    name: "Vani",
+    kind: "Real-time voice agent",
+    oneLiner: "Speak in your own language and learn English through a live voice conversation.",
+    problem: "Text-first AI leaves out people who would rather speak, especially across languages.",
+    built:
+      "A multilingual voice tutor: it detects the language you speak and replies in real time over a LiveKit session, with Sarvam AI handling speech in and out.",
+    stack: ["LiveKit", "Sarvam AI", "Python", "LLMs"],
+    demo: "https://x.com/byanujpatel/status/2089730103928598667",
+    code: "https://github.com/byanujpatel/Sarvam-AI/tree/main/VANI-Project",
+  },
+  {
+    slug: "smriti",
+    name: "Smriti",
+    kind: "Voice-first AI memory",
+    oneLiner: "A health memory for seniors: speak, type or upload, then ask and get dated, cited answers.",
+    problem: "Prescriptions, reports and doctor visits end up scattered across chats, PDFs and paper.",
+    built:
+      "A voice-first memory companion that records a health journey over months and answers questions with dates and citations. It can run fully offline.",
+    stack: ["Python", "Groq Whisper", "Llama 3.3", "Supermemory"],
+    demo: "https://www.loom.com/share/f6fe1c9af4114ef2beac02f61ad1bc37",
+    code: "https://github.com/byanujpatel/Smriti-Health-Companion",
+    live: "https://smriti-health-companion.onrender.com/",
+  },
+  {
+    slug: "awaaz",
+    name: "Awaaz",
+    kind: "Anonymous voice reports",
+    oneLiner: "Speak up without anyone knowing it was you.",
+    problem: "Most people never report a problem because they're afraid of being identified.",
+    built:
+      "You speak, a self-hosted speech and anonymity service removes names and identifying details, and the post goes out encrypted over Logos Messaging. No accounts and no central server.",
+    stack: ["Expo / React Native", "TypeScript", "Parakeet STT", "Qwen on MLX", "Logos / Waku"],
+    demo: "https://www.youtube.com/watch?v=tnFQhlZLNxo",
+    code: "https://github.com/byanujpatel/Awaaz",
+  },
+];
+
+export const production = {
+  name: "AI translation platform",
+  kind: "Production · Tech Bharat AI · Sep 2025 – Feb 2026",
+  text:
+    "Used by 10+ Andhra Pradesh government departments, with 200+ daily users and 10K+ documents a week. I engineered the LLM pipeline end to end: ingestion, inference, validation and human-in-the-loop feedback.",
+  stack: ["Gemini", "Python", "LLM pipelines", "Human-in-the-loop"],
+  note: "Client system. Numbers are shareable; the code is private.",
+};
+
+export const alsoShipped = [
+  "Enterprise knowledge assistant that answers from private documents, with citations (RAG)",
+  "OCR + LLM healthcare extraction at 95%+ accuracy",
+];
+
+export const channels = [
+  {
+    label: "Substack",
+    title: "Beyond the Demo",
+    text: "Weekly breakdowns of voice agents, RAG and agents: the code, the numbers and what broke.",
+    href: "https://byanujpatel.substack.com",
+    cta: "Subscribe",
+  },
+  {
+    label: "YouTube",
+    title: "Build videos",
+    text: "Demos and walkthroughs of what I build, from voice pipelines to agents.",
+    href: "https://www.youtube.com/@byanujpatel",
+    cta: "Watch",
+  },
+  {
+    label: "Medium",
+    title: "Guides",
+    text: "Plain-English guides, like how RAG gives AI knowledge about your company.",
+    href: "https://byanujpatel.medium.com",
+    cta: "Read",
+  },
+  {
+    label: "Talks & workshops",
+    title: "Teaching",
+    text: "Talks for residency programs and hands-on AI workshops with 10x Impact Labs.",
+    href: "https://cal.com/anuj-patel-xhrcwq/intro-call",
+    cta: "Invite me",
+  },
+] as const;
+
+export const roles = [
+  "Developer Advocate / DevRel",
+  "Solutions Engineer",
+  "Forward-Deployed Engineer",
+  "AI Engineer (voice & agents)",
+] as const;
+
+export const stack = [
+  "Python", "FastAPI", "LangGraph", "LiveKit", "Sarvam AI", "pgvector", "AWS", "Gemini", "OpenAI", "Agno",
+] as const;
+
+export const faqs = [
+  {
+    q: "What roles is Anuj looking for?",
+    a: "Remote roles with global teams: Developer Advocate or DevRel, Solutions or Forward-Deployed Engineer, and AI Engineer on voice or agent products.",
+  },
+  {
+    q: "What has Anuj shipped to production?",
+    a: "An AI translation platform used by 10+ Andhra Pradesh government departments (at Tech Bharat AI), with 200+ daily users and 10K+ documents a week. Also an enterprise RAG knowledge assistant with citations and an OCR + LLM healthcare extractor at 95%+ accuracy.",
+  },
+  {
+    q: "How fast can Anuj build an AI prototype?",
+    a: "Usually 2–3 days for a working proof of concept, and a week at most for more complex ones. Then it can be taken to production with evals, guardrails and human review.",
+  },
+  {
+    q: "Can Anuj build real-time voice agents?",
+    a: "Yes. Vani is a real-time multilingual voice agent built with LiveKit and Sarvam AI, and Smriti and Awaaz are voice-first apps. Each has a demo and public code.",
+  },
+  {
+    q: "Does Anuj work remotely with global teams?",
+    a: "Yes. He works remotely with teams anywhere, with overlap hours and async updates.",
+  },
+  {
+    q: "How do I contact Anuj?",
+    a: "Book a 15-minute intro call at cal.com/anuj-patel-xhrcwq/intro-call or email byanujpatel@gmail.com. He replies within a day.",
+  },
+] as const;

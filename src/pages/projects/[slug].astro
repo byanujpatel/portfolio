@@ -1,0 +1,89 @@
+---
+import Base from "../../layouts/Base.astro";
+import { site, projects, type Project } from "../../data/site";
+
+export function getStaticPaths() {
+  return projects.map((p) => ({ params: { slug: p.slug }, props: { project: p } }));
+}
+
+const { project } = Astro.props as { project: Project };
+
+const howItWorks: Record<string, string[]> = {
+  vani: [
+    "You speak in your own language. Sarvam AI turns speech into text and detects which language you used.",
+    "An LLM replies as an English tutor, and Sarvam AI speaks the answer back.",
+    "LiveKit carries the audio both ways and keeps the agent session alive, so the conversation feels real-time. The hard part was latency: every step from speech to response adds delay, and the whole pipeline has to be tuned together.",
+  ],
+  smriti: [
+    "A senior speaks in Hindi or English, types, or uploads a prescription. Groq Whisper transcribes speech, and a vision model reads prescriptions.",
+    "Llama 3.3 structures each note into typed memory entries with dates, entities and tags, stored in Supermemory for semantic search.",
+    "When a family member asks a question, Smriti retrieves the relevant memories and answers with dates and quotes. It can also run fully offline.",
+  ],
+  awaaz: [
+    "You speak about a problem in a voice room. A self-hosted speech service (Parakeet STT, Qwen on MLX) transcribes it and removes names and identifying details.",
+    "The anonymised post is encrypted and shared over the Logos / Waku messaging network.",
+    "There are no accounts and no central server, so nothing ties the message back to you. Built at Dhun, Rajasthan (Field Station ZuGrama × Logos).",
+  ],
+};
+
+const steps = howItWorks[project.slug] ?? [];
+const path = `/projects/${project.slug}/`;
+const url = `${site.url}${path}`;
+const title = `${project.name}: ${project.kind} | ${site.name}`;
+const description = `${project.oneLiner} ${project.name} is built by ${site.name} with ${project.stack.join(", ")}. Watch the demo and read the code.`;
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": `${url}#code`,
+      name: project.name,
+      description: `${project.oneLiner} ${project.built}`,
+      url,
+      ...(project.code ? { codeRepository: project.code } : {}),
+      programmingLanguage: project.stack,
+      author: { "@type": "Person", "@id": `${site.url}/#person`, name: site.name, url: `${site.url}/` },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${site.url}/` },
+        { "@type": "ListItem", position: 2, name: "Work", item: `${site.url}/#work` },
+        { "@type": "ListItem", position: 3, name: project.name, item: url },
+      ],
+    },
+  ],
+};
+const ext = { target: "_blank", rel: "noopener" };
+---
+
+<Base title={title} description={description} path={path} schema={schema}>
+  <article class="detail">
+    <div class="wrap">
+      <a class="back" href="/#work">← All work</a>
+      <p class="kind">{project.kind}</p>
+      <h1>{project.name}</h1>
+      <p class="one">{project.oneLiner}</p>
+      <div class="links">
+        {project.demo && <a class="btn btn-primary" href={project.demo} {...ext}>Watch demo</a>}
+        {project.code && <a class="btn" href={project.code} {...ext}>View code</a>}
+        {project.live && <a class="btn" href={project.live} {...ext}>Try the live app</a>}
+      </div>
+
+      <div class="detail-grid">
+        <div class="card"><h3>Problem</h3><p>{project.problem}</p></div>
+        <div class="card"><h3>What I built</h3><p>{project.built}</p></div>
+      </div>
+
+      <div class="prose">
+        <h2>How it works</h2>
+        {steps.map((s) => <p>{s}</p>)}
+        <h2>Stack</h2>
+        <ul class="chips" style="margin-top:8px">{project.stack.map((t) => <li>{t}</li>)}</ul>
+        <h2>Want something like this?</h2>
+        <p>I build working prototypes in 2–3 days. <a href={site.bookingUrl} {...ext} style="color:var(--accent-ink);font-weight:600">Book a 15-minute call</a> and tell me what you're working on.</p>
+      </div>
+    </div>
+  </article>
+</Base>

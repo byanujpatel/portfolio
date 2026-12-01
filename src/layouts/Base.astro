@@ -1,0 +1,107 @@
+---
+import "../styles/site.css";
+import { site, socials } from "../data/site";
+
+interface Props {
+  title: string;
+  description: string;
+  path?: string;
+  schema?: Record<string, unknown>;
+  ogType?: string;
+}
+
+const { title, description, path = "/", schema, ogType = "website" } = Astro.props;
+const canonical = new URL(path, site.url).toString();
+const ogImage = `${site.url}/og-image.png`;
+const isHome = path === "/";
+const nav = [
+  { label: "Work", href: "/#work" },
+  { label: "Writing", href: "/#writing" },
+  { label: "FAQ", href: "/#faq" },
+  { label: "Contact", href: "/#contact" },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={site.name} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#fbfbfa" />
+    <meta name="google-site-verification" content="l4kqyExiNKJyqOllK04zRTyC_zlqxPWtiZ96hEyyD9Q" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@byanujpatel" />
+    <meta name="twitter:creator" content="@byanujpatel" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/" aria-label={`${site.name}, home`}>
+          <span class="mark" aria-hidden="true">AP</span>
+          <span>{site.name}</span>
+        </a>
+        <nav class="nav" aria-label="Main">
+          {nav.map((item) => <a href={isHome ? item.href.slice(1) : item.href}>{item.label}</a>)}
+        </nav>
+        <a class="btn btn-primary btn-sm" href={site.bookingUrl} target="_blank" rel="noopener">Book a call</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>© {new Date().getFullYear()} {site.name} · {site.role}</span>
+        <span>
+          {socials.map((s, i) => (
+            <>
+              {i > 0 && " · "}
+              <a href={s.href} target="_blank" rel="noopener me">{s.label}</a>
+            </>
+          ))}
+        </span>
+      </div>
+    </footer>
+
+    <script>
+      const header = document.querySelector(".site-header");
+      const onScroll = () => header?.classList.toggle("scrolled", window.scrollY > 8);
+      onScroll();
+      window.addEventListener("scroll", onScroll, { passive: true });
+
+      const items = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver((entries) => {
+          for (const e of entries) if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+        }, { rootMargin: "0px 0px -8% 0px" });
+        items.forEach((el) => io.observe(el));
+      } else {
+        items.forEach((el) => el.classList.add("in"));
+      }
+    </script>
+    <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
+  </body>
+</html>
