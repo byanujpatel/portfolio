@@ -2,19 +2,15 @@
 import Base from "../layouts/Base.astro";
 import {
   site, socials, proof, capabilities, projects, production, alsoShipped, channels, roles, stack, faqs,
+  journey, now, offClock,
 } from "../data/site";
 
+// ---------- Structured data ----------
 const personId = `${site.url}/#person`;
 const schema = {
   "@context": "https://schema.org",
   "@graph": [
-    {
-      "@type": "ProfilePage",
-      "@id": `${site.url}/#profile`,
-      url: `${site.url}/`,
-      name: site.title,
-      mainEntity: { "@id": personId },
-    },
+    { "@type": "ProfilePage", "@id": `${site.url}/#profile`, url: `${site.url}/`, name: site.title, mainEntity: { "@id": personId } },
     {
       "@type": "Person",
       "@id": personId,
@@ -22,79 +18,165 @@ const schema = {
       url: `${site.url}/`,
       ...(site.photo ? { image: `${site.url}${site.photo}` } : {}),
       jobTitle: site.role,
-      description: `${site.name} is an AI engineer and developer advocate who builds real-time voice AI agents, AI agents and RAG systems, ships client prototypes in 2–3 days, and publishes open-source builds and breakdowns.`,
+      description: `${site.name} is an AI engineer and developer advocate who builds real-time voice AI agents, AI agents and RAG systems, ships client prototypes in 2–3 days, and publishes open-source builds and breakdowns. Before AI, he revived 50+ mountain springs in the Himalayas.`,
       email: `mailto:${site.email}`,
-      sameAs: socials.map((s) => s.href),
+      sameAs: [...socials.map((s) => s.href), site.coffeeUrl],
       knowsAbout: [
         "Real-time voice AI", "Voice agents", "AI agents", "Retrieval-Augmented Generation", "LLM pipelines",
-        "Developer relations", "LiveKit", "Sarvam AI", "Python", "FastAPI", "LangGraph",
+        "Developer relations", "LiveKit", "Sarvam AI", "Python", "FastAPI", "LangGraph", "Water conservation",
       ],
       alumniOf: { "@type": "CollegeOrUniversity", name: "University of Göttingen" },
     },
     {
       "@type": "FAQPage",
       "@id": `${site.url}/#faq`,
-      mainEntity: faqs.map((f) => ({
-        "@type": "Question",
-        name: f.q,
-        acceptedAnswer: { "@type": "Answer", text: f.a },
-      })),
+      mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
     },
   ],
 };
 
+// ---------- Latest writing from Substack (fetched at build time) ----------
+type Post = { title: string; link: string; date: string };
+let posts: Post[] = [];
+try {
+  const res = await fetch("https://byanujpatel.substack.com/feed", { signal: AbortSignal.timeout(6000) });
+  if (res.ok) {
+    const xml = await res.text();
+    posts = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].slice(0, 5).map((m) => {
+      const item = m[1];
+      const title = item.match(/<title><!\[CDATA\[([\s\S]*?)\]\]><\/title>/)?.[1]?.trim() ?? "";
+      const link = item.match(/<link>([\s\S]*?)<\/link>/)?.[1]?.trim() ?? "";
+      const raw = item.match(/<pubDate>([\s\S]*?)<\/pubDate>/)?.[1] ?? "";
+      const date = raw ? new Date(raw).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "";
+      return { title, link, date };
+    }).filter((p) => p.title && p.link);
+  }
+} catch {
+  posts = [];
+}
+
+// ---------- Topographic lines that become sound waves ----------
+const W = 1440, H = 900;
+const lines = Array.from({ length: 11 }, (_, i) => {
+  const base = 120 + i * 68;
+  const amp = 18 + Math.sin(i * 1.7) * 14 + (i > 6 ? (i - 6) * 9 : 0);
+  const freq = 0.0032 + i * 0.00035;
+  const phase = i * 0.9;
+  let d = `M -40 ${base}`;
+  for (let x = -40; x <= W + 40; x += 24) {
+    const y = base + Math.sin(x * freq + phase) * amp + Math.sin(x * freq * 2.7 + phase) * (amp * 0.35);
+    d += ` L ${x} ${y.toFixed(1)}`;
+  }
+  return d;
+});
+
+const shotLines = Array.from({ length: 9 }, (_, i) => {
+  let d = `M 0 ${80 + i * 45}`;
+  for (let x = 0; x <= 400; x += 20) d += ` L ${x} ${(80 + i * 45 + Math.sin(x * 0.02 + i) * (10 + i * 2)).toFixed(1)}`;
+  return d;
+});
+
+const nowDate = new Date(now.updated).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+const marquee = ["Voice agents", "RAG", "AI agents", "LiveKit", "Sarvam AI", "Evals & guardrails", "Prototypes in 2–3 days", "Building in public", "Mountain springs"];
 const ext = { target: "_blank", rel: "noopener" };
 ---
 
 <Base title={site.title} description={site.description} schema={schema} ogType="profile">
   <!-- HERO -->
-  <section class="hero">
+  <section class="hero" aria-labelledby="hero-title">
+    <svg class="topo" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      {lines.map((d) => <path class="wave" d={d} />)}
+    </svg>
     <div class="wrap hero-grid">
       <div>
-        <span class="pill"><span class="dot" aria-hidden="true"></span>{site.availability}</span>
-        <h1>{site.name}<span class="role">{site.role}</span></h1>
-        <p class="intro">{site.intro}</p>
+        <span class="status"><span class="dot" aria-hidden="true"></span>{site.availability}</span>
+        <p class="hello">Hi, I'm {site.name}.</p>
+        <h1 id="hero-title">I build AI that <em>listens</em><span class="sun">.</span></h1>
+        <p class="role">
+          <strong>AI engineer & developer advocate.</strong> Before code, I revived 50+ mountain springs in the Himalayas.
+          Now I build real-time voice agents, RAG systems and AI agents that hold up with real users, and explain them so developers trust them.
+        </p>
         <div class="actions">
-          <a class="btn btn-primary" href={site.bookingUrl} {...ext}>
+          <a class="btn btn-ink" href={site.bookingUrl} {...ext}>
             Book a 15-min call
             <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" /></svg>
           </a>
           <a class="btn" href="#work">See my work</a>
         </div>
-        <div class="social-row" aria-label="Profiles">
-          {socials.map((s) => <a href={s.href} target="_blank" rel="noopener me">{s.label}</a>)}
+        <a class="coffee-link" href="#coffee"><span aria-hidden="true">☕</span> or buy me a coffee</a>
+      </div>
+
+      <figure class="polaroid">
+        <span class="tape" aria-hidden="true"></span>
+        <div class="shot">
+          {site.photo ? (
+            <img src={site.photo} alt={`${site.name}`} width="560" height="700" fetchpriority="high" />
+          ) : (
+            <>
+              <svg viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true">
+                {shotLines.map((d) => <path d={d} />)}
+              </svg>
+              <span class="initials" aria-hidden="true">a.</span>
+            </>
+          )}
         </div>
-      </div>
-      <div class="portrait" aria-hidden={site.photo ? undefined : "true"}>
-        {site.photo
-          ? <img src={site.photo} alt={site.name} width="440" height="440" fetchpriority="high" />
-          : "AP"}
-      </div>
+        <figcaption><span>Mid-build, somewhere uphill</span><span>29.38°N 79.45°E</span></figcaption>
+      </figure>
     </div>
   </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      {[...marquee, ...marquee].map((m) => <span>{m}</span>)}
+    </div>
+  </div>
 
   <!-- PROOF -->
   <section aria-label="Proof">
     <div class="wrap">
       <div class="proof">
-        {proof.map((p) => (
-          <div><strong>{p.value}</strong><span>{p.label}</span></div>
-        ))}
+        {proof.map((p) => <div class="reveal"><strong>{p.value}</strong><span>{p.label}</span></div>)}
       </div>
       <p class="proof-note">Government platform built at Tech Bharat AI for Andhra Pradesh government departments.</p>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section id="story" class="section" aria-labelledby="story-title">
+    <div class="wrap">
+      <div class="head">
+        <p class="mono">01 · The path so far</p>
+        <div>
+          <h2 id="story-title">From mountain <em>springs</em> to voice that listens.</h2>
+          <p class="lede">An unusual route into AI. It's why I care about the whole system around a model, not just the model.</p>
+        </div>
+      </div>
+      <ol class="section-body journey">
+        {journey.map((j) => (
+          <li class="stop reveal">
+            <p class="when">{j.when}</p>
+            <h3>{j.place}</h3>
+            <p class="coords">{j.coords}</p>
+            <p class="t">{j.title}</p>
+            <p>{j.lesson}</p>
+          </li>
+        ))}
+      </ol>
     </div>
   </section>
 
   <!-- WHAT I DO -->
   <section class="section" aria-labelledby="do-title">
     <div class="wrap">
-      <p class="eyebrow">What I can do for your team</p>
-      <h2 id="do-title">Build it, explain it, and ship it with the people who use it.</h2>
-      <div class="section-body cards-3">
+      <div class="head">
+        <p class="mono">02 · For your team</p>
+        <h2 id="do-title">Build it, explain it, <em>ship it</em> with the people who use it.</h2>
+      </div>
+      <div class="section-body caps">
         {capabilities.map((c, i) => (
-          <article class="card reveal">
-            <span class="num">0{i + 1}</span>
-            <h3 style="margin-top:10px">{c.title}</h3>
+          <article class="cap reveal">
+            <span class="n">0{i + 1}</span>
+            <h3>{c.title}</h3>
             <p>{c.text}</p>
           </article>
         ))}
@@ -105,19 +187,23 @@ const ext = { target: "_blank", rel: "noopener" };
   <!-- WORK -->
   <section id="work" class="section" aria-labelledby="work-title">
     <div class="wrap">
-      <p class="eyebrow">Work</p>
-      <h2 id="work-title">Things I've built that people can try.</h2>
-      <p class="lede">Each project has a demo you can watch and code you can read. The live app is linked from the code.</p>
+      <div class="head">
+        <p class="mono">03 · Work</p>
+        <div>
+          <h2 id="work-title">Things I've built that you can <em>try</em>.</h2>
+          <p class="lede">Every project has a demo to watch and code to read. The live app is linked from the code.</p>
+        </div>
+      </div>
       <div class="section-body projects">
         {projects.map((p) => (
           <article class="project reveal">
             <div>
               <p class="kind">{p.kind}</p>
-              <h3>{p.name}</h3>
+              <h3>{p.name}{p.meaning && <small lang="hi">{p.meaning}</small>}</h3>
               <p class="one">{p.oneLiner}</p>
               <div class="links">
                 {p.demo && (
-                  <a class="btn btn-primary btn-sm" href={p.demo} {...ext}>
+                  <a class="btn btn-ink btn-sm" href={p.demo} {...ext}>
                     Watch demo
                     <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7-4.5z" /></svg>
                   </a>
@@ -148,30 +234,59 @@ const ext = { target: "_blank", rel: "noopener" };
           </div>
           <dl>
             <div><dt>Stack</dt><dd><ul class="chips">{production.stack.map((t) => <li>{t}</li>)}</ul></dd></div>
-            <div>
-              <dt>Also shipped</dt>
-              <dd><ul class="also">{alsoShipped.map((a) => <li>{a}</li>)}</ul></dd>
-            </div>
+            <div><dt>Also shipped</dt><dd><ul class="also">{alsoShipped.map((a) => <li>{a}</li>)}</ul></dd></div>
           </dl>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- WRITING & TALKS -->
-  <section id="writing" class="section" aria-labelledby="writing-title">
+  <!-- OFF THE CLOCK -->
+  <section class="section" aria-labelledby="off-title">
     <div class="wrap">
-      <p class="eyebrow">Writing & talks</p>
-      <h2 id="writing-title">I explain what I build, in public.</h2>
-      <div class="section-body cards-4">
-        {channels.map((c) => (
-          <a class="card channel reveal" href={c.href} {...ext}>
-            <span class="label">{c.label}</span>
-            <h3>{c.title}</h3>
-            <p>{c.text}</p>
-            <span class="go">{c.cta} →</span>
-          </a>
+      <div class="head">
+        <p class="mono">04 · Off the clock</p>
+        <h2 id="off-title">The person behind the <em>pull requests</em>.</h2>
+      </div>
+      <div class="section-body off">
+        {offClock.map((o) => (
+          <article class="reveal"><h3>{o.title}</h3><p>{o.text}</p></article>
         ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- NOW + WRITING -->
+  <section id="now" class="section" aria-labelledby="now-title">
+    <div class="wrap">
+      <div class="head">
+        <p class="mono">05 · Now</p>
+        <div>
+          <h2 id="now-title">What I'm <em>building</em> this week.</h2>
+          <p class="lede">I update this regularly, so it's worth checking back.</p>
+        </div>
+      </div>
+      <div id="writing" class="section-body now-wrap">
+        <div class="now reveal">
+          <p class="mono">Updated {nowDate}</p>
+          <h3>Right now</h3>
+          <ul>{now.items.map((i) => <li>{i}</li>)}</ul>
+        </div>
+        <div class="reveal">
+          <p class="mono" style="margin-bottom:12px">Latest from Beyond the Demo</p>
+          {posts.length > 0 ? (
+            <div class="posts">
+              {posts.map((p) => (
+                <a href={p.link} {...ext}><strong>{p.title}</strong><time>{p.date}</time></a>
+              ))}
+            </div>
+          ) : (
+            <p class="lede">New posts every week on <a href="https://byanujpatel.substack.com" {...ext} style="color:var(--spring)">Beyond the Demo</a>.</p>
+          )}
+          <div class="channels">
+            {channels.map((c) => <a class="btn btn-sm" href={c.href} {...ext}>{c.label}: {c.cta}</a>)}
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -180,17 +295,14 @@ const ext = { target: "_blank", rel: "noopener" };
   <section id="faq" class="section" aria-labelledby="faq-title">
     <div class="wrap split">
       <div>
-        <p class="eyebrow">For recruiters</p>
-        <h2 id="faq-title">Roles where I'd add the most.</h2>
+        <p class="mono" style="color:var(--sun)">06 · For recruiters</p>
+        <h2 id="faq-title" style="margin-top:12px">Roles where I'd add the <em>most</em>.</h2>
         <ul class="roles">{roles.map((r) => <li>{r}</li>)}</ul>
         <p class="stack-line"><strong>Stack:</strong> {stack.join(" · ")}</p>
       </div>
       <div class="faq">
         {faqs.map((f) => (
-          <details>
-            <summary>{f.q}</summary>
-            <p>{f.a}</p>
-          </details>
+          <details><summary>{f.q}</summary><p>{f.a}</p></details>
         ))}
       </div>
     </div>
@@ -201,8 +313,8 @@ const ext = { target: "_blank", rel: "noopener" };
     <div class="wrap">
       <div class="ask">
         <div>
-          <p class="eyebrow">Ask the portfolio</p>
-          <h2 id="ask-title">Ask anything about my work.</h2>
+          <p class="mono">07 · Ask the portfolio</p>
+          <h2 id="ask-title" style="margin-top:12px">Go on, ask it <em>anything</em>.</h2>
           <p class="lede">A small AI agent that answers from what's on this page: projects, stack, roles and how to reach me.</p>
           <p class="fine">AI guide, not Anuj. Questions are sent to Groq to generate an answer, so don't share anything sensitive.</p>
         </div>
@@ -211,7 +323,7 @@ const ext = { target: "_blank", rel: "noopener" };
             <button type="button" data-q="Why should we hire Anuj?">Why hire Anuj?</button>
             <button type="button" data-q="What has Anuj shipped to production?">What has he shipped?</button>
             <button type="button" data-q="Can Anuj build a voice agent for us?">Voice agents?</button>
-            <button type="button" data-q="How do I contact Anuj?">Contact</button>
+            <button type="button" data-q="What does Anuj do outside work?">Off the clock</button>
           </div>
           <form id="ask-form">
             <label for="ask-q" style="position:absolute;left:-9999px">Your question</label>
@@ -225,6 +337,35 @@ const ext = { target: "_blank", rel: "noopener" };
             <p id="ask-answer"></p>
           </div>
         </div>
+        <div class="ask-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COFFEE -->
+  <section id="coffee" class="section" aria-labelledby="coffee-title">
+    <div class="wrap">
+      <div class="coffee reveal">
+        <div class="mug" aria-hidden="true">
+          <svg viewBox="0 0 120 120">
+            <g class="steam"><path d="M44 30c-6-8 6-12 0-20" /><path d="M60 30c-6-8 6-12 0-20" /><path d="M76 30c-6-8 6-12 0-20" /></g>
+            <path d="M26 42h68v34a26 26 0 0 1-26 26H52a26 26 0 0 1-26-26z" fill="#17140f" />
+            <path d="M94 52h6a12 12 0 0 1 0 24h-6" fill="none" stroke="#17140f" stroke-width="7" />
+            <path d="M34 50h52" stroke="#e0592a" stroke-width="4" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div>
+          <p class="mono" style="color:var(--sun)">08 · Fuel the next build</p>
+          <h2 id="coffee-title" style="margin-top:10px">Like what I build? <em>Buy me a coffee.</em></h2>
+          <p>If my builds, posts or videos helped you, a coffee keeps the next one going. Every cup goes into late-night debugging and open-source code.</p>
+          <div class="cups" role="group" aria-label="How many coffees">
+            <button type="button" data-cups="1" aria-pressed="true">1 cup</button>
+            <button type="button" data-cups="3" aria-pressed="false">3 cups</button>
+            <button type="button" data-cups="5" aria-pressed="false">5 cups</button>
+          </div>
+          <p class="cheer" id="cheer">One coffee = one more late-night build.</p>
+        </div>
+        <a class="btn btn-sun" id="coffee-btn" href={site.coffeeUrl} {...ext}>Buy me a coffee</a>
       </div>
     </div>
   </section>
@@ -232,11 +373,11 @@ const ext = { target: "_blank", rel: "noopener" };
   <!-- CONTACT -->
   <section id="contact" class="contact" aria-labelledby="contact-title">
     <div class="wrap">
-      <p class="eyebrow">Let's talk</p>
-      <h2 id="contact-title">Hiring, or building something?</h2>
+      <p class="mono" style="color:var(--sun)">Let's talk</p>
+      <h2 id="contact-title">Hiring, or building <em>something</em>?</h2>
       <p class="lede">I'd be glad to talk. Book 15 minutes, tell me what you're working on, and we'll both know quickly whether there's a fit.</p>
       <div class="actions">
-        <a class="btn btn-primary" href={site.bookingUrl} {...ext}>
+        <a class="btn btn-ink" href={site.bookingUrl} {...ext}>
           Book a 15-min call
           <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" /></svg>
         </a>
@@ -254,8 +395,8 @@ const ext = { target: "_blank", rel: "noopener" };
           <span><strong>Cal.com</strong><small>15-min intro call</small></span>
           <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" /></svg>
         </a>
-        <a href={`mailto:${site.email}`}>
-          <span><strong>Email</strong><small>{site.email}</small></span>
+        <a href={site.coffeeUrl} {...ext}>
+          <span><strong>Buy me a coffee</strong><small>buymeacoffee.com/byanujpatel</small></span>
           <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" /></svg>
         </a>
       </div>
@@ -264,6 +405,8 @@ const ext = { target: "_blank", rel: "noopener" };
 </Base>
 
 <script>
+  // ---- Ask the portfolio ----
+  const panel = document.querySelector<HTMLElement>(".ask");
   const form = document.querySelector<HTMLFormElement>("#ask-form");
   const input = document.querySelector<HTMLInputElement>("#ask-q");
   const status = document.querySelector<HTMLElement>("#ask-status");
@@ -276,9 +419,10 @@ const ext = { target: "_blank", rel: "noopener" };
     const question = input.value.trim();
     if (!question) return input.focus();
     busy = true;
+    panel?.classList.add("thinking");
     const buttons = document.querySelectorAll<HTMLButtonElement>(".ask button");
     buttons.forEach((b) => (b.disabled = true));
-    status.textContent = "Thinking…";
+    status.textContent = "Listening…";
     answer.textContent = "";
     const controller = new AbortController();
     const t = window.setTimeout(() => controller.abort(), 15000);
@@ -298,6 +442,7 @@ const ext = { target: "_blank", rel: "noopener" };
     } finally {
       window.clearTimeout(t);
       busy = false;
+      panel?.classList.remove("thinking");
       buttons.forEach((b) => (b.disabled = false));
     }
   });
@@ -307,6 +452,23 @@ const ext = { target: "_blank", rel: "noopener" };
       if (!input || busy) return;
       input.value = b.dataset.q || "";
       form?.requestSubmit();
+    }),
+  );
+
+  // ---- Coffee picker ----
+  const cheers: Record<string, string> = {
+    "1": "One coffee = one more late-night build.",
+    "3": "Three coffees ship a whole prototype.",
+    "5": "Five? You're funding the next open-source repo.",
+  };
+  const cheer = document.getElementById("cheer");
+  const coffeeBtn = document.getElementById("coffee-btn");
+  document.querySelectorAll<HTMLButtonElement>("[data-cups]").forEach((b) =>
+    b.addEventListener("click", () => {
+      document.querySelectorAll<HTMLButtonElement>("[data-cups]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      const n = b.dataset.cups || "1";
+      if (cheer) cheer.textContent = cheers[n];
+      if (coffeeBtn) coffeeBtn.textContent = n === "1" ? "Buy me a coffee" : `Buy me ${n} coffees`;
     }),
   );
 </script>

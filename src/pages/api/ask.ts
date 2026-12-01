@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import { site, socials, projects, production, alsoShipped, roles, stack, faqs } from "@/data/site";
+import { site, socials, projects, production, alsoShipped, roles, stack, faqs, journey, offClock, now } from "@/data/site";
 
 export const prerender = false;
 
@@ -22,6 +22,17 @@ ${projects.map((p) => `- ${p.name} (${p.kind}): ${p.oneLiner} ${p.built} Stack: 
 ROLES HE FITS: ${roles.join(", ")}.
 STACK: ${stack.join(", ")}.
 TEACHING: talks for residency programs; hands-on AI workshops with 10x Impact Labs.
+
+JOURNEY
+${journey.map((j) => `- ${j.when} · ${j.place}: ${j.title}. ${j.lesson}`).join("\n")}
+
+OFF THE CLOCK
+${offClock.map((o) => `- ${o.title}: ${o.text}`).join("\n")}
+
+NOW (updated ${now.updated})
+${now.items.map((i) => `- ${i}`).join("\n")}
+
+SUPPORT: people who like his work can buy him a coffee at ${site.coffeeUrl}
 
 CONTACT
 - Book a 15-minute call: ${site.bookingUrl}
@@ -53,6 +64,12 @@ function fallbackAnswer(question: string) {
   }
   if (has("awaaz", "anonymous", "privacy")) {
     return projects.find((p) => p.slug === "awaaz")!.built;
+  }
+  if (has("outside", "hobby", "off the clock", "personal", "fun")) {
+    return "Before AI he spent a year in the Himalayas reviving 50+ mountain springs. He loves mountains, mentors, strangers' stories and building in public.";
+  }
+  if (has("coffee", "support", "donate", "tip")) {
+    return `Kind of you. You can buy him a coffee at ${site.coffeeUrl}.`;
   }
   if (has("stack", "tech", "tools")) {
     return `Stack: ${stack.join(", ")}.`;

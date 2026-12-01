@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import { site, socials, proof, capabilities, projects, production, alsoShipped, channels, roles, stack, faqs } from "../data/site";
+import { site, socials, proof, capabilities, projects, production, alsoShipped, channels, roles, stack, faqs, journey, now, offClock } from "../data/site";
 
 export const prerender = true;
 
@@ -36,6 +36,15 @@ ${p.oneLiner}
   )
   .join("\n\n")}
 
+## Journey
+${journey.map((j) => `- ${j.when} · ${j.place}: ${j.title}. ${j.lesson}`).join("\n")}
+
+## Now (updated ${now.updated})
+${now.items.map((i) => `- ${i}`).join("\n")}
+
+## Off the clock
+${offClock.map((o) => `- ${o.title}: ${o.text}`).join("\n")}
+
 ## Roles he fits
 ${roles.map((r) => `- ${r}`).join("\n")}
 
@@ -52,6 +61,7 @@ ${faqs.map((f) => `Q: ${f.q}\nA: ${f.a}`).join("\n\n")}
 - Book a 15-minute call: ${site.bookingUrl}
 - Email: ${site.email}
 ${socials.map((s) => `- ${s.label}: ${s.href}`).join("\n")}
+- Buy me a coffee: ${site.coffeeUrl}
 `;
   return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
 };

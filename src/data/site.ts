@@ -9,6 +9,7 @@ export const site = {
     "I build voice agents, RAG systems and AI agents that hold up with real users, and I explain them so developers and customers trust them.",
   email: "byanujpatel@gmail.com",
   bookingUrl: "https://cal.com/anuj-patel-xhrcwq/intro-call",
+  coffeeUrl: "https://buymeacoffee.com/byanujpatel",
   photo: "", // set to "/anuj.jpg" once the photo is in public/
   title: "Anuj Patel | AI Engineer & Developer Advocate, Voice AI",
   description:
@@ -48,6 +49,7 @@ export const capabilities = [
 export type Project = {
   slug: string;
   name: string;
+  meaning?: string;
   kind: string;
   oneLiner: string;
   problem: string;
@@ -62,6 +64,7 @@ export const projects: Project[] = [
   {
     slug: "vani",
     name: "Vani",
+    meaning: "वाणी · speech",
     kind: "Real-time voice agent",
     oneLiner: "Speak in your own language and learn English through a live voice conversation.",
     problem: "Text-first AI leaves out people who would rather speak, especially across languages.",
@@ -74,6 +77,7 @@ export const projects: Project[] = [
   {
     slug: "smriti",
     name: "Smriti",
+    meaning: "स्मृति · memory",
     kind: "Voice-first AI memory",
     oneLiner: "A health memory for seniors: speak, type or upload, then ask and get dated, cited answers.",
     problem: "Prescriptions, reports and doctor visits end up scattered across chats, PDFs and paper.",
@@ -87,6 +91,7 @@ export const projects: Project[] = [
   {
     slug: "awaaz",
     name: "Awaaz",
+    meaning: "आवाज़ · voice",
     kind: "Anonymous voice reports",
     oneLiner: "Speak up without anyone knowing it was you.",
     problem: "Most people never report a problem because they're afraid of being identified.",
@@ -179,4 +184,59 @@ export const faqs = [
     q: "How do I contact Anuj?",
     a: "Book a 15-minute intro call at cal.com/anuj-patel-xhrcwq/intro-call or email byanujpatel@gmail.com. He replies within a day.",
   },
+] as const;
+
+// Personality: the path so far. Every line is from Anuj's own LinkedIn / posts.
+export const journey = [
+  {
+    when: "MSc",
+    place: "Göttingen",
+    coords: "51.54° N, 9.93° E",
+    title: "Studied agriculture in Germany",
+    lesson: "Systems thinking starts with soil, water and people, long before code.",
+  },
+  {
+    when: "2022–23",
+    place: "Frontend",
+    coords: "React · Tailwind",
+    title: "Learned to ship for real users",
+    lesson: "Built client sites and grew their organic traffic 30% with technical SEO.",
+  },
+  {
+    when: "2023–24",
+    place: "The Himalayas",
+    coords: "29.38° N, 79.45° E",
+    title: "Revived 50+ mountain springs",
+    lesson: "Led 200+ volunteers across 10+ villages. Spring flow rose 35–40% in a year. The system around the fix decides whether it lasts.",
+  },
+  {
+    when: "2025–26",
+    place: "AI engineering",
+    coords: "RAG · agents · evals",
+    title: "Took AI to production",
+    lesson: "Enterprise RAG with citations, then a platform used by 10+ government departments at 10K+ documents a week.",
+  },
+  {
+    when: "Now",
+    place: "Voice AI, in public",
+    coords: "LiveKit · Sarvam · open source",
+    title: "Building AI that listens",
+    lesson: "Real-time voice agents, shared openly, and explained so other developers can build on them.",
+  },
+] as const;
+
+export const now = {
+  updated: "2026-12-01",
+  items: [
+    "Building real-time voice agents and writing up what breaks in Beyond the Demo.",
+    "Running a 30-day build-in-public experiment across LinkedIn, X, YouTube and Substack.",
+    "Looking for a remote DevRel, Solutions or AI Engineer role with a global team.",
+  ],
+} as const;
+
+export const offClock = [
+  { title: "Mountains", text: "A year in the Himalayas taught me patience and how water actually moves." },
+  { title: "Mentors", text: "Named a Super ADPList Learner (Jul–Sep 2026) for booking calls with people way ahead of me." },
+  { title: "Strangers' stories", text: "Travellers who quit, got laid off, or just got bored, and ended up at the same hostel table in Jaipur." },
+  { title: "Building in public", text: "Every build, failure and lesson goes out on LinkedIn, X and Substack." },
 ] as const;

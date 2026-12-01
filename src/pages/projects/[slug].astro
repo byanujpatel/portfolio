@@ -64,25 +64,26 @@ const ext = { target: "_blank", rel: "noopener" };
       <a class="back" href="/#work">← All work</a>
       <p class="kind">{project.kind}</p>
       <h1>{project.name}</h1>
+      {project.meaning && <p class="meaning" lang="hi">{project.meaning}</p>}
       <p class="one">{project.oneLiner}</p>
       <div class="links">
-        {project.demo && <a class="btn btn-primary" href={project.demo} {...ext}>Watch demo</a>}
+        {project.demo && <a class="btn btn-ink" href={project.demo} {...ext}>Watch demo</a>}
         {project.code && <a class="btn" href={project.code} {...ext}>View code</a>}
         {project.live && <a class="btn" href={project.live} {...ext}>Try the live app</a>}
       </div>
 
       <div class="detail-grid">
-        <div class="card"><h3>Problem</h3><p>{project.problem}</p></div>
-        <div class="card"><h3>What I built</h3><p>{project.built}</p></div>
+        <div class="cap"><h3>Problem</h3><p>{project.problem}</p></div>
+        <div class="cap"><h3>What I built</h3><p>{project.built}</p></div>
       </div>
 
-      <div class="prose">
-        <h2>How it works</h2>
-        {steps.map((s) => <p>{s}</p>)}
-        <h2>Stack</h2>
-        <ul class="chips" style="margin-top:8px">{project.stack.map((t) => <li>{t}</li>)}</ul>
-        <h2>Want something like this?</h2>
-        <p>I build working prototypes in 2–3 days. <a href={site.bookingUrl} {...ext} style="color:var(--accent-ink);font-weight:600">Book a 15-minute call</a> and tell me what you're working on.</p>
+      <div class="steps">
+        <h2>How it <em>works</em></h2>
+        <ol>{steps.map((st) => <li><span>{st}</span></li>)}</ol>
+        <h2 style="margin-top:44px">Stack</h2>
+        <ul class="chips" style="margin-top:12px">{project.stack.map((t) => <li>{t}</li>)}</ul>
+        <h2 style="margin-top:44px">Want something <em>like this</em>?</h2>
+        <p>I build working prototypes in 2–3 days. <a href={site.bookingUrl} {...ext} style="color:var(--spring);font-weight:600">Book a 15-minute call</a> and tell me what you're working on. Or, if this helped you, <a href={site.coffeeUrl} {...ext} style="color:var(--sun);font-weight:600">buy me a coffee</a>.</p>
       </div>
     </div>
   </article>
