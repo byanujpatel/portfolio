@@ -1,0 +1,195 @@
+---
+import Studio from "../../layouts/Studio.astro";
+import { q, one } from "../../studio/db";
+import { PLATFORMS, PLATFORM_KEYS, EXPERIMENT, FORMAT_LABELS } from "../../studio/config";
+import { loadScoredPosts, findPatterns, fmtIdx, type Group } from "../../studio/analysis";
+import { generateReport } from "../../studio/ai";
+import { scoreClass } from "../../studio/ui";
+export const prerender = false;
+
+let error = "";
+if (Astro.request.method === "POST") {
+  const form = await Astro.request.formData();
+  const kind = form.get("kind") === "midweek" ? "midweek" : "weekly";
+  try {
+    const id = await generateReport(kind);
+    return Astro.redirect(`/studio/reports/${id}`, 303);
+  } catch (e: any) {
+    error = `Report failed: ${e.message}`;
+  }
+}
+
+const now = Date.now();
+const all = await loadScoredPosts();
+const last30 = all.filter((p) => p.posted_at && now - new Date(p.posted_at).getTime() < 30 * 86_400_000);
+const label = (k: string) => PLATFORMS[k as keyof typeof PLATFORMS]?.label ?? (k === "all" ? "All platforms" : k);
+
+// ---- Decisions: what to do more of / less of (last 30 days, 3+ posts each) ----
+const NAMES: Record<string, string> = {
+  format: "", hook_type: "hook", first_line: "opening line", time: "posting", day: "posting on",
+  length: "length", number_in_hook: "number in hook", question_hook: "question hook", topic: "topic",
+  cta_type: "ending", link_in_body: "link in post", structure: "structure", media: "media",
+};
+const VALUE: Record<string, (v: string) => string> = {
+  format: (v) => (v === "repost" ? "Reposts" : `${FORMAT_LABELS[v] ?? v} posts`),
+  hook_type: (v) => `${v.replace("_", " ")} hook`,
+  number_in_hook: (v) => (v === "yes" ? "number in the hook" : "no number in the hook"),
+  question_hook: (v) => (v === "yes" ? "question as hook" : "statement as hook"),
+  link_in_body: (v) => (v === "yes" ? "link in the post" : "no link in the post"),
+  day: (v) => `posting on ${v}`,
+  time: (v) => `posting ${v.split(" ")[0]}`,
+  first_line: (v) => `opening line ${v}`,
+  length: (v) => `${v.split(" ")[0]} posts`,
+  topic: (v) => v.replace(/_/g, " "),
+  cta_type: (v) => `ending: ${v.replace(/_/g, " ")}`,
+};
+const say = (g: Group) => (VALUE[g.dimension] ? VALUE[g.dimension](g.value) : `${NAMES[g.dimension] ?? g.dimension}: ${g.value}`);
+const useful = ["format", "hook_type", "first_line", "number_in_hook", "length", "time", "day", "topic", "cta_type", "link_in_body"];
+const rawGroups = findPatterns(last30).filter((g) => useful.includes(g.dimension) && g.medianScore !== null && !["other", "none", "unknown"].includes(g.value));
+// Drop an "all platforms" line when it's just one platform's line repeated (same posts).
+const groups = rawGroups.filter((g) => g.platform !== "all" || !rawGroups.some((o) => o.platform !== "all" && o.dimension === g.dimension && o.value === g.value && o.n === g.n));
+const dedupe = (gs: Group[]) => { const seen = new Set<string>(); return gs.filter((g) => { const k = `${g.platform}|${g.dimension}|${g.value}`; if (seen.has(k)) return false; seen.add(k); return true; }); };
+const doMore = dedupe(groups.filter((g) => (g.medianScore as number) >= 1.15).sort((a, b) => (b.medianScore as number) - (a.medianScore as number))).slice(0, 5);
+const doLess = dedupe(groups.filter((g) => (g.medianScore as number) <= 0.85).sort((a, b) => (a.medianScore as number) - (b.medianScore as number))).slice(0, 5);
+
+// ---- Post type scoreboard ----
+const TYPES = ["text", "image", "video", "carousel", "repost"];
+const median = (xs: number[]) => { const s = [...xs].sort((a, b) => a - b); const m = Math.floor(s.length / 2); return s.length ? (s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2) : null; };
+const scoredLast30 = last30.filter((p) => p.score !== null);
+const typePlatforms = PLATFORM_KEYS.filter((k) => last30.some((p) => p.platform === k));
+const typeBoard = TYPES.map((t) => {
+  const cells = typePlatforms.map((pl) => {
+    const ps = scoredLast30.filter((p) => (p.format || "text") === t && p.platform === pl);
+    return { n: ps.length, score: median(ps.map((p) => p.score as number)) };
+  });
+  const allPs = scoredLast30.filter((p) => (p.format || "text") === t);
+  return { t, cells, n: allPs.length, score: median(allPs.map((p) => p.score as number)) };
+});
+const verdict = (score: number | null, n: number) =>
+  n < 3 ? { icon: "?", cls: "s-none", text: n ? "test more" : "untested" }
+  : (score as number) >= 1.15 ? { icon: "▲", cls: "s-great", text: "do more" }
+  : (score as number) <= 0.85 ? { icon: "▼", cls: "s-bad", text: "do less" }
+  : { icon: "=", cls: "s-even", text: "keep" };
+
+// ---- Try next: post types barely tested on a platform you use ----
+const tryNext = typePlatforms.flatMap((pl, i) => typeBoard.map((r) => ({ t: r.t, pl, n: r.cells[i].n })))
+  .filter((x) => x.n < 3 && x.t !== "repost").sort((a, b) => a.n - b.n).slice(0, 4);
+
+// ---- Followers: on track or behind ----
+const snaps = await q(`select distinct on (platform) platform, day, count from followers order by platform, day desc`);
+const daysLeft = Math.max(1, Math.ceil((new Date(EXPERIMENT.end + "T23:59:59+05:30").getTime() - now) / 86_400_000));
+const daysIn = Math.max(1, Math.ceil((now - new Date("2026-12-01T00:00:00+05:30").getTime()) / 86_400_000));
+const growth = PLATFORM_KEYS.map((k) => {
+  const count = snaps.find((r: any) => r.platform === k)?.count ?? PLATFORMS[k].baseline;
+  const need = Math.max(0, Math.ceil((PLATFORMS[k].target - count) / daysLeft));
+  const pace = Math.round((count - PLATFORMS[k].baseline) / daysIn);
+  return { k, count, target: PLATFORMS[k].target, need, pace, onTrack: pace >= need };
+});
+
+// ---- Platform trend: last 7 days vs the 7 before ----
+const inRange = (p: any, a: number, b: number) => p.posted_at && now - new Date(p.posted_at).getTime() >= a * 86_400_000 && now - new Date(p.posted_at).getTime() < b * 86_400_000;
+const platformTrend = typePlatforms.map((pl) => {
+  const cur = all.filter((p) => p.platform === pl && p.score !== null && inRange(p, 0, 7)).map((p) => p.score as number);
+  const prev = all.filter((p) => p.platform === pl && p.score !== null && inRange(p, 7, 14)).map((p) => p.score as number);
+  return { pl, n: cur.length, cur: median(cur), prev: median(prev) };
+});
+
+const best = [...scoredLast30].sort((a, b) => (b.score as number) - (a.score as number)).slice(0, 3);
+const worst = [...scoredLast30].sort((a, b) => (a.score as number) - (b.score as number)).slice(0, 3);
+const metricRows = await q(`select post_id, checkpoint from metrics`);
+const needNumbers = all.filter((p) => p.posted_at && now - new Date(p.posted_at).getTime() > 24 * 3_600_000 && !metricRows.some((m: any) => m.post_id === p.id)).length;
+const report = await one(`select id, kind, created_at from reports order by created_at desc limit 1`);
+---
+<Studio title="Decisions" active="dashboard">
+  {error && <p class="notice err">{error}</p>}
+  <div class="dhead">
+    <h1>What to do next</h1>
+    <div class="dactions">
+      {needNumbers > 0 && <a class="pill draft" href="/studio/posts">{needNumbers} posts need numbers →</a>}
+      <a class="btn small sun" href="/studio/posts/new">+ Log post</a>
+      <form method="post"><input type="hidden" name="kind" value="weekly" /><button class="btn small ghost" type="submit">Run report</button></form>
+      {report && <a class="btn small ghost" href={`/studio/reports/${report.id}`}>Last report</a>}
+    </div>
+  </div>
+
+  <div class="grid g2 decisions">
+    <div class="card dec more">
+      <div class="dec-title">▲ Do more</div>
+      {doMore.length ? <ul>{doMore.map((g) => <li><span>{say(g)} <em>{g.platform === "all" ? "" : `· ${label(g.platform)}`}</em></span><b class={scoreClass(g.medianScore)}>{fmtIdx(g.medianScore)}</b><i>n={g.n}</i></li>)}</ul>
+        : <p class="muted">Need 3+ posts with numbers per pattern.</p>}
+    </div>
+    <div class="card dec less">
+      <div class="dec-title">▼ Do less</div>
+      {doLess.length ? <ul>{doLess.map((g) => <li><span>{say(g)} <em>{g.platform === "all" ? "" : `· ${label(g.platform)}`}</em></span><b class={scoreClass(g.medianScore)}>{fmtIdx(g.medianScore)}</b><i>n={g.n}</i></li>)}</ul>
+        : <p class="muted">Nothing clearly underperforming yet.</p>}
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <div class="dec-title">Post type · last 30 days <span class="muted">1.00× = your normal</span></div>
+    <table class="board">
+      <thead><tr><th>Type</th>{typePlatforms.map((p) => <th class="num">{label(p)}</th>)}<th class="num">Verdict</th></tr></thead>
+      <tbody>{typeBoard.map((r) => {
+        const v = verdict(r.score, r.n);
+        return (
+          <tr><td>{FORMAT_LABELS[r.t]}</td>
+            {r.cells.map((c) => <td><div class={`cell ${c.n >= 3 ? scoreClass(c.score) : "s-none"}`}>{c.n ? fmtIdx(c.score) : "–"}<small>n={c.n}</small></div></td>)}
+            <td class="num"><span class={`cell ${v.cls}`} style="padding:4px 10px">{v.icon} {v.text}</span></td></tr>
+        );
+      })}</tbody>
+    </table>
+  </div>
+
+  <div class="grid g3" style="margin-top:14px">
+    <div class="card">
+      <div class="dec-title">Followers</div>
+      <table class="tight"><tbody>{growth.map((g) => (
+        <tr><td>{label(g.k)}</td><td class="num">{g.count.toLocaleString()}</td>
+          <td class="num"><span class={`cell ${g.onTrack ? "s-good" : "s-bad"}`}>{g.onTrack ? "on track" : `+${g.pace}/day vs ${g.need}`}</span></td></tr>
+      ))}</tbody></table>
+      <a class="mono" href="/studio/followers">update counts →</a>
+    </div>
+    <div class="card">
+      <div class="dec-title">Platforms · this week vs last</div>
+      {platformTrend.length ? <table class="tight"><tbody>{platformTrend.map((t) => (
+        <tr><td>{label(t.pl)}</td><td class="num"><span class={`cell ${scoreClass(t.cur)}`}>{fmtIdx(t.cur)}</span></td>
+          <td class="num">{t.cur !== null && t.prev !== null ? (t.cur >= t.prev ? "▲" : "▼") : ""} <span class="muted">{t.prev !== null ? fmtIdx(t.prev) : "–"}</span></td></tr>
+      ))}</tbody></table> : <p class="muted">No posts yet.</p>}
+    </div>
+    <div class="card">
+      <div class="dec-title">Try next</div>
+      {tryNext.length ? <ul class="plain">{tryNext.map((x) => <li>{FORMAT_LABELS[x.t]} on {label(x.pl)} <span class="muted">({x.n} so far)</span></li>)}</ul> : <p class="muted">All main types tested.</p>}
+    </div>
+  </div>
+
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card">
+      <div class="dec-title">Copy these</div>
+      <ul class="plain">{best.map((p) => <li><a href={`/studio/posts/${p.id}`}>{p.hook.slice(0, 70)}</a> <span class="muted">· {label(p.platform)} · {FORMAT_LABELS[p.format || "text"]}</span> <b class={`cell ${scoreClass(p.score)}`}>{fmtIdx(p.score)}</b></li>)}</ul>
+    </div>
+    <div class="card">
+      <div class="dec-title">Don't repeat</div>
+      <ul class="plain">{worst.map((p) => <li><a href={`/studio/posts/${p.id}`}>{p.hook.slice(0, 70)}</a> <span class="muted">· {label(p.platform)} · {FORMAT_LABELS[p.format || "text"]}</span> <b class={`cell ${scoreClass(p.score)}`}>{fmtIdx(p.score)}</b></li>)}</ul>
+    </div>
+  </div>
+</Studio>
+
+<style>
+  .dhead { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  .dhead h1 { margin: 0; flex: 1; }
+  .dactions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .dactions form { margin: 0; }
+  .dec-title { font-weight: 700; font-size: 15px; margin-bottom: 10px; }
+  .dec-title .muted { font-weight: 400; font-size: 13px; margin-left: 6px; }
+  .dec.more { border-top: 4px solid #0f6e74; }
+  .dec.less { border-top: 4px solid #b4382b; }
+  .dec ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  .dec li { display: grid; grid-template-columns: 1fr auto 44px; gap: 10px; align-items: center; font-size: 15px; }
+  .dec li em { font-style: normal; color: var(--muted); font-size: 13px; }
+  .dec li b { padding: 3px 8px; border-radius: 6px; font-variant-numeric: tabular-nums; }
+  .dec li i { font-style: normal; color: var(--faint); font-size: 12px; text-align: right; }
+  .board td, .board th { padding: 6px 8px; }
+  .tight td { padding: 6px 4px; }
+  ul.plain { list-style: none; padding: 0; margin: 0 0 8px; display: grid; gap: 8px; font-size: 14px; }
+  ul.plain b { padding: 2px 7px; border-radius: 6px; margin-left: 4px; }
+</style>

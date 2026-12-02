@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "ASTRO_TELEMETRY_DISABLED=1 ASTRO_DEV_BACKGROUND=0 astro dev",
-    "build": "ASTRO_TELEMETRY_DISABLED=1 astro check && ASTRO_TELEMETRY_DISABLED=1 astro build",
+    "build": "ASTRO_TELEMETRY_DISABLED=1 astro check && ASTRO_TELEMETRY_DISABLED=1 astro build && node scripts/vercel-crons.mjs",
     "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview",
     "astro": "ASTRO_TELEMETRY_DISABLED=1 astro"
   },
@@ -12,11 +12,14 @@
     "@astrojs/mdx": "latest",
     "@astrojs/sitemap": "latest",
     "@astrojs/vercel": "latest",
+    "@neondatabase/serverless": "^1.2.2",
     "@vercel/analytics": "^2.0.1",
-    "astro": "latest"
+    "astro": "latest",
+    "marked": "^18.4.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.9",
+    "@electric-sql/pglite": "^0.6.1",
     "typescript": "^5"
   }
 }

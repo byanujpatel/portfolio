@@ -1,0 +1,19 @@
+---
+import Studio from "../../../layouts/Studio.astro";
+import { marked } from "marked";
+import { one } from "../../../studio/db";
+import { fmtDate } from "../../../studio/ui";
+export const prerender = false;
+marked.use({ renderer: { html: () => "" } });
+const r = await one(`select * from reports where id=$1`, [Number(Astro.params.id)]);
+if (!r) return Astro.redirect("/studio/reports", 303);
+const stats = typeof r.stats === "string" ? JSON.parse(r.stats) : r.stats;
+---
+<Studio title={`${r.kind} report`} active="reports">
+  <h1>{r.kind === "weekly" ? "Weekly report" : "Mid-week check"}</h1>
+  <p class="muted mono">{fmtDate(r.period_start, false)} → {fmtDate(r.period_end, false)} · written by {r.model} · {stats?.promptVersion ?? ""}</p>
+  <div class="report" set:html={marked.parse(r.narrative || "") as string} />
+  <details style="margin-top:18px"><summary class="muted">The numbers the AI was given (computed by code)</summary>
+    <pre class="post" style="margin-top:10px;max-height:480px;overflow:auto">{JSON.stringify({ ...stats, examples: undefined }, null, 2)}</pre>
+  </details>
+</Studio>

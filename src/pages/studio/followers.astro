@@ -1,0 +1,47 @@
+---
+import Studio from "../../layouts/Studio.astro";
+import { q } from "../../studio/db";
+import { PLATFORMS, PLATFORM_KEYS } from "../../studio/config";
+import { num, todayLocal, fmtDate } from "../../studio/ui";
+export const prerender = false;
+
+let notice = "";
+if (Astro.request.method === "POST") {
+  const f = await Astro.request.formData();
+  const day = String(f.get("day") || todayLocal());
+  for (const k of PLATFORM_KEYS) {
+    const v = num(f.get(k));
+    if (v !== null) await q(`insert into followers (day, platform, count) values ($1,$2,$3) on conflict (day, platform) do update set count=$3`, [day, k, v]);
+  }
+  notice = `Saved counts for ${day}.`;
+}
+const history = await q(`select day, platform, count from followers order by day desc, platform`);
+const days = [...new Set(history.map((h: any) => fmtDate(h.day, false)))];
+const latest = (k: string) => history.find((h: any) => h.platform === k)?.count ?? "";
+---
+<Studio title="Followers" active="followers">
+  <h1>Followers</h1>
+  <p class="muted">Enter today's counts once a day (or whenever you check). The dashboard uses the latest number per platform.</p>
+  {notice && <p class="notice">{notice}</p>}
+  <form method="post" class="card stack">
+    <div class="row">
+      <label>Date <input type="date" name="day" value={todayLocal()} /></label>
+      {PLATFORM_KEYS.map((k) => <label>{PLATFORMS[k].label} <input name={k} inputmode="numeric" placeholder={String(latest(k) || PLATFORMS[k].baseline)} /></label>)}
+    </div>
+    <div><button class="btn" type="submit">Save counts</button></div>
+  </form>
+  <h2>History</h2>
+  <div class="card">
+    {days.length ? (
+      <table>
+        <thead><tr><th>Date</th>{PLATFORM_KEYS.map((k) => <th class="num">{PLATFORMS[k].label}</th>)}</tr></thead>
+        <tbody>{days.map((d) => (
+          <tr><td class="mono">{d}</td>{PLATFORM_KEYS.map((k) => {
+            const row = history.find((h: any) => fmtDate(h.day, false) === d && h.platform === k);
+            return <td class="num">{row ? row.count.toLocaleString() : "–"}</td>;
+          })}</tr>
+        ))}</tbody>
+      </table>
+    ) : <p class="muted">No counts yet. Baselines from 1 December are used until you add some.</p>}
+  </div>
+</Studio>

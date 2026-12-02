@@ -1,0 +1,36 @@
+---
+import "../styles/studio.css";
+interface Props { title: string; active?: string }
+const { title, active = "" } = Astro.props;
+const nav = [
+  { href: "/studio", label: "Dashboard", key: "dashboard" },
+  { href: "/studio/posts", label: "Posts", key: "posts" },
+  { href: "/studio/posts/new", label: "+ New post", key: "new" },
+  { href: "/studio/followers", label: "Followers", key: "followers" },
+  { href: "/studio/reports", label: "Reports", key: "reports" },
+  { href: "/studio/import", label: "Import", key: "import" },
+  { href: "/studio/settings", label: "Settings", key: "settings" },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{title} · Content Studio</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <header class="st-header">
+      <a class="st-brand" href="/studio"><span class="st-mark">a</span> Content Studio</a>
+      <nav>
+        {nav.map((n) => <a href={n.href} class={n.key === active ? "on" : ""}>{n.label}</a>)}
+      </nav>
+      <form method="post" action="/api/studio/logout"><button class="st-link" type="submit">Log out</button></form>
+    </header>
+    <main class="st-main">
+      <slot />
+    </main>
+  </body>
+</html>
