@@ -13,7 +13,12 @@ export const PLATFORM_KEYS = Object.keys(PLATFORMS) as Platform[];
 // 30-day experiment window (see KNOWLEDGE-BASE.md).
 export const EXPERIMENT = { start: "2026-12-02", end: "2026-12-31" };
 
-export const FORMATS = ["text", "image", "carousel", "video", "thread", "article", "note", "short", "poll"] as const;
+// Post type: what you published. "repost" = a reshare of someone else's post (with or without your comment).
+export const FORMATS = ["text", "image", "video", "carousel", "repost", "thread", "article", "note", "short", "poll"] as const;
+export const FORMAT_LABELS: Record<string, string> = {
+  text: "Text", image: "Image", video: "Video", carousel: "Carousel / PDF", repost: "Repost",
+  thread: "Thread", article: "Article", note: "Note", short: "Short", poll: "Poll",
+};
 export const CHECKPOINTS = ["24h", "48h", "7d"] as const;
 
 export const HOOK_TYPES = {

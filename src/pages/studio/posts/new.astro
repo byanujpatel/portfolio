@@ -1,7 +1,7 @@
 ---
 import Studio from "../../../layouts/Studio.astro";
 import { q, one } from "../../../studio/db";
-import { PLATFORMS, PLATFORM_KEYS, FORMATS } from "../../../studio/config";
+import { PLATFORMS, PLATFORM_KEYS, FORMATS, FORMAT_LABELS } from "../../../studio/config";
 import { tagPost } from "../../../studio/ai";
 import { hookOf } from "../../../studio/analysis";
 import { fromLocalInput, str, toLocalInput } from "../../../studio/ui";
@@ -39,7 +39,7 @@ const ideas = await q(`select i.id, i.title, count(p.id)::int as n from ideas i 
   <form method="post" class="stack card">
     <div class="row">
       <label>Platform <select name="platform" required>{PLATFORM_KEYS.map((k) => <option value={k}>{PLATFORMS[k].label}</option>)}</select></label>
-      <label>Format <select name="format">{FORMATS.map((x) => <option value={x}>{x}</option>)}</select></label>
+      <label>Post type <select name="format">{FORMATS.map((x) => <option value={x}>{FORMAT_LABELS[x]}</option>)}</select></label>
       <label>Status <select name="status"><option value="posted">Posted</option><option value="draft">Draft (not posted yet)</option></select></label>
       <label>Posted at (IST) <input type="datetime-local" name="posted_at" value={toLocalInput(new Date())} /></label>
     </div>

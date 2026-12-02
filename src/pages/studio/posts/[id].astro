@@ -1,7 +1,7 @@
 ---
 import Studio from "../../../layouts/Studio.astro";
 import { q, one } from "../../../studio/db";
-import { PLATFORMS, PLATFORM_KEYS, FORMATS, CHECKPOINTS } from "../../../studio/config";
+import { PLATFORMS, PLATFORM_KEYS, FORMATS, FORMAT_LABELS, CHECKPOINTS } from "../../../studio/config";
 import { tagPost, repurposePost, TARGET_RULES } from "../../../studio/ai";
 import { loadScoredPosts, fmtIdx, pct } from "../../../studio/analysis";
 import { fmtDate, fromLocalInput, num, str, toLocalInput, scoreClass } from "../../../studio/ui";
@@ -126,7 +126,7 @@ const label = (k: string) => PLATFORMS[k as keyof typeof PLATFORMS]?.label ?? k;
     <input type="hidden" name="action" value="save" />
     <div class="row">
       <label>Platform <select name="platform">{PLATFORM_KEYS.map((k) => <option value={k} selected={k === post.platform}>{PLATFORMS[k].label}</option>)}</select></label>
-      <label>Format <select name="format">{FORMATS.map((x) => <option value={x} selected={x === post.format}>{x}</option>)}</select></label>
+      <label>Post type <select name="format">{FORMATS.map((x) => <option value={x} selected={x === post.format}>{FORMAT_LABELS[x]}</option>)}</select></label>
       <label>Status <select name="status"><option value="posted" selected={post.status === "posted"}>Posted</option><option value="draft" selected={post.status === "draft"}>Draft</option></select></label>
       <label>Posted at (IST) <input type="datetime-local" name="posted_at" value={toLocalInput(post.posted_at)} /></label>
     </div>
