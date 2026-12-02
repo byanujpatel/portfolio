@@ -6,6 +6,6 @@ import vercel from "@astrojs/vercel";
 export default defineConfig({
   site: "https://www.byanujpatel.online",
   output: "static",
-  adapter: vercel(),
-  integrations: [mdx(), sitemap({ filter: (page) => !page.includes("/go/") })],
+  adapter: vercel({ maxDuration: 60 }),
+  integrations: [mdx(), sitemap({ filter: (page) => !page.includes("/go/") && !page.includes("/studio") })],
 });

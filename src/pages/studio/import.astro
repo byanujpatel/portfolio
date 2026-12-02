@@ -1,0 +1,68 @@
+---
+import Studio from "../../layouts/Studio.astro";
+import { q, one } from "../../studio/db";
+import { PLATFORM_KEYS, CHECKPOINTS } from "../../studio/config";
+import { hookOf } from "../../studio/analysis";
+export const prerender = false;
+
+let notice = "";
+let error = "";
+const example = `[
+  {
+    "platform": "linkedin",
+    "posted_at": "2026-11-30T10:00:00+05:30",
+    "url": "https://www.linkedin.com/feed/update/...",
+    "format": "text",
+    "idea": "awaaz-launch",
+    "text": "Most people never report a problem...",
+    "metrics": [{ "checkpoint": "7d", "impressions": 629, "reactions": 13, "comments": 3 }]
+  }
+]`;
+if (Astro.request.method === "POST") {
+  const f = await Astro.request.formData();
+  try {
+    const items = JSON.parse(String(f.get("json") || "[]"));
+    if (!Array.isArray(items)) throw new Error("Expected a JSON array.");
+    const ideaIds = new Map<string, number>();
+    let n = 0;
+    for (const it of items) {
+      if (!PLATFORM_KEYS.includes(it.platform) || !it.text) throw new Error(`Item ${n + 1}: needs a valid "platform" and "text".`);
+      let ideaId: number | null = null;
+      if (it.idea) {
+        if (!ideaIds.has(it.idea)) ideaIds.set(it.idea, (await one(`insert into ideas (title) values ($1) returning id`, [String(it.idea)])).id);
+        ideaId = ideaIds.get(it.idea)!;
+      } else {
+        ideaId = (await one(`insert into ideas (title) values ($1) returning id`, [hookOf(it.text).slice(0, 120)])).id;
+      }
+      const post = await one(
+        `insert into posts (idea_id, platform, status, posted_at, url, format, media, text) values ($1,$2,'posted',$3,$4,$5,$6,$7) returning id`,
+        [ideaId, it.platform, it.posted_at || null, it.url || null, it.format || "text", it.media || null, String(it.text)],
+      );
+      for (const m of it.metrics || []) {
+        if (!CHECKPOINTS.includes(m.checkpoint)) continue;
+        await q(
+          `insert into metrics (post_id, checkpoint, impressions, reactions, comments, reposts, saves, profile_views, follows, clicks)
+           values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) on conflict (post_id, checkpoint) do nothing`,
+          [post.id, m.checkpoint, m.impressions ?? null, m.reactions ?? null, m.comments ?? null, m.reposts ?? null, m.saves ?? null, m.profile_views ?? null, m.follows ?? null, m.clicks ?? null],
+        );
+      }
+      n++;
+    }
+    notice = `Imported ${n} posts. Tag them from Settings → "Tag untagged posts".`;
+  } catch (e: any) {
+    error = e.message;
+  }
+}
+---
+<Studio title="Import" active="import">
+  <h1>Import posts</h1>
+  <p class="muted">Paste a JSON array of past posts. Posts sharing the same <code>"idea"</code> value are grouped as one idea across platforms.</p>
+  {notice && <p class="notice">{notice}</p>}
+  {error && <p class="notice err">{error}</p>}
+  <form method="post" class="stack card">
+    <label>JSON <textarea name="json" style="min-height:320px;font-family:var(--mono);font-size:13px" placeholder={example}></textarea></label>
+    <div><button class="btn" type="submit">Import</button></div>
+  </form>
+  <h2>Format</h2>
+  <pre class="post">{example}</pre>
+</Studio>

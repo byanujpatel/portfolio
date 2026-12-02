@@ -1,0 +1,67 @@
+---
+import Studio from "../../layouts/Studio.astro";
+import taggerPrompt from "../../studio/prompts/tagger.md?raw";
+import analystPrompt from "../../studio/prompts/analyst.md?raw";
+import repurposePrompt from "../../studio/prompts/repurpose.md?raw";
+import { llmConfig, chat } from "../../studio/llm";
+import { tagUntagged } from "../../studio/ai";
+import { dbConfigured, one } from "../../studio/db";
+import { passwordConfigured } from "../../studio/auth";
+export const prerender = false;
+
+let notice = "";
+let error = "";
+if (Astro.request.method === "POST") {
+  const f = await Astro.request.formData();
+  try {
+    if (f.get("action") === "test") {
+      const r = await chat({ role: "tagger", system: "Reply with exactly: ok", user: "ping", maxTokens: 20 });
+      notice = `AI responded via ${r.model}: "${r.text.slice(0, 40)}"`;
+    } else if (f.get("action") === "tag") {
+      const r = await tagUntagged(20);
+      notice = `Tagged ${r.done.length} posts.${r.failed.length ? ` Failed: ${r.failed.join("; ")}` : ""}`;
+    }
+  } catch (e: any) {
+    error = e.message;
+  }
+}
+const cfg = llmConfig();
+const counts = await one(`select (select count(*) from posts)::int as posts, (select count(*) from tags)::int as tagged, (select count(*) from metrics)::int as metrics, (select count(*) from reports)::int as reports`);
+const v = (p: string) => p.match(/version:\s*([\w.-]+)/)?.[1];
+const checks = [
+  ["Database (DATABASE_URL)", dbConfigured()],
+  ["Studio password (STUDIO_PASSWORD)", passwordConfigured()],
+  ["AI key (LLM_API_KEY or GROQ_API_KEY)", Boolean(cfg.apiKey)],
+  ["Cron secret (CRON_SECRET, optional)", Boolean(process.env.CRON_SECRET)],
+];
+---
+<Studio title="Settings" active="settings">
+  <h1>Settings</h1>
+  {notice && <p class="notice">{notice}</p>}
+  {error && <p class="notice err">{error}</p>}
+  <div class="grid g2">
+    <div class="card">
+      <h2 style="margin-top:0">AI model (plug and play)</h2>
+      <table><tbody>
+        <tr><td>Provider URL</td><td class="mono">{cfg.baseUrl}</td></tr>
+        <tr><td>Tagger model</td><td class="mono">{cfg.tagger}</td></tr>
+        <tr><td>Analyst model</td><td class="mono">{cfg.analyst}</td></tr>
+        <tr><td>Fallback model</td><td class="mono">{cfg.fallback}</td></tr>
+      </tbody></table>
+      <p class="muted" style="font-size:13px">To switch provider, change these Vercel environment variables and redeploy: <code>LLM_BASE_URL</code>, <code>LLM_API_KEY</code>, <code>LLM_TAGGER_MODEL</code>, <code>LLM_ANALYST_MODEL</code>, <code>LLM_FALLBACK_MODEL</code>. Any OpenAI-compatible API works.</p>
+      <div class="row">
+        <form method="post" style="flex:0"><input type="hidden" name="action" value="test" /><button class="btn small" type="submit">Test the AI</button></form>
+        <form method="post" style="flex:0"><input type="hidden" name="action" value="tag" /><button class="btn small ghost" type="submit">Tag untagged posts (20)</button></form>
+      </div>
+    </div>
+    <div class="card">
+      <h2 style="margin-top:0">Setup checklist</h2>
+      <table><tbody>{checks.map(([l, ok]) => <tr><td>{l}</td><td>{ok ? "✅" : "❌"}</td></tr>)}</tbody></table>
+      <h2>Data</h2>
+      <p>{counts?.posts} posts · {counts?.tagged} tagged · {counts?.metrics} number sets · {counts?.reports} reports</p>
+      <h2>Prompt versions</h2>
+      <p class="mono">{v(taggerPrompt)} · {v(analystPrompt)} · {v(repurposePrompt)}</p>
+      <p class="muted" style="font-size:13px">Prompts live in <code>src/studio/prompts/</code>. Edit them and bump the version line; new tags record which version made them.</p>
+    </div>
+  </div>
+</Studio>

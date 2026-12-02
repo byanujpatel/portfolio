@@ -43,5 +43,6 @@ Allow: /
 User-agent: *
 Disallow: /api/
 Disallow: /go/
+Disallow: /studio
 
 Sitemap: https://www.byanujpatel.online/sitemap-index.xml

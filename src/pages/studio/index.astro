@@ -1,0 +1,154 @@
+---
+import Studio from "../../layouts/Studio.astro";
+import { marked } from "marked";
+import { q, one } from "../../studio/db";
+import { PLATFORMS, PLATFORM_KEYS, EXPERIMENT, HOOK_TYPES } from "../../studio/config";
+import { loadScoredPosts, platformSummary, fmtIdx, pct } from "../../studio/analysis";
+import { generateReport } from "../../studio/ai";
+import { fmtDate, scoreClass, todayLocal } from "../../studio/ui";
+export const prerender = false;
+
+marked.use({ renderer: { html: () => "" } });
+
+let notice = "";
+let error = "";
+if (Astro.request.method === "POST") {
+  const form = await Astro.request.formData();
+  const kind = form.get("kind") === "midweek" ? "midweek" : "weekly";
+  try {
+    const id = await generateReport(kind);
+    return Astro.redirect(`/studio/reports/${id}`, 303);
+  } catch (e: any) {
+    error = `Report failed: ${e.message}`;
+  }
+}
+
+const posts = await loadScoredPosts();
+const now = Date.now();
+const week = posts.filter((p) => p.posted_at && now - new Date(p.posted_at).getTime() < 7 * 86_400_000);
+const recent = posts.filter((p) => p.posted_at && now - new Date(p.posted_at).getTime() < 30 * 86_400_000 && p.score !== null)
+  .sort((a, b) => (b.score as number) - (a.score as number));
+
+// Followers vs targets
+const latest = await q(`select distinct on (platform) platform, day, count from followers order by platform, day desc`);
+const daysLeft = Math.max(1, Math.ceil((new Date(EXPERIMENT.end + "T23:59:59+05:30").getTime() - now) / 86_400_000));
+const growth = PLATFORM_KEYS.map((k) => {
+  const row = latest.find((r: any) => r.platform === k);
+  const count = row?.count ?? PLATFORMS[k].baseline;
+  const target = PLATFORMS[k].target;
+  return { key: k, label: PLATFORMS[k].label, count, day: row?.day, target,
+    progress: Math.min(1, count / target), perDay: Math.max(0, Math.ceil((target - count) / daysLeft)) };
+});
+
+// Missing numbers reminders
+const metricRows = await q(`select post_id, checkpoint from metrics`);
+const has = (id: number, c: string) => metricRows.some((m: any) => m.post_id === id && m.checkpoint === c);
+const missing = posts.filter((p) => p.posted_at).map((p) => {
+  const age = (now - new Date(p.posted_at as string).getTime()) / 3_600_000;
+  // Only ask for checkpoints that are due and not superseded by a later one already entered.
+  if (has(p.id, "7d")) return { p, need: [] as string[] };
+  const need = [
+    age >= 24 && !has(p.id, "24h") && !has(p.id, "48h") ? "24h" : null,
+    age >= 48 && !has(p.id, "48h") ? "48h" : null,
+    age >= 168 ? "7d" : null,
+  ].filter(Boolean) as string[];
+  return { p, need };
+}).filter((x) => x.need.length).slice(-12).reverse();
+
+// Hook type × platform grid (all time)
+const median = (xs: number[]) => { const s = [...xs].sort((a, b) => a - b); const m = Math.floor(s.length / 2); return s.length ? (s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2) : null; };
+const scoredAll = posts.filter((p) => p.score !== null && p.tags?.hook_type);
+const platformsUsed = PLATFORM_KEYS.filter((k) => scoredAll.some((p) => p.platform === k));
+const grid = Object.keys(HOOK_TYPES).map((h) => ({
+  hook: h,
+  cells: platformsUsed.map((pl) => {
+    const ps = scoredAll.filter((p) => p.tags!.hook_type === h && p.platform === pl);
+    return { n: ps.length, score: median(ps.map((p) => p.score as number)) };
+  }),
+})).filter((r) => r.cells.some((c) => c.n > 0));
+
+const report = await one(`select id, kind, created_at, narrative from reports order by created_at desc limit 1`);
+const summary = platformSummary(week);
+---
+<Studio title="Dashboard" active="dashboard">
+  {error && <p class="notice err">{error}</p>}
+  {notice && <p class="notice">{notice}</p>}
+  <div class="row" style="align-items:center;margin-bottom:14px">
+    <h1 style="margin:0">Dashboard</h1>
+    <form method="post" style="flex:0"><input type="hidden" name="kind" value="weekly" /><button class="btn small" type="submit">Weekly report now</button></form>
+    <form method="post" style="flex:0"><input type="hidden" name="kind" value="midweek" /><button class="btn small ghost" type="submit">Mid-week check now</button></form>
+    <a class="btn small sun" href="/studio/posts/new" style="flex:0">+ Log a post</a>
+  </div>
+
+  <h2>Followers vs 31 December targets <span class="muted" style="font-weight:400">· {daysLeft} days left · <a href="/studio/followers">update counts</a></span></h2>
+  <div class="grid g5">
+    {growth.map((g) => (
+      <div class="card kpi">
+        <div class="label">{g.label}</div>
+        <div class="value">{g.count.toLocaleString()}</div>
+        <div class="sub">target {g.target.toLocaleString()} · need {g.perDay}/day</div>
+        <div class="bar"><span style={`width:${(g.progress * 100).toFixed(1)}%`}></span></div>
+        <div class="sub mono" style="margin-top:6px">{g.day ? `as of ${fmtDate(g.day, false)}` : "baseline 1 Dec"}</div>
+      </div>
+    ))}
+  </div>
+
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card">
+      <h2 style="margin-top:0">Last 7 days</h2>
+      {summary.length ? (
+        <table>
+          <thead><tr><th>Platform</th><th class="num">Posts</th><th class="num">With numbers</th><th class="num">Median impressions</th><th class="num">Median engagement</th><th class="num">Follows</th></tr></thead>
+          <tbody>{summary.map((s) => (
+            <tr><td>{PLATFORMS[s.platform as keyof typeof PLATFORMS].label}</td><td class="num">{s.posts}</td><td class="num">{s.withNumbers}</td>
+              <td class="num">{s.medianImpressions?.toLocaleString() ?? "–"}</td><td class="num">{pct(s.medianEngagementRate)}</td><td class="num">{s.totalFollowsFromPosts}</td></tr>
+          ))}</tbody>
+        </table>
+      ) : <p class="muted">No posts logged in the last 7 days. <a href="/studio/posts/new">Log one</a>.</p>}
+    </div>
+    <div class="card">
+      <h2 style="margin-top:0">Numbers to enter</h2>
+      {missing.length ? (
+        <table><tbody>{missing.map(({ p, need }) => (
+          <tr><td><a href={`/studio/posts/${p.id}`}>{p.hook.slice(0, 70) || `Post #${p.id}`}</a><div class="muted mono">{PLATFORMS[p.platform as keyof typeof PLATFORMS]?.label} · {fmtDate(p.posted_at)}</div></td>
+            <td class="num">{need.map((n) => <span class="pill">{n}</span>)}</td></tr>
+        ))}</tbody></table>
+      ) : <p class="muted">All caught up.</p>}
+    </div>
+  </div>
+
+  <h2>Hook type × platform <span class="muted" style="font-weight:400">· median score vs your normal (1.00× = normal), n = posts</span></h2>
+  <div class="card">
+    {grid.length ? (
+      <table>
+        <thead><tr><th>Hook</th>{platformsUsed.map((p) => <th class="num">{PLATFORMS[p].label}</th>)}</tr></thead>
+        <tbody>{grid.map((r) => (
+          <tr><td>{r.hook.replace("_", " ")}</td>{r.cells.map((c) => (
+            <td><div class={`cell ${c.n >= 3 ? scoreClass(c.score) : "s-none"}`}>{c.n ? fmtIdx(c.score) : "–"}<small>n={c.n}</small></div></td>
+          ))}</tr>
+        ))}</tbody>
+      </table>
+    ) : <p class="muted">Appears once posts are tagged and have numbers. Colour starts at 3 posts per cell.</p>}
+  </div>
+
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card">
+      <h2 style="margin-top:0">Best posts · last 30 days</h2>
+      <table><tbody>{recent.slice(0, 6).map((p) => (
+        <tr><td class="hook"><a href={`/studio/posts/${p.id}`}>{p.hook.slice(0, 90)}</a><div class="muted mono">{PLATFORMS[p.platform as keyof typeof PLATFORMS]?.label} · {p.tags?.hook_type ?? "untagged"}</div></td>
+          <td class="num"><span class={`cell ${scoreClass(p.score)}`}>{fmtIdx(p.score)}</span></td></tr>
+      ))}</tbody></table>
+    </div>
+    <div class="card">
+      <h2 style="margin-top:0">Weakest posts · last 30 days</h2>
+      <table><tbody>{recent.slice(-6).reverse().map((p) => (
+        <tr><td class="hook"><a href={`/studio/posts/${p.id}`}>{p.hook.slice(0, 90)}</a><div class="muted mono">{PLATFORMS[p.platform as keyof typeof PLATFORMS]?.label} · {p.tags?.hook_type ?? "untagged"}</div></td>
+          <td class="num"><span class={`cell ${scoreClass(p.score)}`}>{fmtIdx(p.score)}</span></td></tr>
+      ))}</tbody></table>
+    </div>
+  </div>
+
+  <h2>Latest report {report && <span class="muted" style="font-weight:400">· {report.kind} · {fmtDate(report.created_at)} · <a href="/studio/reports">all reports</a></span>}</h2>
+  {report ? <div class="report" set:html={marked.parse(report.narrative || "") as string} /> : <p class="muted">No reports yet. The weekly report runs every Monday and a short check every Thursday, or press the buttons above.</p>}
+  <p class="muted mono" style="margin-top:24px">Today: {todayLocal()} (IST)</p>
+</Studio>

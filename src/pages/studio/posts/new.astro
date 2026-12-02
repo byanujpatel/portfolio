@@ -1,0 +1,58 @@
+---
+import Studio from "../../../layouts/Studio.astro";
+import { q, one } from "../../../studio/db";
+import { PLATFORMS, PLATFORM_KEYS, FORMATS } from "../../../studio/config";
+import { tagPost } from "../../../studio/ai";
+import { hookOf } from "../../../studio/analysis";
+import { fromLocalInput, str, toLocalInput } from "../../../studio/ui";
+export const prerender = false;
+
+let error = "";
+if (Astro.request.method === "POST") {
+  const f = await Astro.request.formData();
+  const text = String(f.get("text") || "").trim();
+  if (!text) error = "Paste the post text.";
+  else {
+    let ideaId = Number(f.get("idea_id")) || null;
+    if (!ideaId) {
+      const idea = await one(`insert into ideas (title) values ($1) returning id`, [str(f.get("idea_title")) || hookOf(text).slice(0, 120)]);
+      ideaId = idea.id;
+    }
+    const status = f.get("status") === "draft" ? "draft" : "posted";
+    const post = await one(
+      `insert into posts (idea_id, platform, status, posted_at, url, format, media, text) values ($1,$2,$3,$4,$5,$6,$7,$8) returning id`,
+      [ideaId, f.get("platform"), status, status === "posted" ? fromLocalInput(f.get("posted_at")) : null, str(f.get("url")), f.get("format"), str(f.get("media")), text],
+    );
+    let tagNote = "";
+    if (f.get("tag") === "on") {
+      try { await tagPost(post.id); } catch (e: any) { tagNote = `&tagerror=${encodeURIComponent(e.message.slice(0, 160))}`; }
+    }
+    return Astro.redirect(`/studio/posts/${post.id}?saved=1${tagNote}`, 303);
+  }
+}
+const ideas = await q(`select i.id, i.title, count(p.id)::int as n from ideas i left join posts p on p.idea_id = i.id group by i.id order by i.id desc limit 40`);
+---
+<Studio title="Log a post" active="new">
+  <h1>Log a post</h1>
+  <p class="muted">Paste exactly what you posted. The AI tags the hook and structure; numbers come later on the post's page (24h, 48h, 7d).</p>
+  {error && <p class="notice err">{error}</p>}
+  <form method="post" class="stack card">
+    <div class="row">
+      <label>Platform <select name="platform" required>{PLATFORM_KEYS.map((k) => <option value={k}>{PLATFORMS[k].label}</option>)}</select></label>
+      <label>Format <select name="format">{FORMATS.map((x) => <option value={x}>{x}</option>)}</select></label>
+      <label>Status <select name="status"><option value="posted">Posted</option><option value="draft">Draft (not posted yet)</option></select></label>
+      <label>Posted at (IST) <input type="datetime-local" name="posted_at" value={toLocalInput(new Date())} /></label>
+    </div>
+    <div class="row">
+      <label>Same idea as… <select name="idea_id"><option value="">New idea</option>{ideas.map((i: any) => <option value={i.id}>#{i.id} {i.title.slice(0, 70)} ({i.n})</option>)}</select></label>
+      <label>New idea name (optional) <input name="idea_title" placeholder="defaults to the first line" /></label>
+    </div>
+    <div class="row">
+      <label>Link to the post <input name="url" type="url" placeholder="https://www.linkedin.com/feed/update/…" /></label>
+      <label>Media (optional) <input name="media" placeholder="e.g. 6-slide carousel, demo video" /></label>
+    </div>
+    <label>Post text <textarea name="text" required placeholder="Paste the full post"></textarea></label>
+    <label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" name="tag" checked style="width:auto" /> Tag with AI after saving</label>
+    <div><button class="btn" type="submit">Save post</button></div>
+  </form>
+</Studio>

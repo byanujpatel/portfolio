@@ -1,0 +1,145 @@
+---
+import Studio from "../../../layouts/Studio.astro";
+import { q, one } from "../../../studio/db";
+import { PLATFORMS, PLATFORM_KEYS, FORMATS, CHECKPOINTS } from "../../../studio/config";
+import { tagPost, repurposePost, TARGET_RULES } from "../../../studio/ai";
+import { loadScoredPosts, fmtIdx, pct } from "../../../studio/analysis";
+import { fmtDate, fromLocalInput, num, str, toLocalInput, scoreClass } from "../../../studio/ui";
+export const prerender = false;
+
+const id = Number(Astro.params.id);
+let notice = Astro.url.searchParams.get("saved") ? "Saved." : "";
+let error = Astro.url.searchParams.get("tagerror") ? `Saved, but AI tagging failed: ${Astro.url.searchParams.get("tagerror")}` : "";
+
+if (Astro.request.method === "POST") {
+  const f = await Astro.request.formData();
+  const action = String(f.get("action"));
+  try {
+    if (action === "save") {
+      const status = f.get("status") === "draft" ? "draft" : "posted";
+      await q(
+        `update posts set platform=$2, status=$3, posted_at=$4, url=$5, format=$6, media=$7, text=$8, updated_at=now() where id=$1`,
+        [id, f.get("platform"), status, fromLocalInput(f.get("posted_at")), str(f.get("url")), f.get("format"), str(f.get("media")), String(f.get("text") || "").trim()],
+      );
+      notice = "Post updated.";
+    } else if (action === "metrics") {
+      for (const c of CHECKPOINTS) {
+        const vals = ["impressions", "reactions", "comments", "reposts", "saves", "profile_views", "follows", "clicks"].map((k) => num(f.get(`${c}_${k}`)));
+        if (vals.every((v) => v === null)) { await q(`delete from metrics where post_id=$1 and checkpoint=$2`, [id, c]); continue; }
+        await q(
+          `insert into metrics (post_id, checkpoint, impressions, reactions, comments, reposts, saves, profile_views, follows, clicks, recorded_at)
+           values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10, now())
+           on conflict (post_id, checkpoint) do update set impressions=$3, reactions=$4, comments=$5, reposts=$6, saves=$7, profile_views=$8, follows=$9, clicks=$10, recorded_at=now()`,
+          [id, c, ...vals],
+        );
+      }
+      notice = "Numbers saved.";
+    } else if (action === "tag") {
+      await tagPost(id);
+      notice = "Re-tagged.";
+    } else if (action === "repurpose") {
+      const res = await repurposePost(id, String(f.get("target")));
+      return Astro.redirect(`/studio/posts/${res.id}?saved=1&notes=${encodeURIComponent(res.notes.slice(0, 300))}`, 303);
+    } else if (action === "delete") {
+      await q(`delete from posts where id=$1`, [id]);
+      return Astro.redirect("/studio/posts", 303);
+    }
+  } catch (e: any) {
+    error = e.message;
+  }
+}
+
+const post = await one(`select * from posts where id=$1`, [id]);
+if (!post) return Astro.redirect("/studio/posts", 303);
+const tags = await one(`select * from tags where post_id=$1`, [id]);
+const metrics = await q(`select * from metrics where post_id=$1`, [id]);
+const scored = (await loadScoredPosts()).find((p) => p.id === id);
+const siblings = post.idea_id ? await q(`select id, platform, status, text from posts where idea_id=$1 and id<>$2 order by id`, [post.idea_id, id]) : [];
+const notes = Astro.url.searchParams.get("notes");
+const m = (c: string, k: string) => metrics.find((x: any) => x.checkpoint === c)?.[k] ?? "";
+const fields = [["impressions", "Impressions"], ["reactions", "Reactions"], ["comments", "Comments"], ["reposts", "Reposts"], ["saves", "Saves"], ["profile_views", "Profile views"], ["follows", "New followers"], ["clicks", "Link clicks"]];
+const label = (k: string) => PLATFORMS[k as keyof typeof PLATFORMS]?.label ?? k;
+---
+<Studio title={`Post #${id}`} active="posts">
+  {notice && <p class="notice">{notice}</p>}
+  {notes && <p class="notice">AI notes: {notes}</p>}
+  {error && <p class="notice err">{error}</p>}
+  <div class="row" style="align-items:center">
+    <h1 style="margin:0">Post #{id} <span class="pill">{label(post.platform)}</span> {post.status === "draft" && <span class="pill draft">draft</span>}</h1>
+    {post.url && <a class="btn small ghost" style="flex:0" href={post.url} target="_blank" rel="noopener">Open on {label(post.platform)}</a>}
+  </div>
+
+  <div class="grid g3" style="margin-top:14px">
+    <div class="card kpi"><div class="label">Score vs normal</div><div class={`value`}><span class={`cell ${scoreClass(scored?.score)}`}>{fmtIdx(scored?.score)}</span></div><div class="sub">reach {fmtIdx(scored?.reachIdx)} · engagement {fmtIdx(scored?.engIdx)}</div></div>
+    <div class="card kpi"><div class="label">Engagement rate</div><div class="value">{pct(scored?.er)}</div><div class="sub">from {scored?.metric?.checkpoint ?? "no"} numbers</div></div>
+    <div class="card kpi"><div class="label">Conversion</div><div class="value">{scored?.conv?.toFixed(1) ?? "–"}</div><div class="sub">follows + profile views per 1,000 impressions · {fmtIdx(scored?.convIdx)} vs normal</div></div>
+  </div>
+
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card">
+      <h2 style="margin-top:0">Numbers</h2>
+      <form method="post">
+        <input type="hidden" name="action" value="metrics" />
+        <table>
+          <thead><tr><th></th>{CHECKPOINTS.map((c) => <th class="num">{c}</th>)}</tr></thead>
+          <tbody>{fields.map(([k, l]) => (
+            <tr><td>{l}</td>{CHECKPOINTS.map((c) => <td><input name={`${c}_${k}`} value={m(c, k)} inputmode="numeric" style="padding:6px 8px" /></td>)}</tr>
+          ))}</tbody>
+        </table>
+        <p class="muted" style="font-size:13px">Fill what the platform shows. Leave a column empty to skip that checkpoint. 7d beats 48h beats 24h when scoring.</p>
+        <button class="btn" type="submit">Save numbers</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">AI tags</h2>
+      {tags ? (
+        <table><tbody>
+          <tr><td>Hook</td><td><span class="pill">{tags.hook_type}</span></td></tr>
+          <tr><td>Topic</td><td>{tags.topic}</td></tr>
+          <tr><td>Structure · tone</td><td>{tags.structure} · {tags.tone}</td></tr>
+          <tr><td>Call to action</td><td>{tags.cta_type}</td></tr>
+          <tr><td>Specificity · jargon</td><td>{tags.specificity}/5 · {tags.jargon}/5</td></tr>
+          <tr><td>Summary</td><td>{tags.summary}</td></tr>
+          <tr><td>Tagged by</td><td class="mono">{tags.model} · {tags.prompt_version} · {fmtDate(tags.tagged_at)}</td></tr>
+        </tbody></table>
+      ) : <p class="muted">Not tagged yet.</p>}
+      <form method="post" style="margin-top:10px"><input type="hidden" name="action" value="tag" /><button class="btn small ghost" type="submit">{tags ? "Re-tag" : "Tag now"}</button></form>
+      {scored && <p class="muted mono" style="margin-top:12px">{Object.entries(scored.features).map(([k, v]) => `${k}: ${v}`).join(" · ")}</p>}
+
+      <h2>Repurpose for another platform</h2>
+      <form method="post" class="row">
+        <input type="hidden" name="action" value="repurpose" />
+        <select name="target">{Object.entries(TARGET_RULES).filter(([, r]) => r.platform !== post.platform || r.format !== post.format).map(([k, r]) => <option value={k}>{r.label}</option>)}</select>
+        <button class="btn small sun" type="submit" style="flex:0">Draft it</button>
+      </form>
+      <p class="muted" style="font-size:13px">Creates a draft linked to the same idea, so results can be compared across platforms. Edit it, post it, then mark it posted.</p>
+      {siblings.length > 0 && (<>
+        <h2>Same idea elsewhere</h2>
+        <ul>{siblings.map((s: any) => <li><a href={`/studio/posts/${s.id}`}>#{s.id} {label(s.platform)}</a> {s.status === "draft" && <span class="pill draft">draft</span>}</li>)}</ul>
+      </>)}
+    </div>
+  </div>
+
+  <h2>Post</h2>
+  <form method="post" class="stack card">
+    <input type="hidden" name="action" value="save" />
+    <div class="row">
+      <label>Platform <select name="platform">{PLATFORM_KEYS.map((k) => <option value={k} selected={k === post.platform}>{PLATFORMS[k].label}</option>)}</select></label>
+      <label>Format <select name="format">{FORMATS.map((x) => <option value={x} selected={x === post.format}>{x}</option>)}</select></label>
+      <label>Status <select name="status"><option value="posted" selected={post.status === "posted"}>Posted</option><option value="draft" selected={post.status === "draft"}>Draft</option></select></label>
+      <label>Posted at (IST) <input type="datetime-local" name="posted_at" value={toLocalInput(post.posted_at)} /></label>
+    </div>
+    <div class="row">
+      <label>Link <input name="url" type="url" value={post.url ?? ""} /></label>
+      <label>Media <input name="media" value={post.media ?? ""} /></label>
+    </div>
+    <label>Text <textarea name="text">{post.text}</textarea></label>
+    <div class="row" style="justify-content:space-between">
+      <button class="btn" type="submit" style="flex:0">Save changes</button>
+    </div>
+  </form>
+  <form method="post" style="margin-top:12px" onsubmit="return confirm('Delete this post and its numbers? This cannot be undone.')">
+    <input type="hidden" name="action" value="delete" /><button class="st-link" type="submit">Delete post</button>
+  </form>
+</Studio>

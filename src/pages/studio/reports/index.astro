@@ -1,0 +1,23 @@
+---
+import Studio from "../../../layouts/Studio.astro";
+import { q } from "../../../studio/db";
+import { fmtDate } from "../../../studio/ui";
+export const prerender = false;
+const reports = await q(`select id, kind, created_at, model, period_start, period_end, left(narrative, 220) as preview from reports order by created_at desc limit 60`);
+---
+<Studio title="Reports" active="reports">
+  <h1>Reports</h1>
+  <p class="muted">Weekly report every Monday, mid-week check every Thursday (around 9am IST). Generate one any time from the dashboard.</p>
+  <div class="card">
+    {reports.length ? (
+      <table>
+        <thead><tr><th>Created</th><th>Kind</th><th>Period</th><th>Preview</th><th>Model</th></tr></thead>
+        <tbody>{reports.map((r: any) => (
+          <tr><td class="mono"><a href={`/studio/reports/${r.id}`}>{fmtDate(r.created_at)}</a></td><td><span class="pill">{r.kind}</span></td>
+            <td class="mono">{fmtDate(r.period_start, false)} → {fmtDate(r.period_end, false)}</td>
+            <td class="muted">{(r.preview || "").replace(/[#*]/g, "").slice(0, 140)}…</td><td class="mono">{r.model}</td></tr>
+        ))}</tbody>
+      </table>
+    ) : <p class="muted">No reports yet.</p>}
+  </div>
+</Studio>

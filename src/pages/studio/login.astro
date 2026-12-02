@@ -1,0 +1,39 @@
+---
+import "../../styles/studio.css";
+import { SESSION_COOKIE, checkPassword, passwordConfigured, sessionValue } from "../../studio/auth";
+export const prerender = false;
+
+let error = "";
+if (Astro.request.method === "POST") {
+  const form = await Astro.request.formData();
+  if (checkPassword(String(form.get("password") || ""))) {
+    Astro.cookies.set(SESSION_COOKIE, sessionValue(), {
+      httpOnly: true, secure: import.meta.env.PROD, sameSite: "lax", path: "/", maxAge: 60 * 60 * 24 * 30,
+    });
+    return Astro.redirect("/studio", 303);
+  }
+  error = "Wrong password.";
+}
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Log in · Content Studio</title>
+  </head>
+  <body>
+    <main class="login card">
+      <h1>Content Studio</h1>
+      {!passwordConfigured() ? (
+        <p class="notice err">The studio is locked: add a <code>STUDIO_PASSWORD</code> environment variable in Vercel, then redeploy.</p>
+      ) : (
+        <form method="post" class="stack">
+          {error && <p class="notice err">{error}</p>}
+          <label>Password <input type="password" name="password" autofocus required autocomplete="current-password" /></label>
+          <button class="btn" type="submit">Log in</button>
+        </form>
+      )}
+    </main>
+  </body>
+</html>

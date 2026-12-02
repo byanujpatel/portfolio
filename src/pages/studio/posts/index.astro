@@ -1,0 +1,53 @@
+---
+import Studio from "../../../layouts/Studio.astro";
+import { q } from "../../../studio/db";
+import { PLATFORMS, PLATFORM_KEYS } from "../../../studio/config";
+import { loadScoredPosts, hookOf, fmtIdx, pct } from "../../../studio/analysis";
+import { fmtDate, scoreClass } from "../../../studio/ui";
+export const prerender = false;
+
+const platform = Astro.url.searchParams.get("platform") || "";
+const scored = await loadScoredPosts();
+const drafts = await q(`select id, platform, text, created_at from posts where status = 'draft' order by created_at desc`);
+const rows = scored.filter((p) => !platform || p.platform === platform).reverse();
+const label = (k: string) => PLATFORMS[k as keyof typeof PLATFORMS]?.label ?? k;
+---
+<Studio title="Posts" active="posts">
+  <div class="row" style="align-items:center;margin-bottom:12px">
+    <h1 style="margin:0">Posts</h1>
+    <form method="get" style="flex:0 0 220px"><select name="platform" onchange="this.form.submit()">
+      <option value="">All platforms</option>
+      {PLATFORM_KEYS.map((k) => <option value={k} selected={k === platform}>{PLATFORMS[k].label}</option>)}
+    </select></form>
+    <a class="btn small sun" href="/studio/posts/new" style="flex:0">+ Log a post</a>
+  </div>
+
+  {drafts.length > 0 && (
+    <div class="card" style="margin-bottom:14px">
+      <h2 style="margin-top:0">Drafts ({drafts.length})</h2>
+      <table><tbody>{drafts.map((d: any) => (
+        <tr><td class="hook"><a href={`/studio/posts/${d.id}`}>{hookOf(d.text).slice(0, 100)}</a></td><td><span class="pill draft">{label(d.platform)} draft</span></td><td class="num muted">{fmtDate(d.created_at)}</td></tr>
+      ))}</tbody></table>
+    </div>
+  )}
+
+  <div class="card">
+    {rows.length ? (
+      <table>
+        <thead><tr><th>Posted</th><th>Platform</th><th>Hook</th><th>Type</th><th class="num">Impressions</th><th class="num">Engagement</th><th class="num">Reach</th><th class="num">Score</th></tr></thead>
+        <tbody>{rows.map((p) => (
+          <tr>
+            <td class="mono">{fmtDate(p.posted_at)}</td>
+            <td>{label(p.platform)}</td>
+            <td class="hook"><a href={`/studio/posts/${p.id}`}>{p.hook.slice(0, 110) || `Post #${p.id}`}</a></td>
+            <td>{p.tags?.hook_type ? <span class="pill">{p.tags.hook_type}</span> : <span class="muted">–</span>}</td>
+            <td class="num">{p.metric?.impressions?.toLocaleString() ?? <span class="muted">add</span>}<div class="muted mono">{p.metric?.checkpoint ?? ""}</div></td>
+            <td class="num">{pct(p.er)}</td>
+            <td class="num">{fmtIdx(p.reachIdx)}</td>
+            <td class="num"><span class={`cell ${scoreClass(p.score)}`}>{fmtIdx(p.score)}</span></td>
+          </tr>
+        ))}</tbody>
+      </table>
+    ) : <p class="muted">No posts yet. <a href="/studio/posts/new">Log your first one</a> or <a href="/studio/import">import past posts</a>.</p>}
+  </div>
+</Studio>
