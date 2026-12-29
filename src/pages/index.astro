@@ -7,7 +7,7 @@ import Icon from "../components/Icon.astro";
 import ProjectList from "../components/ProjectList.astro";
 import Story from "../components/Story.astro";
 import { parts } from "../data/parts";
-import { findProject, projectPath } from "../data/projects";
+import { findProject, projectPath, stamp } from "../data/projects";
 import { site, go, projects, daily, dailyYou, reach } from "../data/site";
 import { latestPosts } from "../data/posts";
 import { personId } from "../data/portfolio";
@@ -16,7 +16,7 @@ const out = { target: "_blank", rel: "noopener" };
 const posts = await latestPosts();
 const schema = {
   "@graph": [
-    { "@type": "ProfilePage", "@id": site.url + "/#profile", url: site.url + "/", name: site.title, description: site.description, dateModified: (changed as Record<string, { on: string }>)["/"]?.on, mainEntity: personId },
+    { "@type": "ProfilePage", "@id": site.url + "/#profile", url: site.url + "/", name: site.title, description: site.description, dateModified: stamp((changed as Record<string, { on: string }>)["/"].on), mainEntity: personId },
     {
       "@type": "ItemList",
       name: "Projects by stack",

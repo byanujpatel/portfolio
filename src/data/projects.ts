@@ -9,10 +9,12 @@ export type Demo = {
   length: string; // ISO 8601, for search engines
   summary: string;
 };
-// Google wants a time zone on video dates. An X post's number holds its exact time; for the others only the day is known.
+// Google wants a time and a time zone on dates in structured data. Only the day is known, so it starts at midnight in India.
+export const stamp = (day: string) => day + "T00:00:00+05:30";
+// An X post's number holds its exact time. For other videos only the day is known.
 export const uploaded = (d: Demo) => {
   const id = d.embed.startsWith("https://platform.twitter.com/") && d.embed.match(/[?&]id=(\d+)/)?.[1];
-  return id ? new Date(Number((BigInt(id) >> 22n) + 1288834974657n)).toISOString() : d.published + "T00:00:00+05:30";
+  return id ? new Date(Number((BigInt(id) >> 22n) + 1288834974657n)).toISOString() : stamp(d.published);
 };
 export type Picture = { src: string; width: number; height: number; alt: string; caption?: string };
 export type Excerpt = { file: string; lang: "python" | "ts"; path: string; lines: string; note: string };

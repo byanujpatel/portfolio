@@ -4,6 +4,7 @@
 import Base from "../layouts/Base.astro";
 import { site, go, guides, type Guide } from "../data/site";
 import { crumbs, faqSchema, personId } from "../data/portfolio";
+import { stamp } from "../data/projects";
 
 export type Faq = { q: string; a: string; html?: string }; // `a` is plain text for schema; `html` is the visible version
 interface Props {
@@ -35,8 +36,8 @@ const schema = {
       headline: guide.heading,
       alternativeHeadline: guide.title,
       description: guide.description,
-      datePublished: guide.published,
-      dateModified: guide.updated,
+      datePublished: stamp(guide.published),
+      dateModified: stamp(guide.updated),
       author: personId,
       publisher: personId,
       mainEntityOfPage: url,

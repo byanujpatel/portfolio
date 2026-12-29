@@ -31,6 +31,5 @@ Astro site (not Next.js), deployed on Vercel. Pages are static; only `src/pages/
 - Experience: `short` is the home and role page line, `text` the full one on `/my-story/`. Both say what he did.
 - Phones and iPads: a stand-alone link needs a 44px tap area. Small ones get it from the `::after` rule in the 960px block of `site.css`.
 - The impressions number is `reach` in `site.ts`. The everyday uses on the home page are `daily` in the same file.
-- `astro.config.mjs` imports `site.ts`, so `site.ts` has to import other data files with their `.ts` ending.
 - Run `npm run art:share` after changing share titles or pictures, then `npm run build` and `npm run check:portfolio`.
 - Local review: `npm run dev -- --host 127.0.0.1 --port 4321`. Keep publishing, Git pushes and IndexNow submissions separate from local review.
