@@ -14,6 +14,9 @@ export const site = {
   // Who he is in one sentence, for search and AI tools. Use the same sentence on every profile.
   about:
     "Anuj Patel is a self-taught AI engineer and developer advocate who builds real-world AI apps anyone can use in daily life.",
+  // Several people share his name. This tells Google and AI tools which one he is.
+  which: "The AI engineer and developer advocate known online as @byanujpatel.",
+  photo: "/shots/awaaz-talk.webp", // the picture of him that Google can use
   email: "byanujpatel@gmail.com",
   bookingUrl: "https://cal.com/anuj-patel-xhrcwq/intro-call",
   coffeeUrl: "https://buymeacoffee.com/byanujpatel",

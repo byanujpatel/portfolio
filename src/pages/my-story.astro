@@ -5,7 +5,7 @@ import Story from "../components/Story.astro";
 import { site, faqs, offClock } from "../data/site";
 import { crumbs, faqSchema, personId } from "../data/portfolio";
 const path = "/my-story/";
-const schema = { "@graph": [{ "@type": "AboutPage", url: site.url + path, name: "My story", about: personId }, crumbs(["My story", path]), faqSchema(faqs)] };
+const schema = { "@graph": [{ "@type": "AboutPage", url: site.url + path, name: "My story", about: personId, mainEntity: personId }, crumbs(["My story", path]), faqSchema(faqs)] };
 ---
 <Base {path} {schema} title="Who Is Anuj Patel? Self-Taught AI Engineer" description="Anuj Patel studied agriculture, got curious about AI and taught himself to code. Now he builds AI apps for daily life, consults and posts about it.">
   <div class="w head">

@@ -166,6 +166,8 @@ function fromHash() {
   }
   const moved: Record<string, string> = {
     work: "/projects/",
+    stack: "/projects/",
+    about: "/my-story/",
     now: "/my-story/",
     faq: "/my-story/#faq",
   };

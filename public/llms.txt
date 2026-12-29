@@ -1,6 +1,8 @@
 # Anuj Patel
 
-> Anuj Patel (@byanujpatel) is a self-taught AI engineer and developer advocate who builds real-world AI apps anyone can use in daily life. He builds voice agents, AI agents and RAG systems: a working prototype in 2–3 days, then production. Open to remote roles and consulting worldwide.
+> Anuj Patel is a self-taught AI engineer and developer advocate who builds real-world AI apps anyone can use in daily life. He builds voice agents, AI agents and RAG systems: a working prototype in 2–3 days, then production. Open to remote roles and consulting worldwide.
+
+Several people share this name. He is the AI engineer and developer advocate known online as @byanujpatel.
 
 Portfolio: https://www.byanujpatel.online
 Full details: https://www.byanujpatel.online/llms-full.txt

@@ -15,6 +15,9 @@ Astro site (not Next.js), deployed on Vercel. Pages are static; only `src/pages/
 - Guides: add the metadata to `guides` in `src/data/site.ts`, then create `src/pages/guides/<slug>.astro` with `src/components/GuideLayout.astro` (TechArticle, FAQPage and BreadcrumbList schema, plus a sources list). Every fact needs a source or comes from Anuj's own code. `published` is the day a guide first goes live. When you edit a guide, bump its `updated` date: it feeds dateModified and the sitemap lastmod.
 - Link to The Daily You (https://2027.byanujpatel.online/) directly, not through `/go/`, so the link passes search value. `/go/<key>/` pages are tracked redirects marked noindex: keep them out of the sitemap, and crawlable in robots.txt so the noindex is seen.
 - `public/llms.txt` is written by hand, so update it when pages or the numbers in `site.ts` change. `/llms-full.txt` and the chat's context are built from `site.ts` and `projects.ts`.
+- Who he is for search: `about`, `which` and `photo` in `site.ts` feed the Person data on every page. Use the `about` sentence word for word in `llms.txt` and on profiles, so every source agrees.
+- `src/data/changed.json` is written by the build. It holds the day each page's words last changed, and the sitemap uses it. Commit it with the change.
+- `vercel.json` holds the short addresses (`/about`, `/blog`, `/contact`) and how long browsers keep files. Fonts are kept for a year and pictures for a week, so give a replaced file a new name.
 - After a deploy that adds or changes pages, run `npm run indexnow`. It pings Bing (which also feeds ChatGPT search and Copilot) and the other IndexNow engines with every URL in the live sitemap. The key file `public/4afcaa54c14e984696a04af9d3fa2d94.txt` is public by design.
 
 ## How the site is put together

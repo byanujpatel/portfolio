@@ -8,7 +8,7 @@ import Shot from "../../components/Shot.astro";
 import Vani from "../../components/Vani.astro";
 import { site, go, projects } from "../../data/site";
 import { crumbs, personId } from "../../data/portfolio";
-import { minutes, projectPath, related, rich, toolId, type Project } from "../../data/projects";
+import { minutes, projectPath, related, rich, toolId, uploaded, type Project } from "../../data/projects";
 
 export function getStaticPaths() {
   return projects.map((p) => ({ params: { slug: p.slug }, props: { p } }));
@@ -30,7 +30,8 @@ python3 -m venv .venv
 const app = `cd ../awaaz
 npm install
 npm run android`;
-const title = `${p.name}: ${p.kind} built with ${p.group.join(" and ")}`.replace("built with OCR", "with OCR") + " | Anuj Patel";
+const full = `${p.name}: ${p.kind} built with ${p.group.join(" and ")}`.replace("built with OCR", "with OCR") + " | Anuj Patel";
+const title = full.length > 60 ? `${p.name}: ${p.kind} | Anuj Patel` : full; // Google cuts longer titles off
 const description = `${p.line} ${p.demo ? "Watch the demo, see" : "See"} how it works and read the code: ${p.tools.slice(0, 4).join(", ")}.`;
 const schema = {
   "@graph": [
@@ -52,7 +53,7 @@ const schema = {
             "@type": "VideoObject",
             name: p.name + " demo",
             description: p.demo.summary,
-            uploadDate: p.demo.published,
+            uploadDate: uploaded(p.demo),
             duration: p.demo.length,
             thumbnailUrl: site.url + "/social/" + p.slug + ".png",
             embedUrl: p.demo.embed,

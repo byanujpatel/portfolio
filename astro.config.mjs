@@ -1,25 +1,46 @@
+import { createHash } from "node:crypto";
+import { readFileSync, writeFileSync } from "node:fs";
 import { defineConfig } from "astro/config";
 import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 import vercel from "@astrojs/vercel";
-import { guides } from "./src/data/site.ts";
 
 const site = "https://www.byanujpatel.online";
 
-// Set lastmod only on guides with an editorial date.
-// The launch notes index also contains social posts and launch results.
-const lastmod = Object.fromEntries(guides.map((g) => [`${site}/guides/${g.slug}/`, g.updated]));
+// Puts the day each page's words last changed into the sitemap. Google and Bing use these dates only while they are true,
+// so a page gets a new one when its text differs from the last build. Commit src/data/changed.json with your change.
+const pageDates = {
+  name: "page-dates",
+  hooks: {
+    "astro:build:done": ({ dir }) => {
+      const saved = new URL("./src/data/changed.json", import.meta.url);
+      const before = JSON.parse(readFileSync(saved, "utf8"));
+      const after = {};
+      const today = new Date().toISOString().slice(0, 10);
+      const map = new URL("sitemap-0.xml", dir);
+      const dated = readFileSync(map, "utf8").replace(/<loc>(.*?)<\/loc>/g, (loc, url) => {
+        const path = new URL(url).pathname;
+        const html = readFileSync(new URL("." + path + "index.html", dir), "utf8");
+        const words = [/<title>.*?<\/title>/s, /<meta name="description"[^>]*>/, /<main.*<\/main>/s]
+          .map((part) => html.match(part)?.[0] ?? "")
+          .join(" ")
+          .replace(/<(script|style)\b.*?<\/\1>/gs, " ")
+          .replace(/<(?!meta)[^>]+>/g, " ")
+          .replace(/\s+/g, " ");
+        const print = createHash("sha256").update(words).digest("hex").slice(0, 12);
+        after[path] = { on: before[path]?.print === print ? before[path].on : today, print };
+        return `${loc}<lastmod>${after[path].on}</lastmod>`;
+      });
+      writeFileSync(map, dated);
+      writeFileSync(saved, JSON.stringify(after, null, 2) + "\n");
+    },
+  },
+};
 
 export default defineConfig({
   site,
   output: "static",
   devToolbar: { enabled: false },
   adapter: vercel(),
-  integrations: [
-    mdx(),
-    sitemap({
-      filter: (page) => !page.includes("/go/"),
-      serialize: (item) => (lastmod[item.url] ? { ...item, lastmod: lastmod[item.url] } : item),
-    }),
-  ],
+  integrations: [mdx(), sitemap({ filter: (page) => !page.includes("/go/") }), pageDates],
 });

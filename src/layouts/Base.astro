@@ -24,9 +24,14 @@ const person = {
   "@type": "Person",
   "@id": site.url + "/#person",
   url: site.url + "/",
+  mainEntityOfPage: site.url + "/my-story/",
   name: site.name,
+  givenName: "Anuj",
+  familyName: "Patel",
   alternateName: site.handle,
   description: site.about,
+  disambiguatingDescription: site.which,
+  image: site.url + site.photo,
   jobTitle: site.role,
   sameAs: socials.map((s) => s.href),
   knowsAbout: ["AI engineering", "Voice AI", "AI agents", "Retrieval augmented generation", "AI automation", "AI app development", "Developer relations"],
@@ -36,7 +41,17 @@ const graph = {
   "@context": "https://schema.org",
   "@graph": [
     person,
-    { "@type": "WebSite", "@id": site.url + "/#website", name: site.name, url: site.url + "/", author: { "@id": person["@id"] } },
+    {
+      "@type": "WebSite",
+      "@id": site.url + "/#website",
+      name: site.name,
+      alternateName: [site.handle, "byanujpatel.online"],
+      url: site.url + "/",
+      description: site.about,
+      inLanguage: "en",
+      author: { "@id": person["@id"] },
+      publisher: { "@id": person["@id"] },
+    },
     ...((schema?.["@graph"] as object[]) || []),
   ],
 };
@@ -54,13 +69,15 @@ const graph = {
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="description" content={description} />
     <meta name="author" content={site.name} />
-    <meta name="robots" content={lost ? "noindex, follow" : "index, follow, max-image-preview:large, max-video-preview:-1"} />
+    <meta name="robots" content={lost ? "noindex, follow" : "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"} />
     <meta name="google-site-verification" content="l4kqyExiNKJyqOllK04zRTyC_zlqxPWtiZ96hEyyD9Q" />
     <link rel="preload" href="/type/geist.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/type/geist-mono.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="Portfolio summary" />
+    {path === "/" && socials.map((s) => <link rel="me" href={s.href} />)}
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -76,6 +93,7 @@ const graph = {
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={image} />
+    <meta name="twitter:image:alt" content={title} />
     <script type="application/ld+json" is:inline set:html={JSON.stringify(graph).replaceAll("<", "\\u003c")} />
     {import.meta.env.PROD && <Analytics />}
   </head>
