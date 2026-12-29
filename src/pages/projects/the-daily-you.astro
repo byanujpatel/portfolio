@@ -2,14 +2,14 @@
 import Base from "../../layouts/Base.astro";
 import Icon from "../../components/Icon.astro";
 import Shot from "../../components/Shot.astro";
-import { projectPath, rich } from "../../data/projects";
+import { projectPath, rich, uploaded } from "../../data/projects";
 import { site, go, dailyYou as d } from "../../data/site";
 import { crumbs, personId } from "../../data/portfolio";
 const path = projectPath(d.slug);
 const schema = {
   "@graph": [
-    { "@type": "WebApplication", "@id": d.url + "#app", name: d.name, url: d.url, creator: personId, description: d.line + " " + d.what, applicationCategory: "EntertainmentApplication", operatingSystem: "Web", isAccessibleForFree: true },
-    { "@type": "VideoObject", name: d.name + " demo", description: d.demo.summary, uploadDate: d.demo.published, duration: d.demo.length, thumbnailUrl: site.url + "/social/the-daily-you.png", embedUrl: d.demo.embed, creator: personId },
+    { "@type": "WebApplication", "@id": d.url + "#app", name: d.name, url: d.url, creator: personId, description: d.line + " " + d.what, applicationCategory: "EntertainmentApplication", operatingSystem: "Web", isAccessibleForFree: true, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
+    { "@type": "VideoObject", name: d.name + " demo", description: d.demo.summary, uploadDate: uploaded(d.demo), duration: d.demo.length, thumbnailUrl: site.url + "/social/the-daily-you.png", embedUrl: d.demo.embed, creator: personId },
     crumbs(["Projects", "/projects/"], [d.name, path]),
   ],
 };

@@ -1,0 +1,94 @@
+{
+  "/": {
+    "on": "2026-12-29",
+    "print": "e3a8eb17d29f"
+  },
+  "/ai-automation/": {
+    "on": "2026-12-29",
+    "print": "06b24f95e29e"
+  },
+  "/ai-mvp-development/": {
+    "on": "2026-12-29",
+    "print": "e79f4a317834"
+  },
+  "/guides/": {
+    "on": "2026-12-29",
+    "print": "fd3d60fc6667"
+  },
+  "/guides/voice-agent-turn-detection/": {
+    "on": "2026-12-29",
+    "print": "e637b77ecf59"
+  },
+  "/guides/voice-ai-agents-indian-languages/": {
+    "on": "2026-12-29",
+    "print": "cdd85d5220bb"
+  },
+  "/my-story/": {
+    "on": "2026-12-29",
+    "print": "e9b6ebb5dc82"
+  },
+  "/projects/": {
+    "on": "2026-12-29",
+    "print": "4607e875e5de"
+  },
+  "/projects/alphaaudit/": {
+    "on": "2026-12-29",
+    "print": "fb2331a081c3"
+  },
+  "/projects/avsar/": {
+    "on": "2026-12-29",
+    "print": "d88a5b5e60a7"
+  },
+  "/projects/awaaz/": {
+    "on": "2026-12-29",
+    "print": "dc2a3668aa8a"
+  },
+  "/projects/content-repurposing-engine/": {
+    "on": "2026-12-29",
+    "print": "0d559324683a"
+  },
+  "/projects/healthlabel/": {
+    "on": "2026-12-29",
+    "print": "938edd0b0498"
+  },
+  "/projects/ingredient-analyser/": {
+    "on": "2026-12-29",
+    "print": "ef20888a415c"
+  },
+  "/projects/jan-aushadhi-sugam/": {
+    "on": "2026-12-29",
+    "print": "772167edc42b"
+  },
+  "/projects/smriti/": {
+    "on": "2026-12-29",
+    "print": "5d8843d07744"
+  },
+  "/projects/the-daily-you/": {
+    "on": "2026-12-29",
+    "print": "f73fb3908760"
+  },
+  "/projects/trendchain-ai/": {
+    "on": "2026-12-29",
+    "print": "62406d1cc7be"
+  },
+  "/projects/vani/": {
+    "on": "2026-12-29",
+    "print": "a5d9a2e88ae5"
+  },
+  "/roles/developer-advocate/": {
+    "on": "2026-12-29",
+    "print": "3ebecaee4930"
+  },
+  "/roles/forward-deployed-engineer/": {
+    "on": "2026-12-29",
+    "print": "0f3bf608c193"
+  },
+  "/roles/founding-ai-engineer/": {
+    "on": "2026-12-29",
+    "print": "2e0f8008f536"
+  },
+  "/voice-ai-agents/": {
+    "on": "2026-12-29",
+    "print": "d0915051fa3f"
+  }
+}

@@ -11,7 +11,7 @@ const schema = collection("Projects by stack", path, [...projects, dailyYou].map
 const often = toolIndex.filter((t) => t.projects.length > 1);
 const all = [...toolIndex].sort((a, b) => a.tool.localeCompare(b.tool));
 ---
-<Base title="AI projects by stack: LiveKit, LangGraph, FastAPI | Anuj Patel" description="Ten AI projects sorted by the tools behind them: LiveKit, LangGraph, FastAPI, Groq, Gemini, Claude and more. Each has a demo or code you can read." {path} {schema}>
+<Base title="AI projects by stack: LiveKit, LangGraph, Groq | Anuj Patel" description="Ten AI projects sorted by the tools behind them: LiveKit, LangGraph, FastAPI, Groq, Gemini, Claude and more. Each has a demo or code you can read." {path} {schema}>
   <section class="w head">
     <div class="top">
       <div><h1>Projects by stack</h1><p class="say">Find the tool you use. Every project has its code on GitHub.</p></div>

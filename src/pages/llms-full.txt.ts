@@ -12,6 +12,8 @@ export const GET: APIRoute = () => {
 
 ${site.about} He builds voice agents, AI agents and RAG systems: a working prototype in 2–3 days, then production. ${site.availability}.
 
+Several people share this name. He is ${site.which.replace(/^The/, "the")}
+
 ## AI for daily life
 ${daily.map((d) => `- ${d.job}: ${d.how}. ${page(projectPath(d.slug))}`).join("\n")}
 

@@ -11,11 +11,12 @@ import { findProject, projectPath } from "../data/projects";
 import { site, go, projects, daily, dailyYou, reach } from "../data/site";
 import { latestPosts } from "../data/posts";
 import { personId } from "../data/portfolio";
+import changed from "../data/changed.json";
 const out = { target: "_blank", rel: "noopener" };
 const posts = await latestPosts();
 const schema = {
   "@graph": [
-    { "@type": "ProfilePage", "@id": site.url + "/#profile", url: site.url + "/", name: site.title, description: site.description, mainEntity: personId },
+    { "@type": "ProfilePage", "@id": site.url + "/#profile", url: site.url + "/", name: site.title, description: site.description, dateModified: (changed as Record<string, { on: string }>)["/"]?.on, mainEntity: personId },
     {
       "@type": "ItemList",
       name: "Projects by stack",
