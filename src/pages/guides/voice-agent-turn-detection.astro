@@ -1,0 +1,112 @@
+---
+// Facts checked 2026-12-17 against LiveKit's turn detector docs, Sarvam's LiveKit guide and Vani's public code.
+// Targets: "turn detection voice agent", "voice agent interrupts", "end of turn detection", "livekit turn detection".
+import { Code } from "astro:components";
+import GuideLayout, { type Faq } from "../../components/GuideLayout.astro";
+
+const vaniSession = String.raw`session = AgentSession(
+    turn_detection="vad",
+    min_endpointing_delay=0.6,
+)`;
+
+const turnDetector = String.raw`from livekit.agents import AgentSession, TurnHandlingOptions, inference
+
+session = AgentSession(
+    turn_handling=TurnHandlingOptions(
+        turn_detection=inference.TurnDetector(),
+    ),
+    # ... stt, tts, llm
+)`;
+
+const sttTurns = String.raw`session = AgentSession(
+    vad=None,
+    turn_handling={
+        "turn_detection": "stt",
+        "endpointing": {"min_delay": 0.2},
+    },
+)`;
+
+const faqs: Faq[] = [
+  {
+    q: "What is turn detection in a voice agent?",
+    a: "It’s how a voice agent decides that the person has finished speaking and it’s time to reply. Good turn detection avoids both cutting people off and leaving long silences.",
+  },
+  {
+    q: "Why does my voice agent interrupt users?",
+    a: "Usually because it ends the turn after a fixed stretch of silence. People pause mid-sentence, especially when they’re thinking or reading out numbers. A turn detection model, or a longer silence threshold, fixes most of it.",
+  },
+  {
+    q: "What is the difference between VAD and turn detection?",
+    a: "Voice activity detection (VAD) only tells speech from silence. Turn detection decides whether the person has finished their turn, which a pause alone can’t tell you. Turn detection models add other signals, such as what the agent asked and how the person sounds.",
+  },
+  {
+    q: "Does LiveKit’s turn detector support Hindi?",
+    a: "Yes. It supports 14 languages: English, Arabic, German, Spanish, French, Hindi, Indonesian, Italian, Japanese, Korean, Dutch, Portuguese, Turkish and Chinese.",
+  },
+];
+
+const sources = [
+  { label: "LiveKit docs: turn detector", href: "https://docs.livekit.io/agents/logic/turns/turn-detector/" },
+  { label: "Sarvam AI docs: build a LiveKit voice agent with Sarvam", href: "https://docs.sarvam.ai/api/integration/build-voice-agent-with-live-kit" },
+  { label: "Vani source code (agent/main.py)", href: "https://github.com/byanujpatel/Sarvam-AI/tree/main/VANI-Project" },
+];
+---
+
+<GuideLayout slug="voice-agent-turn-detection" faqs={faqs} sources={sources}>
+  <p>One reason voice agents feel slow is that they have to guess when you’ve finished talking.</p>
+  <p>Picture a booking call. The agent asks, “How many guests?” and you say, “Seven.” That’s a complete answer, so the agent can reply right away. Then it asks, “What’s your phone number?” and you say, “Nine eight…” and pause. You’re not done. If the agent jumps in now, it cuts you off.</p>
+  <p>Same pause, two meanings. Telling them apart is called turn detection.</p>
+
+  <h2>What turn detection is</h2>
+  <p>Turn detection, also called end-of-turn detection or endpointing, is how a voice agent decides that the person has finished speaking and it’s time to reply. It can fail in two directions:</p>
+  <ul>
+    <li><strong>Too early:</strong> the agent talks over people who paused to think, or who were reading out a number or an address.</li>
+    <li><strong>Too late:</strong> every reply starts after an awkward silence, and the agent feels slow even when the model is fast.</li>
+  </ul>
+
+  <h2>The simple way: wait for silence</h2>
+  <p>The basic approach uses voice activity detection (VAD), a small model that tells speech from silence. When the person stops making sound, the agent waits for a set amount of silence and then ends the turn.</p>
+  <p>That’s how <a href="/projects/vani/">Vani</a>, my English tutor, works today. Its session ends a turn after 0.6 seconds of silence:</p>
+  <Code code={vaniSession} lang="python" theme="css-variables" />
+  <p>It’s simple, and it works for short answers. But it can’t tell “Seven.” from “Nine eight…”, so you’re stuck choosing: a short wait cuts people off, and a long wait adds that delay to every reply.</p>
+  <p>LiveKit’s docs give a good example of where silence fails. Someone says, “I need to think about that for a moment,” and then goes quiet. A VAD-only agent hears the silence and jumps in.</p>
+
+  <h2>The smarter way: a turn detection model</h2>
+  <p>A turn detection model predicts whether the person has finished, instead of only measuring silence. LiveKit’s turn detector is multimodal: it reads the agent’s last message and listens to the person’s reply, including cues like intonation, pitch and rhythm. The question matters. “Seven” fully answers “How many guests?” but only starts an answer to “What’s your phone number?”</p>
+  <p>Because the model predicts whether the person has finished, the agent needs less silence to be sure. By default, a LiveKit session waits between 0.5 and 3.0 seconds after speech to confirm the end of a turn. With the turn detector on, those defaults drop to 0.3 and 2.5 seconds.</p>
+  <p>It comes in two versions:</p>
+  <ul>
+    <li><strong>v1</strong>, the full model, runs on LiveKit Inference. It’s the most accurate, and the only version that reads the agent’s last message.</li>
+    <li><strong>v1-mini</strong> runs locally on CPU, is free to use anywhere, and works from audio only.</li>
+  </ul>
+  <p>If you don’t pick a version, agents deployed to LiveKit Cloud use v1, and self-hosted agents in production use v1-mini.</p>
+  <p>It’s built into the Agents SDK: livekit-agents 1.8.12 or later for Python, and @livekit/agents 1.10.0 or later for Node.js. Turning it on looks like this:</p>
+  <Code code={turnDetector} lang="python" theme="css-variables" />
+  <p>In current versions you may not need even that. If you don’t set <code>turn_detection</code> at all, the session uses the turn detector by default, unless your LLM is a realtime model with its own turn detection.</p>
+  <p>A few details worth knowing before you ship it:</p>
+  <ul>
+    <li><strong>Languages.</strong> It supports 14, including English, Hindi, Spanish, Portuguese, Arabic, Japanese and Chinese. It uses the language your speech-to-text reports to pick the right threshold.</li>
+    <li><strong>Tuning.</strong> <code>unlikely_threshold</code> sets how sure the model must be before it ends a turn. Lower values make the agent quicker to respond, higher values make it more patient, and you can set a different value per language.</li>
+    <li><strong>Fallbacks.</strong> If the model doesn’t answer within about a second, the agent ends the turn anyway. By default, a failing v1 falls back to v1-mini for the rest of the session.</li>
+    <li><strong>Cost.</strong> v1 is included at no extra cost for agents deployed to LiveKit Cloud. Self-hosted agents get a monthly development allowance. Beyond it, usage is billed per request on the Ship and Scale plans, and on the Build plan the session falls back to v1-mini. Check LiveKit’s pricing before you rely on it.</li>
+  </ul>
+
+  <h2>A third option: let speech-to-text decide</h2>
+  <p>Some speech-to-text models detect the end of speech themselves. LiveKit uses those signals when you set <code>turn_detection</code> to <code>"stt"</code>. Sarvam AI’s LiveKit guide recommends this with its realtime speech-to-text. It also says to pass <code>vad=None</code> so two VADs don’t disagree about where a turn ends, and to use a 0.2 second minimum delay:</p>
+  <Code code={sttTurns} lang="python" theme="css-variables" />
+
+  <h2>Which one should you use?</h2>
+  <ul>
+    <li><strong>A quick prototype with short answers:</strong> silence-based endpointing is fine. Ship it, then listen to real calls.</li>
+    <li><strong>Real conversations</strong> where people pause, think, or read out numbers and addresses: use a turn detection model.</li>
+    <li><strong>Indian languages with Sarvam’s speech-to-text:</strong> start with speech-to-text endpointing, as Sarvam recommends. For Hindi you can also try LiveKit’s turn detector. For other Indian languages it doesn’t list support yet. More in the <a href="/guides/voice-ai-agents-indian-languages/">Indian languages guide</a>.</li>
+  </ul>
+  <p>Whichever you pick, change one setting at a time and measure.</p>
+
+  <h2>Measure your own gap</h2>
+  <p>Record one call and time the silence between your last word and the agent’s first. That gap is your number. Then record a second call where you pause in the middle of a sentence, and count how often the agent cuts in. Together, those two numbers tell you whether the agent should be more patient or quicker.</p>
+
+  <h2>What this means for Vani</h2>
+  <p>Vani is pinned to livekit-agents 1.5 and ends turns on silence. The multimodal turn detector needs 1.8.12 or later, so the first step is an upgrade. Vani talks with Hindi speakers, and Hindi is on the turn detector’s supported list, which makes it a good next experiment.</p>
+  <p>Building a voice agent and want a second pair of eyes on it? <a href="/voice-ai-agents/">Here’s how I work on voice agents</a>.</p>
+</GuideLayout>

@@ -1,0 +1,48 @@
+---
+import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
+import { notes, month } from "../../data/notes";
+import { guides, go } from "../../data/site";
+import { collection } from "../../data/portfolio";
+const path = "/guides/";
+const schema = collection("Writing", path, [...guides.map((g) => [g.title, path + g.slug + "/"]), ...notes.map((n) => [n.title, path + "#" + n.id])]);
+const stories = notes.filter((n) => n.category !== "Experiments");
+const small = notes.filter((n) => n.category === "Experiments");
+const out = { target: "_blank", rel: "noopener" };
+const outside = (url: string) => (url.startsWith("http") ? out : {});
+---
+<Base {path} {schema} title="Writing: voice AI guides and build stories | Anuj Patel" description="Hands-on guides to voice agents, and the stories behind what I built and launched, from a Hindi voice tutor to a 2027 newspaper.">
+  <div class="w head"><h1>Writing</h1><p class="say">Guides to voice agents, and the stories behind what I built and launched.</p></div>
+  <section class="sec w two">
+    <h2>Guides</h2>
+    <ul class="posts">
+      {guides.map((g) => <li><h3><a href={path + g.slug + "/"}>{g.heading}</a></h3><span class="when">{g.minutes} min</span><p>{g.description}</p><div class="lk"><a href={path + g.slug + "/"}>Read the guide →</a></div></li>)}
+    </ul>
+  </section>
+  <section class="sec w two">
+    <h2>Build stories</h2>
+    <ul class="posts">
+      {stories.map((n) => (
+        <li id={n.id}><h3>{n.title}</h3><span class="when">{month(n)}</span><p>{n.copy}</p>
+          <div class="lk">{n.clip && <a href={n.links[0][1]} data-play={n.clip} {...outside(n.links[0][1])}><Icon name="play" />Watch the {n.clip === "trailer" ? "trailer" : "demo"}</a>}{n.links.map(([label, url]) => <a href={url} {...outside(url)}>{label} {url.startsWith("http") ? "↗" : "→"}</a>)}</div>
+        </li>
+      ))}
+    </ul>
+  </section>
+  <section class="sec w two">
+    <h2>Experiments</h2>
+    <ul class="posts">
+      {small.map((n) => (
+        <li id={n.id}><h3>{n.title}</h3><span class="when">{month(n)}</span><p>{n.copy}</p><div class="lk">{n.links.map(([label, url]) => <a href={url} {...outside(url)}>{label} ↗</a>)}</div></li>
+      ))}
+    </ul>
+  </section>
+  <section class="sec w two">
+    <h2>Follow along</h2>
+    <div class="cards">
+      <div><h3><a class="t" href={go("substack")} {...out}>Beyond the Demo on Substack</a></h3><p>Voice agents, RAG and agents: the code, the numbers and what broke.</p></div>
+      <div><h3><a class="t" href={go("youtube")} {...out}>YouTube</a></h3><p>Demos and walkthroughs of what I build.</p></div>
+      <div><h3><a class="t" href={go("medium")} {...out}>Medium</a></h3><p>Plain-English guides, like how RAG gives AI knowledge about your company.</p></div>
+    </div>
+  </section>
+</Base>

@@ -1,4 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#111318"/>
-  <text x="32" y="42" text-anchor="middle" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="28" font-weight="800" letter-spacing="-1" fill="#ffffff">AP</text>
+ <rect width="64" height="64" rx="14" fill="#172039"/>
+ <path d="m6 42 16-22 7 10 5-4 4 14 4-24 4 32 5-22 3 10 4-4" fill="none" stroke="#ff7a45" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

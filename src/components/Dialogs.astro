@@ -1,0 +1,33 @@
+---
+import { media } from "../data/media";
+import Icon from "./Icon.astro";
+const tries = ["Why should I hire Anuj?", "Which projects use Groq?", "How does Vani work?"];
+---
+<dialog id="cinema" aria-labelledby="clip-title">
+  <div class="dhead">
+    <h2 id="clip-title">Demo</h2>
+    <form method="dialog"><button class="close" aria-label="Close video"><Icon name="x" /></button></form>
+  </div>
+  <div id="screen"></div>
+  <div class="dfoot">
+    <p id="clip-summary"></p>
+    <div class="lk">
+      <button type="button" id="from-start" hidden>Play from the start</button>
+      <a id="clip-source" target="_blank" rel="noopener">Open the original ↗</a>
+      <a id="clip-page">Project page →</a>
+    </div>
+  </div>
+</dialog>
+<dialog id="ask-box" aria-labelledby="ask-title">
+  <div class="dhead">
+    <h2 id="ask-title">Ask about my work</h2>
+    <form method="dialog"><button class="close" aria-label="Close"><Icon name="x" /></button></form>
+  </div>
+  <form id="ask-form">
+    <label for="question" class="muted">An AI answers from what’s on this site.</label>
+    <div><input id="question" name="question" maxlength="600" autocomplete="off" placeholder="Your question" required /><button class="btn sig">Ask</button></div>
+  </form>
+  <div class="tries">{tries.map((q) => <button type="button" data-try={q}>{q}</button>)}</div>
+  <p id="answer" aria-live="polite"></p>
+</dialog>
+<script type="application/json" id="clips" set:html={JSON.stringify(media).replaceAll("<", "\\u003c")} />

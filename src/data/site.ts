@@ -1,19 +1,26 @@
-// Single source of content for the site. Wording follows ../KNOWLEDGE-BASE.md.
+// Everything on the site that isn't a project. Wording follows ../AGENT-CONTEXT.md.
+// Projects live in ./projects.ts.
+import { projects, dailyYou } from "./projects.ts";
+export { projects, dailyYou };
 
 export const site = {
   url: "https://www.byanujpatel.online",
   name: "Anuj Patel",
+  handle: "byanujpatel",
   role: "AI Engineer & Developer Advocate",
-  availability: "Open to remote roles · Works globally",
+  availability: "Open to remote roles and consulting worldwide",
   intro:
-    "I build voice agents, RAG systems and AI agents that hold up with real users, and I explain them so developers and customers trust them.",
+    "I’m Anuj Patel, an AI engineer and developer advocate. I build voice agents, AI agents and RAG systems. You get a working prototype in 2–3 days, then I take it to production.",
+  // Who he is in one sentence, for search and AI tools. Use the same sentence on every profile.
+  about:
+    "Anuj Patel is a self-taught AI engineer and developer advocate who builds real-world AI apps anyone can use in daily life.",
   email: "byanujpatel@gmail.com",
   bookingUrl: "https://cal.com/anuj-patel-xhrcwq/intro-call",
   coffeeUrl: "https://buymeacoffee.com/byanujpatel",
-  photo: "", // set to "/anuj.jpg" once the photo is in public/
+  repos: "https://github.com/byanujpatel?tab=repositories",
   title: "Anuj Patel | AI Engineer & Developer Advocate, Voice AI",
   description:
-    "Anuj Patel builds real-time voice AI agents, AI agents and RAG systems. Shipped AI used by 10+ government departments. Live demos, code and client POCs.",
+    "Anuj Patel builds real-world AI apps anyone can use in daily life: voice agents, AI agents and RAG systems. Watch the demos and read the code.",
 } as const;
 
 export const socials = [
@@ -25,239 +32,210 @@ export const socials = [
   { key: "medium", label: "Medium", handle: "@byanujpatel", href: "https://byanujpatel.medium.com" },
 ] as const;
 
-export const proof = [
-  { value: "10+", label: "government departments use an AI platform I built" },
-  { value: "10K+", label: "documents a week through that pipeline" },
-  { value: "2–3 days", label: "from idea to a working prototype" },
+// Client work. Numbers can be shared. How it works, the code and screenshots can't.
+export const client = {
+  name: "Document translation platform",
+  html: "A document translation platform used by <b>10+ Andhra Pradesh government departments</b>, with <b>10K+ documents a week</b> and <b>200+ daily users</b>.",
+  text: "A document translation platform used by 10+ Andhra Pradesh government departments (at Tech Bharat AI), with 10K+ documents a week and 200+ daily users.",
+  note: "Client project. The code stays private.",
+} as const;
+
+// Company names appear in this list and in the folded answers below. The rest of the pages just say "a startup".
+// `short` is for the home and role pages. /my-story/ shows `text` and `how` as well.
+export const experience = [
+  {
+    company: "Stealth AI startup",
+    short: "AI engineering and DevRel",
+    text: "AI engineering and DevRel for an agentic testing platform",
+    how: "Remote",
+    when: "2026 to now",
+  },
+  {
+    company: "Infolanze",
+    short: "AI website generator and knowledge assistant",
+    text: "AI website generator, and a knowledge assistant that cites sources",
+    how: "Full time",
+    when: "2025–2026",
+  },
+  {
+    company: "Tech Bharat AI",
+    short: "Document translation platform",
+    text: "Document translation platform for a client",
+    how: "Remote, fellowship-style",
+    when: "2025–2026",
+  },
+  {
+    company: "10x Impact Labs",
+    short: "Healthcare data extraction",
+    text: "Healthcare data extraction with OCR and LLMs, 95%+ accuracy",
+    how: "Full time",
+    when: "2025",
+  },
+  {
+    company: "SBI Foundation",
+    short: "Brought 50+ mountain springs back to life",
+    text: "Led 200+ volunteers and brought 50+ mountain springs back to life",
+    how: "On site, Himalayas",
+    when: "2023–2024",
+  },
 ] as const;
 
-export const capabilities = [
+// Impressions on his own and clients’ accounts. Change it here only.
+export const reach = "350K+";
+
+// Home page: everyday jobs, and the app that does each one. `how` is for the text files AI tools read.
+export const daily = [
+  { slug: "vani", job: "Practise English out loud", how: "Vani talks with you in Hindi and English" },
+  { slug: "healthlabel", job: "Know what’s in your food", how: "HealthLabel reads the label and rates it" },
+  { slug: "jan-aushadhi-sugam", job: "Pay less for medicine", how: "Jan Aushadhi Sugam finds the cheaper generic" },
+  { slug: "smriti", job: "Remember what the doctor said", how: "Smriti answers with the date of the visit" },
+  { slug: "avsar", job: "Find a job near you", how: "Avsar finds them and flags the fake ones" },
+  { slug: "awaaz", job: "Speak up about a problem", how: "Awaaz doesn’t need your name" },
+] as const;
+
+// Service pages. Each one targets one kind of search (see ../AGENT-CONTEXT.md §5, "Search keywords").
+export const services = [
   {
-    title: "Build",
-    text: "A working AI prototype in 2–3 days, then taken to production with evals, guardrails and human review.",
+    slug: "voice-ai-agents",
+    name: "Voice AI agents",
+    text: "Real-time voice agents for support, booking and tutoring, in English, Hindi and other Indian languages.",
   },
   {
-    title: "Explain",
-    text: "Demos, tutorials, talks and workshops that help developers understand and adopt what you've built.",
+    slug: "ai-automation",
+    name: "AI automation",
+    text: "Document processing, assistants that cite their sources, and agent workflows a person can check.",
   },
   {
-    title: "Work with customers",
-    text: "Scope the problem with them, ship something they can use, and turn their feedback into the next version.",
+    slug: "ai-mvp-development",
+    name: "AI MVP development",
+    text: "From an idea to an AI app people use. A working version in 2–3 days, then production.",
   },
 ] as const;
 
-export type Project = {
+// Guides published on this site (src/pages/guides/<slug>.astro). Newest first.
+export type Guide = {
   slug: string;
-  name: string;
-  meaning?: string;
-  kind: string;
-  oneLiner: string;
-  problem: string;
-  built: string;
-  stack: string[];
-  demo?: string;
-  code?: string;
-  live?: string;
+  title: string; // <title> without the " | Anuj Patel" suffix
+  heading: string; // h1
+  description: string;
+  published: string; // YYYY-MM-DD
+  updated: string; // YYYY-MM-DD
+  minutes: number;
+  topics: string[];
 };
 
-export const projects: Project[] = [
+export const guides: Guide[] = [
   {
-    slug: "vani",
-    name: "Vani",
-    meaning: "वाणी · speech",
-    kind: "Real-time voice agent",
-    oneLiner: "Speak in your own language and learn English through a live voice conversation.",
-    problem: "Text-first AI leaves out people who would rather speak, especially across languages.",
-    built:
-      "A multilingual voice tutor: it detects the language you speak and replies in real time over a LiveKit session, with Sarvam AI handling speech in and out.",
-    stack: ["LiveKit", "Sarvam AI", "Python", "LLMs"],
-    demo: "https://x.com/byanujpatel/status/2089730103928598667",
-    code: "https://github.com/byanujpatel/Sarvam-AI/tree/main/VANI-Project",
+    slug: "voice-ai-agents-indian-languages",
+    title: "Voice AI Agents for Indian Languages: Hindi Guide",
+    heading: "Voice AI agents for Indian languages: building a Hindi agent",
+    description:
+      "How to build a voice AI agent that speaks Hindi and other Indian languages with LiveKit and Sarvam AI: the pipeline, Hinglish, and what I learned building Vani.",
+    published: "2026-12-29",
+    updated: "2026-12-29",
+    minutes: 8,
+    topics: ["Voice AI", "Indian languages", "Sarvam AI", "LiveKit"],
   },
   {
-    slug: "smriti",
-    name: "Smriti",
-    meaning: "स्मृति · memory",
-    kind: "Voice-first AI memory",
-    oneLiner: "A health memory for seniors: speak, type or upload, then ask and get dated, cited answers.",
-    problem: "Prescriptions, reports and doctor visits end up scattered across chats, PDFs and paper.",
-    built:
-      "A voice-first memory companion that records a health journey over months and answers questions with dates and citations. It can run fully offline.",
-    stack: ["Python", "Groq Whisper", "Llama 3.3", "Supermemory"],
-    demo: "https://www.loom.com/share/f6fe1c9af4114ef2beac02f61ad1bc37",
-    code: "https://github.com/byanujpatel/Smriti-Health-Companion",
-    live: "https://smriti-health-companion.onrender.com/",
-  },
-  {
-    slug: "awaaz",
-    name: "Awaaz",
-    meaning: "आवाज़ · voice",
-    kind: "Anonymous voice reports",
-    oneLiner: "Speak up without anyone knowing it was you.",
-    problem: "Most people never report a problem because they're afraid of being identified.",
-    built:
-      "You speak, a self-hosted speech and anonymity service removes names and identifying details, and the post goes out encrypted over Logos Messaging. No accounts and no central server.",
-    stack: ["Expo / React Native", "TypeScript", "Parakeet STT", "Qwen on MLX", "Logos / Waku"],
-    demo: "https://www.youtube.com/watch?v=tnFQhlZLNxo",
-    code: "https://github.com/byanujpatel/Awaaz",
+    slug: "voice-agent-turn-detection",
+    title: "Turn Detection in Voice AI Agents, Explained",
+    heading: "Why voice agents interrupt you: turn detection, explained",
+    description:
+      "Why voice agents cut people off or pause too long, how silence-based endpointing works, and what LiveKit’s turn detector does differently. With code.",
+    published: "2026-12-29",
+    updated: "2026-12-29",
+    minutes: 6,
+    topics: ["Voice AI", "LiveKit", "Turn detection"],
   },
 ];
 
-export const production = {
-  name: "AI translation platform",
-  kind: "Production · Tech Bharat AI · Sep 2025 – Feb 2026",
-  text:
-    "Used by 10+ Andhra Pradesh government departments, with 200+ daily users and 10K+ documents a week. I engineered the LLM pipeline end to end: ingestion, inference, validation and human-in-the-loop feedback.",
-  stack: ["Gemini", "Python", "LLM pipelines", "Human-in-the-loop"],
-  note: "Client system. Numbers are shareable; the code is private.",
-};
+export const roles = ["Founding AI Engineer", "Forward-Deployed Engineer", "Developer Advocate"] as const;
 
-export const alsoShipped = [
-  "Enterprise knowledge assistant that answers from private documents, with citations (RAG)",
-  "OCR + LLM healthcare extraction at 95%+ accuracy",
-];
-
-export const channels = [
-  {
-    key: "substack",
-    label: "Substack",
-    title: "Beyond the Demo",
-    text: "Weekly breakdowns of voice agents, RAG and agents: the code, the numbers and what broke.",
-    href: "https://byanujpatel.substack.com",
-    cta: "Subscribe",
-  },
-  {
-    key: "youtube",
-    label: "YouTube",
-    title: "Build videos",
-    text: "Demos and walkthroughs of what I build, from voice pipelines to agents.",
-    href: "https://www.youtube.com/@byanujpatel",
-    cta: "Watch",
-  },
-  {
-    key: "medium",
-    label: "Medium",
-    title: "Guides",
-    text: "Plain-English guides, like how RAG gives AI knowledge about your company.",
-    href: "https://byanujpatel.medium.com",
-    cta: "Read",
-  },
-  {
-    key: "call",
-    label: "Talks & workshops",
-    title: "Teaching",
-    text: "Talks for residency programs and hands-on AI workshops with 10x Impact Labs.",
-    href: "https://cal.com/anuj-patel-xhrcwq/intro-call",
-    cta: "Invite me",
-  },
-] as const;
-
-export const roles = [
-  "Developer Advocate / DevRel",
-  "Solutions Engineer",
-  "Forward-Deployed Engineer",
-  "AI Engineer (voice & agents)",
-] as const;
-
-export const stack = [
-  "Python", "FastAPI", "LangGraph", "LiveKit", "Sarvam AI", "pgvector", "AWS", "Gemini", "OpenAI", "Agno",
-] as const;
-
+// Shown folded on /my-story/. Each one is something people search for, so merge them but don't drop a topic.
 export const faqs = [
   {
-    q: "What roles is Anuj looking for?",
-    a: "Remote roles with global teams: Developer Advocate or DevRel, Solutions or Forward-Deployed Engineer, and AI Engineer on voice or agent products.",
+    q: "Who is Anuj Patel?",
+    a: "Anuj Patel is a self-taught AI engineer and developer advocate. He builds real-world AI apps anyone can use in daily life, like Vani, Awaaz and Smriti. He also consults for teams and makes content about what he builds. Online he is @byanujpatel.",
+  },
+  {
+    q: "What does Anuj build?",
+    a: "Voice agents, AI agents and RAG systems, turned into apps people can use. Vani is a voice tutor for Hindi and English. HealthLabel rates a food label. Jan Aushadhi Sugam finds cheaper versions of a medicine. Each one has its code on GitHub.",
   },
   {
     q: "What has Anuj shipped to production?",
-    a: "An AI translation platform used by 10+ Andhra Pradesh government departments (at Tech Bharat AI), with 200+ daily users and 10K+ documents a week. Also an enterprise RAG knowledge assistant with citations and an OCR + LLM healthcare extractor at 95%+ accuracy.",
+    a: "A document translation platform used by 10+ Andhra Pradesh government departments (at Tech Bharat AI), with 200+ daily users and 10K+ documents a week. Also a company knowledge assistant that cites its sources, and healthcare data extraction with OCR and LLMs at 95%+ accuracy.",
   },
   {
-    q: "How fast can Anuj build an AI prototype?",
-    a: "Usually 2–3 days for a working proof of concept, and a week at most for more complex ones. Then it can be taken to production with evals, guardrails and human review.",
+    q: "How did Anuj get into AI?",
+    a: "AI was booming and he was curious, so he taught himself and got hooked on coding on the way. Before that he studied agriculture at the University of Göttingen. After a year in the Himalayas, he came back to build AI and started working with startups.",
   },
   {
-    q: "Can Anuj build real-time voice agents?",
-    a: "Yes. Vani is a real-time multilingual voice agent built with LiveKit and Sarvam AI, and Smriti and Awaaz are voice-first apps. Each has a demo and public code.",
+    q: "What did Anuj do in the Himalayas?",
+    a: "He worked with SBI Foundation and led 200+ volunteers across 10+ villages. Together they brought 50+ mountain springs back to life, and spring flow rose 35–40% in a year.",
   },
   {
-    q: "Does Anuj work remotely with global teams?",
-    a: "Yes. He works remotely with teams anywhere, with overlap hours and async updates.",
+    q: "Is Anuj open to a job or consulting?",
+    a: "Yes, to both. He is looking for a remote role as a Founding AI Engineer, Forward-Deployed Engineer or Developer Advocate, and he consults on AI projects. He works with teams anywhere, with overlap hours and async updates.",
+  },
+  {
+    q: "How fast can Anuj build an AI app?",
+    a: "A working version usually takes 2–3 days, and a week at most for harder ones. Then he takes it to production.",
   },
   {
     q: "How do I contact Anuj?",
-    a: "Book a 15-minute intro call at cal.com/anuj-patel-xhrcwq/intro-call or email byanujpatel@gmail.com. He replies within a day.",
+    a: "Book a 15-minute call at cal.com/anuj-patel-xhrcwq/intro-call, say hi on X or LinkedIn (@byanujpatel), or email byanujpatel@gmail.com.",
   },
 ] as const;
 
-// Personality: the path so far. Every line is from Anuj's own LinkedIn / posts.
+// The story, one line a step and no organization names (Anuj, 2026-12-29).
+// The facts behind it are in the faqs above and in `experience`.
 export const journey = [
-  {
-    when: "MSc",
-    place: "Göttingen",
-    coords: "51.54° N, 9.93° E",
-    title: "Studied agriculture in Germany",
-    lesson: "Systems thinking starts with soil, water and people, long before code.",
-  },
-  {
-    when: "2022–23",
-    place: "Frontend",
-    coords: "React · Tailwind",
-    title: "Learned to ship for real users",
-    lesson: "Built client sites and grew their organic traffic 30% with technical SEO.",
-  },
-  {
-    when: "2023–24",
-    place: "The Himalayas",
-    coords: "29.38° N, 79.45° E",
-    title: "Revived 50+ mountain springs",
-    lesson: "Led 200+ volunteers across 10+ villages. Spring flow rose 35–40% in a year. The system around the fix decides whether it lasts.",
-  },
-  {
-    when: "2025–26",
-    place: "AI engineering",
-    coords: "RAG · agents · evals",
-    title: "Took AI to production",
-    lesson: "Enterprise RAG with citations, then a platform used by 10+ government departments at 10K+ documents a week.",
-  },
-  {
-    when: "Now",
-    place: "Voice AI, in public",
-    coords: "LiveKit · Sarvam · open source",
-    title: "Building AI that listens",
-    lesson: "Real-time voice agents, shared openly, and explained so other developers can build on them.",
-  },
+  { when: "Before code", text: "Studied agriculture in Germany." },
+  { when: "2022–23", text: "Got curious about AI and hooked on coding." },
+  { when: "2023–24", text: "Moved to the Himalayas and helped bring 50+ springs back to life." },
+  { when: "2025", text: "Started working with startups." },
+  { when: "Now", text: "I build AI apps, consult and share what I make." },
 ] as const;
 
+// For the site chat and /llms-full.txt. The pages end the timeline with "Now" instead.
 export const now = {
-  updated: "2026-12-01",
+  updated: "2026-12-29",
   items: [
-    "Building real-time voice agents and writing up what breaks in Beyond the Demo.",
-    "Running a 30-day build-in-public experiment across LinkedIn, X, YouTube and Substack.",
-    "Looking for a remote DevRel, Solutions or AI Engineer role with a global team.",
+    "Building AI apps for daily life, and posting about them on LinkedIn and X.",
+    "Consulting for teams that want AI in their product or their daily work.",
+    "Looking for a remote role as a Founding AI Engineer, Forward-Deployed Engineer or Developer Advocate.",
   ],
 } as const;
 
 export const offClock = [
-  { title: "Mountains", text: "A year in the Himalayas taught me patience and how water actually moves." },
-  { title: "Mentors", text: "Named a Super ADPList Learner (Jul–Sep 2026) for booking calls with people way ahead of me." },
-  { title: "Strangers' stories", text: "Travellers who quit, got laid off, or just got bored, and ended up at the same hostel table in Jaipur." },
-  { title: "Building in public", text: "Every build, failure and lesson goes out on LinkedIn, X and Substack." },
+  { title: "Mountains", text: "For over a year, my office had a mountain view." },
+  {
+    title: "Mentors",
+    text: "Named a Super ADPList Learner (Jul–Sep 2026) for booking calls with people way ahead of me.",
+  },
+  {
+    title: "Strangers’ stories",
+    text: "Travellers who quit, got laid off or just got bored, and ended up at the same hostel table.",
+  },
 ] as const;
 
 // Tracked outbound links. Each /go/<key>/ page records a Vercel Analytics page view,
 // then forwards the visitor. That gives per-destination click counts on the free plan.
 export const goTargets: Record<string, { label: string; href: string }> = {
-  call: { label: "Book a 15-min call", href: site.bookingUrl },
+  call: { label: "Book a 15-minute call", href: site.bookingUrl },
   coffee: { label: "Buy me a coffee", href: site.coffeeUrl },
   ...Object.fromEntries(socials.map((s) => [s.key, { label: s.label, href: s.href }])),
   ...Object.fromEntries(
     projects.flatMap((p) => [
-      ...(p.demo ? [[`${p.slug}-demo`, { label: `${p.name} demo`, href: p.demo }]] : []),
+      ...(p.demo ? [[`${p.slug}-demo`, { label: `${p.name} demo`, href: p.demo.source }]] : []),
+      ...(p.apk ? [[`${p.slug}-apk`, { label: `${p.name} for Android`, href: p.apk }]] : []),
       ...(p.code ? [[`${p.slug}-code`, { label: `${p.name} code`, href: p.code }]] : []),
-      ...(p.live ? [[`${p.slug}-live`, { label: `${p.name} live app`, href: p.live }]] : []),
     ]),
   ),
+  "the-daily-you-demo": { label: "The Daily You demo", href: dailyYou.demo.source },
+  "the-daily-you-live": { label: "The Daily You", href: dailyYou.url },
+  // The live app is retired. Old links now land on the project page.
+  "smriti-live": { label: "Smriti", href: site.url + "/projects/smriti/" },
 };
 
 export const go = (key: string) => `/go/${key}/`;

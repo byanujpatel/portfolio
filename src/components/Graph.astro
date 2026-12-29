@@ -1,0 +1,52 @@
+---
+// AlphaAudit's LangGraph graph, drawn from build_workflow_graph() in its backend/graph.py.
+// The dashed outline holds the three steps that the repair step can send round again.
+type Node = { id: string; text: string; x: number; y: number; w: number };
+const h = 66;
+const flat: Node[] = [
+  { id: "discovery", text: "Finds the company", x: 0, y: 147, w: 226 },
+  { id: "sec_claims", text: "Claims in the filing", x: 330, y: 0, w: 246 },
+  { id: "talent_harvester", text: "Open jobs", x: 330, y: 98, w: 246 },
+  { id: "pricing_harvester", text: "Store prices", x: 330, y: 184, w: 246 },
+  { id: "logistics_harvester", text: "Shipping news", x: 330, y: 270, w: 246 },
+  { id: "healing_repair", text: "Blocked? Switches region", x: 700, y: 270, w: 240 },
+  { id: "analyst_synthesis", text: "Scores the gap, 0 to 100", x: 824, y: 98, w: 248 },
+];
+const at = Object.fromEntries(flat.map((n) => [n.id, { ...n, r: n.x + n.w, my: n.y + h / 2 }]));
+const curve = (x1: number, y1: number, x2: number, y2: number) => `M${x1} ${y1}C${(x1 + x2) / 2} ${y1} ${(x1 + x2) / 2} ${y2} ${x2} ${y2}`;
+const lines = ["sec_claims", "talent_harvester", "pricing_harvester", "logistics_harvester"].flatMap((k) => [
+  curve(at.discovery.r, at.discovery.my, at[k].x, at[k].my),
+  curve(at[k].r, at[k].my, at.analyst_synthesis.x, at.analyst_synthesis.my),
+]);
+const tall: Node[] = [
+  { id: "discovery", text: "Finds the company", x: 45, y: 0, w: 240 },
+  { id: "sec_claims", text: "Filing’s claims", x: 0, y: 116, w: 156 },
+  { id: "talent", text: "Open jobs", x: 174, y: 116, w: 156 },
+  { id: "pricing", text: "Store prices", x: 0, y: 200, w: 156 },
+  { id: "logistics", text: "Shipping news", x: 174, y: 200, w: 156 },
+  { id: "healing_repair", text: "Blocked? Switches region", x: 90, y: 330, w: 240 },
+  { id: "analyst_synthesis", text: "Scores the gap, 0 to 100", x: 0, y: 442, w: 330 },
+];
+const label = "AlphaAudit’s graph. Discovery finds the company. Four steps then run side by side: claims in the filing, open jobs, store prices and shipping news. If a job, price or shipping page is blocked, a repair step switches region and sends those three round again. The last step scores the gap from 0 to 100.";
+---
+<div class="board graph">
+  <svg class="flat" viewBox="-1 -1 1074 353" role="img" aria-label={label}>
+    {lines.map((d) => <path d={d} />)}
+    <g class="fix">
+      <rect class="loop" x="316" y="84" width="274" height="266" rx="18" />
+      <path d="M590 290H690M700 316H600" />
+      <path class="tip" d="M683 284l8 6 -8 6M607 310l-8 6 8 6" />
+    </g>
+    {flat.map((n) => <g class:list={{ fix: n.id === "healing_repair" }}><rect x={n.x} y={n.y} width={n.w} height={h} rx="10" /><text x={n.x + 18} y={n.y + 28}>{n.id}</text><text class="d" x={n.x + 18} y={n.y + 50}>{n.text}</text></g>)}
+  </svg>
+  <svg class="tall" viewBox="-15 -1 360 510" role="img" aria-label={label}>
+    <rect class="bed" x="-14" y="102" width="358" height="178" rx="18" />
+    <path d="M165 66V102M36 280V442" />
+    <g class="fix">
+      <path d="M176 107H325a14 14 0 0 1 14 14V261a14 14 0 0 1 -14 14H5a14 14 0 0 1 -14 -14V205a14 14 0 0 1 14 -14H151a14 14 0 0 0 14 -14V121a14 14 0 0 1 11 -14" />
+      <path d="M262 275V320M210 330V286" />
+      <path class="tip" d="M256 314l6 8 6 -8M204 292l6 -8 6 8" />
+    </g>
+    {tall.map((n) => <g class:list={{ fix: n.id === "healing_repair" }}><rect x={n.x} y={n.y} width={n.w} height={h} rx="10" /><text x={n.x + 14} y={n.y + 28}>{n.id}</text><text class="d" x={n.x + 14} y={n.y + 50}>{n.text}</text></g>)}
+  </svg>
+</div>

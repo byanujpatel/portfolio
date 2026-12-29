@@ -1,0 +1,141 @@
+---
+// Facts checked 2026-12-17 against Sarvam's LiveKit guide, LiveKit's turn detector docs and Vani's public code.
+// Targets: "voice ai agents for indian languages", "best voice ai for indian languages", "hindi voice ai agent",
+// "sarvam ai text to speech", "sarvam ai livekit".
+import { Code } from "astro:components";
+import GuideLayout, { type Faq } from "../../components/GuideLayout.astro";
+import { go } from "../../data/site";
+
+const vaniModels = String.raw`stt=sarvam.STT(language="unknown", model="saaras:v3", mode="transcribe", flush_signal=True),
+llm=sarvam.LLM(model="sarvam-105b"),
+tts=sarvam.TTS(target_language_code="hi-IN", model="bulbul:v3", speaker="pooja"),`;
+
+const langCheck = String.raw`has_devanagari = bool(re.search(r"[ऀ-ॿ]", text))
+has_latin = bool(re.search(r"[A-Za-z]", text))
+# both: "hinglish"   only Devanagari: "hi"   only Latin: "en"`;
+
+const toolCall = String.raw`@llm.function_tool()
+async def add_vocab_note(english: str, hindi: str) -> str:
+    """Call this tool when teaching a new English word or phrase with its Hindi meaning."""
+    await broadcast_data_message(
+        self.room, {"type": "notes", "items": [{"english": english, "hindi": hindi}]}
+    )
+    await broadcast_data_message(
+        self.room, {"type": "flashcard", "front": english, "back": hindi}
+    )
+    return f"Added vocab note and flashcard for '{english}' ({hindi})"`;
+
+const languages: [string, string][] = [
+  ["English (India)", "en-IN"],
+  ["Hindi", "hi-IN"],
+  ["Bengali", "bn-IN"],
+  ["Tamil", "ta-IN"],
+  ["Telugu", "te-IN"],
+  ["Gujarati", "gu-IN"],
+  ["Kannada", "kn-IN"],
+  ["Malayalam", "ml-IN"],
+  ["Marathi", "mr-IN"],
+  ["Punjabi", "pa-IN"],
+  ["Odia", "or-IN for speech-to-text, od-IN for text-to-speech"],
+];
+
+const faqs: Faq[] = [
+  {
+    q: "Which Indian languages can a voice AI agent speak?",
+    a: "With Sarvam AI’s speech models: Hindi, Bengali, Tamil, Telugu, Gujarati, Kannada, Malayalam, Marathi, Punjabi and Odia, plus Indian English. Speech-to-text can also detect the language automatically.",
+  },
+  {
+    q: "Can a voice agent understand Hinglish?",
+    a: "Yes. Sarvam’s models handle code-mixed speech. When callers mix Hindi and English in one sentence, Sarvam recommends language hi-IN with mode codemix, which keeps English words, brand names and IDs in Latin script.",
+  },
+  {
+    q: "What stack should I use for a Hindi voice agent?",
+    a: "A solid starting point is LiveKit Agents for real-time audio, with Sarvam AI for speech-to-text, the LLM and text-to-speech. It’s the stack behind Vani, my English tutor for Hindi speakers.",
+  },
+  {
+    q: "Does LiveKit work with Sarvam AI?",
+    a: "Yes. LiveKit Agents has Sarvam plugins for speech-to-text, the LLM and text-to-speech. You install them with the sarvam extra of the livekit-agents package.",
+  },
+];
+
+const sources = [
+  { label: "Sarvam AI docs: build a LiveKit voice agent with Sarvam", href: "https://docs.sarvam.ai/api/integration/build-voice-agent-with-live-kit" },
+  { label: "LiveKit docs: turn detector (supported languages)", href: "https://docs.livekit.io/agents/logic/turns/turn-detector/" },
+  { label: "Vani source code (agent/main.py, agent/tutor_brain.py)", href: "https://github.com/byanujpatel/Sarvam-AI/tree/main/VANI-Project" },
+];
+const ext = { target: "_blank", rel: "noopener" };
+---
+
+<GuideLayout slug="voice-ai-agents-indian-languages" faqs={faqs} sources={sources}>
+  <p>Most voice AI tutorials are English-first. If your users speak Hindi, Tamil or Marathi, or switch between Hindi and English in the same sentence, a few parts of the pipeline need to change.</p>
+  <p>This guide walks through how I built <a href="/projects/vani/">Vani</a>, a real-time English tutor that talks with Hindi speakers, and what I’d change if I started it today, based on Sarvam AI’s current recommendations.</p>
+
+  <h2>The pipeline</h2>
+  <p>A voice agent for Indian languages has the same shape as any real-time voice agent:</p>
+  <ol>
+    <li><strong>Transport.</strong> LiveKit carries audio between the browser and the agent over WebRTC.</li>
+    <li><strong>Speech-to-text.</strong> Sarvam’s Saaras model turns speech into text and can detect which language was spoken.</li>
+    <li><strong>The LLM.</strong> It works out the reply and calls tools.</li>
+    <li><strong>Text-to-speech.</strong> Sarvam’s Bulbul model speaks the reply in a natural Indian-language voice.</li>
+  </ol>
+  <p>Vani adds one more piece: tools that update the student’s screen during the conversation. More on that below.</p>
+
+  <h2>What Vani uses, and what Sarvam recommends now</h2>
+  <p>I built Vani in August 2026 on livekit-agents 1.5. Sarvam’s models and LiveKit plugin have moved on since, so here’s the comparison:</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Part</th><th>Vani (August 2026)</th><th>Sarvam’s current guide</th></tr></thead>
+      <tbody>
+        <tr><td>Speech-to-text</td><td><code>saaras:v3</code> via <code>sarvam.STT</code>, language auto-detected</td><td><code>saaras:v4</code> via <code>sarvam.STTRealtime</code>, <code>language="auto"</code>, <code>stream_type="fast"</code></td></tr>
+        <tr><td>LLM</td><td><code>sarvam-105b</code> with tool calls</td><td><code>sarvam-105b-conversations</code></td></tr>
+        <tr><td>Text-to-speech</td><td><code>bulbul:v3</code>, Hindi voice <code>pooja</code></td><td><code>bulbul:v4-flash</code> with persona IDs such as <code>simran_hi_conversation</code></td></tr>
+        <tr><td>Ending a turn</td><td>Silero VAD and 0.6 s of silence</td><td>Sarvam’s server-side VAD: <code>vad=None</code>, <code>turn_detection="stt"</code>, 0.2 s minimum delay</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Here’s Vani’s actual model setup:</p>
+  <Code code={vaniModels} lang="python" theme="css-variables" />
+
+  <h2>Which languages you can cover</h2>
+  <p>Sarvam’s speech models handle Indian English plus 10 Indian languages:</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Language</th><th>Code</th></tr></thead>
+      <tbody>{languages.map(([name, code]) => <tr><td>{name}</td><td><code>{code}</code></td></tr>)}</tbody>
+    </table>
+  </div>
+  <p>Two details trip people up. Odia uses <code>or-IN</code> for speech-to-text but <code>od-IN</code> for text-to-speech. And automatic language detection only exists for speech-to-text. The voice is a fixed choice, so pick a text-to-speech persona whose language matches <code>target_language_code</code>.</p>
+
+  <h2>Hinglish and code-mixing</h2>
+  <p>Many people don’t speak only Hindi or only English. They mix the two in one sentence. Sarvam’s models handle code-mixed speech, and its docs suggest <code>language="hi-IN"</code> with <code>mode="codemix"</code> when you know callers mix Hindi and English. Codemix keeps English words, brand names and IDs in Latin script, which is easier for the LLM to act on. Sarvam says its models handle other mixes too, such as Tanglish (Tamil and English).</p>
+  <p>Vani is built around Hinglish: it explains in Hindi and teaches English words and phrases. To show the student which language they just used, it runs a deliberately simple check on the transcript:</p>
+  <Code code={langCheck} lang="python" theme="css-variables" />
+  <p>It’s a heuristic with a blind spot: if a transcript writes Hindi words in Latin letters (“kaise ho”), it counts as English. That’s fine for a language badge on screen. For anything that steers the conversation, use the language your speech-to-text reports.</p>
+
+  <h2>When your LLM works in English</h2>
+  <p>If your agent’s logic is built in English, Saaras can translate as it transcribes. With <code>mode="translate"</code>, it detects the spoken language and returns English text, and the agent replies in English. That’s useful when callers speak many languages but your team runs everything in English.</p>
+
+  <h2>Tools that update the screen</h2>
+  <p>A voice agent doesn’t have to be voice only. In Vani, the LLM calls tools while it talks, and each tool publishes a small JSON message over LiveKit’s data channel. The browser listens and shows vocabulary notes and flashcards as the lesson happens. Here’s one of the tools, slightly simplified:</p>
+  <Code code={toolCall} lang="python" theme="css-variables" />
+  <p>The same pattern works for any agent that needs to show something: a booking summary, a form being filled in, or the document the agent is quoting.</p>
+
+  <h2>Ending turns</h2>
+  <p>Vani ends a turn after 0.6 seconds of silence, measured by a Silero VAD running inside LiveKit. Sarvam’s guide now recommends letting its realtime speech-to-text decide instead. It says to pass <code>vad=None</code>, because two VADs can disagree about where a turn ends, to set <code>turn_detection</code> to <code>"stt"</code>, and to use a 0.2 second minimum delay. In Sarvam’s tests, a 0.07 second delay replied only about 10–30 ms sooner than 0.2, because the final transcript already arrives roughly 0.2 seconds after speech ends.</p>
+  <p>For Hindi there’s another option: LiveKit’s turn detector model lists Hindi among its 14 supported languages. My <a href="/guides/voice-agent-turn-detection/">turn detection guide</a> compares all three approaches.</p>
+
+  <h2>If I started Vani today</h2>
+  <p>Following Sarvam’s current guide, I’d make four changes:</p>
+  <ol>
+    <li>Switch speech-to-text to <code>sarvam.STTRealtime</code> with <code>stream_type="fast"</code>, which streams partial transcripts while the person is still talking. Pass <code>model="saaras:v4"</code> explicitly: Sarvam notes that the plugin’s default is the previous model.</li>
+    <li>Move text-to-speech to <code>bulbul:v4-flash</code> with a Hindi persona.</li>
+    <li>Let Sarvam’s speech-to-text end the turn, then compare it with LiveKit’s turn detector for Hindi.</li>
+    <li>Try <code>mode="codemix"</code>, since Vani’s students mix Hindi and English all the time.</li>
+  </ol>
+
+  <h2>Build it yourself or use a platform</h2>
+  <p>If you’d rather not assemble the stack, Sarvam also offers a managed Voice Agents platform with telephony, testing and analytics included. Its docs list pricing from ₹3 per minute. Building your own pipeline on LiveKit gives you control over each part, which matters when latency, cost or a specific behaviour is the point.</p>
+
+  <h2>Try it</h2>
+  <p>Watch the <a href="/projects/vani/#demo" data-play="vani">Vani demo</a> or <a href={go("vani-code")} {...ext}>read the code on GitHub</a>. If you’re building a voice agent for Indian languages, <a href="/voice-ai-agents/">here’s how I can help</a>.</p>
+</GuideLayout>

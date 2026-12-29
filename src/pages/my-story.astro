@@ -1,0 +1,28 @@
+---
+import Base from "../layouts/Base.astro";
+import Experience from "../components/Experience.astro";
+import Story from "../components/Story.astro";
+import { site, faqs, offClock } from "../data/site";
+import { crumbs, faqSchema, personId } from "../data/portfolio";
+const path = "/my-story/";
+const schema = { "@graph": [{ "@type": "AboutPage", url: site.url + path, name: "My story", about: personId }, crumbs(["My story", path]), faqSchema(faqs)] };
+---
+<Base {path} {schema} title="Who Is Anuj Patel? Self-Taught AI Engineer" description="Anuj Patel studied agriculture, got curious about AI and taught himself to code. Now he builds AI apps for daily life, consults and posts about it.">
+  <div class="w head">
+    <h1>My story</h1>
+    <p class="say">I’m a self-taught AI engineer and developer advocate.</p>
+  </div>
+  <section class="sec w two"><h2>How I got into AI</h2><Story /></section>
+  <section class="sec w two" id="experience"><h2>Experience</h2><div><Experience /></div></section>
+  <section class="sec w two">
+    <h2>Outside work</h2>
+    <div class="outside">
+      <img src="/images/evening-in-the-mountains.webp" width="1800" height="1350" alt="Evening light over the mountains." loading="lazy" decoding="async" />
+      <div class="cards three">{offClock.map((o) => <div><h3>{o.title}</h3><p>{o.text}</p></div>)}</div>
+    </div>
+  </section>
+  <section class="sec w two" id="faq">
+    <div><h2>Questions</h2><p class="beside">Something else? <a class="t" href="#ask" data-ask>Ask the site</a></p></div>
+    <div class="faq">{faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+  </section>
+</Base>

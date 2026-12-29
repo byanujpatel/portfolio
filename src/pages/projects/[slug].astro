@@ -1,90 +1,142 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { site, projects, go, type Project } from "../../data/site";
+import Code from "../../components/Code.astro";
+import Graph from "../../components/Graph.astro";
+import Icon from "../../components/Icon.astro";
+import ProjectRow from "../../components/ProjectRow.astro";
+import Shot from "../../components/Shot.astro";
+import Vani from "../../components/Vani.astro";
+import { site, go, projects } from "../../data/site";
+import { crumbs, personId } from "../../data/portfolio";
+import { minutes, projectPath, related, rich, toolId, type Project } from "../../data/projects";
 
 export function getStaticPaths() {
-  return projects.map((p) => ({ params: { slug: p.slug }, props: { project: p } }));
+  return projects.map((p) => ({ params: { slug: p.slug }, props: { p } }));
 }
-
-const { project } = Astro.props as { project: Project };
-
-const howItWorks: Record<string, string[]> = {
-  vani: [
-    "You speak in your own language. Sarvam AI turns speech into text and detects which language you used.",
-    "An LLM replies as an English tutor, and Sarvam AI speaks the answer back.",
-    "LiveKit carries the audio both ways and keeps the agent session alive, so the conversation feels real-time. The hard part was latency: every step from speech to response adds delay, and the whole pipeline has to be tuned together.",
-  ],
-  smriti: [
-    "A senior speaks in Hindi or English, types, or uploads a prescription. Groq Whisper transcribes speech, and a vision model reads prescriptions.",
-    "Llama 3.3 structures each note into typed memory entries with dates, entities and tags, stored in Supermemory for semantic search.",
-    "When a family member asks a question, Smriti retrieves the relevant memories and answers with dates and quotes. It can also run fully offline.",
-  ],
-  awaaz: [
-    "You speak about a problem in a voice room. A self-hosted speech service (Parakeet STT, Qwen on MLX) transcribes it and removes names and identifying details.",
-    "The anonymised post is encrypted and shared over the Logos / Waku messaging network.",
-    "There are no accounts and no central server, so nothing ties the message back to you. Built at Dhun, Rajasthan (Field Station ZuGrama × Logos).",
-  ],
-};
-
-const steps = howItWorks[project.slug] ?? [];
-const path = `/projects/${project.slug}/`;
-const url = `${site.url}${path}`;
-const title = `${project.name}: ${project.kind} | ${site.name}`;
-const description = `${project.oneLiner} ${project.name} is built by ${site.name} with ${project.stack.join(", ")}. Watch the demo and read the code.`;
-
+const { p } = Astro.props as { p: Project };
+const path = projectPath(p.slug);
+const url = site.url + path;
+const out = { target: "_blank", rel: "noopener" };
+const watch = p.demo && { href: go(p.slug + "-demo"), "data-play": p.slug, ...out };
+const pic = p.picture;
+const beside = pic && (pic.height > pic.width * 0.8 || pic.width <= 900); // tall and small pictures sit next to the text
+const alike = related(p);
+// Awaaz only: how to run it on a phone.
+const hub = `git clone https://github.com/byanujpatel/Awaaz
+cd Awaaz/hub
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+./start.sh`;
+const app = `cd ../awaaz
+npm install
+npm run android`;
+const title = `${p.name}: ${p.kind} built with ${p.group.join(" and ")}`.replace("built with OCR", "with OCR") + " | Anuj Patel";
+const description = `${p.line} ${p.demo ? "Watch the demo, see" : "See"} how it works and read the code: ${p.tools.slice(0, 4).join(", ")}.`;
 const schema = {
-  "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "SoftwareSourceCode",
-      "@id": `${url}#code`,
-      name: project.name,
-      description: `${project.oneLiner} ${project.built}`,
+      "@id": url + "#code",
+      name: p.name,
       url,
-      ...(project.code ? { codeRepository: project.code } : {}),
-      programmingLanguage: project.stack,
-      author: { "@type": "Person", "@id": `${site.url}/#person`, name: site.name, url: `${site.url}/` },
+      description: p.line + " " + p.what,
+      codeRepository: p.code,
+      programmingLanguage: p.tools.filter((t) => ["Python", "TypeScript"].includes(t)),
+      keywords: p.tools,
+      author: personId,
+      image: site.url + (pic?.src ?? `/social/${p.slug}.png`),
     },
-    {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: `${site.url}/` },
-        { "@type": "ListItem", position: 2, name: "Work", item: `${site.url}/#work` },
-        { "@type": "ListItem", position: 3, name: project.name, item: url },
-      ],
-    },
+    ...(p.demo
+      ? [
+          {
+            "@type": "VideoObject",
+            name: p.name + " demo",
+            description: p.demo.summary,
+            uploadDate: p.demo.published,
+            duration: p.demo.length,
+            thumbnailUrl: site.url + "/social/" + p.slug + ".png",
+            embedUrl: p.demo.embed,
+            creator: personId,
+          },
+        ]
+      : []),
+    crumbs(["Projects", "/projects/"], [p.name, path]),
   ],
 };
-const ext = { target: "_blank", rel: "noopener" };
 ---
-
-<Base title={title} description={description} path={path} schema={schema}>
-  <article class="detail">
-    <div class="wrap">
-      <a class="back" href="/#work">← All work</a>
-      <p class="kind">{project.kind}</p>
-      <h1>{project.name}</h1>
-      {project.meaning && <p class="meaning" lang="hi">{project.meaning}</p>}
-      <p class="one">{project.oneLiner}</p>
-      <div class="links">
-        {project.demo && <a class="btn btn-ink" href={go(`${project.slug}-demo`)} {...ext}>Watch demo</a>}
-        {project.code && <a class="btn" href={go(`${project.slug}-code`)} {...ext}>View code</a>}
-        {project.live && <a class="btn" href={go(`${project.slug}-live`)} {...ext}>Try the live app</a>}
+<Base {title} {description} {path} {schema}>
+  <article>
+    <div class:list={["w head", { split: beside, long: beside && p.name.length > 14 }]}>
+      <div>
+        <nav class="crumb" aria-label="Breadcrumb"><a href="/projects/">Projects</a><span aria-hidden="true">/</span><span>{p.name}</span></nav>
+        <h1>{p.name}{p.meaning && <span class="mean">{p.meaning}</span>}</h1>
+        <p class="say">{p.line}</p>
+        <p class="what">{p.what}</p>
+        <div class="act">
+          {p.slug === "awaaz"
+            ? p.apk ? <a class="btn sig" href={go("awaaz-apk")}><Icon name="down" />Download the APK</a> : <a class="btn sig" href="#android">Run it on Android</a>
+            : watch && <a class="btn sig" {...watch}><Icon name="play" />Watch the demo</a>}
+          <a class:list={["btn", p.demo ? "ghost" : "sig"]} href={go(p.slug + "-code")} {...out}><Icon name="code" />Read the code</a>
+        </div>
+        <div class="chips">
+          {p.tools.map((t) => <a class="chip" href={"/projects/#" + toolId(t)}>{t}</a>)}
+          <span class="made">{p.made}{p.where && `, ${p.where}`}</span>
+        </div>
       </div>
-
-      <div class="detail-grid">
-        <div class="cap"><h3>Problem</h3><p>{project.problem}</p></div>
-        <div class="cap"><h3>What I built</h3><p>{project.built}</p></div>
-      </div>
-
-      <div class="steps">
-        <h2>How it <em>works</em></h2>
-        <ol>{steps.map((st) => <li><span>{st}</span></li>)}</ol>
-        <h2 style="margin-top:44px">Stack</h2>
-        <ul class="chips" style="margin-top:12px">{project.stack.map((t) => <li>{t}</li>)}</ul>
-        <h2 style="margin-top:44px">Want something <em>like this</em>?</h2>
-        <p>I build working prototypes in 2–3 days. <a href={go("call")} {...ext} style="color:var(--spring);font-weight:600">Book a 15-minute call</a> and tell me what you're working on. Or, if this helped you, <a href={go("coffee")} {...ext} style="color:var(--sun);font-weight:600">buy me a coffee</a>.</p>
-      </div>
+      {pic && beside && p.slug !== "awaaz" && <Shot slug={p.slug} picture={pic} demo={p.demo} />}
+      {p.slug === "awaaz" && (
+        <figure class="shot" id="demo">
+          <div class="frame"><img src="/shots/awaaz-talk.webp" width="724" height="430" alt="Anuj presenting Awaaz live with two phones." fetchpriority="high" /><a class="play" {...watch}><Icon name="play" />Watch the live demo <small>{minutes(p.demo!.length)}</small></a></div>
+          <figcaption>Two phones, one network, no internet. The demo starts at 4:25.</figcaption>
+        </figure>
+      )}
     </div>
+
+    <div class="w">
+      {pic && !beside && <Shot slug={p.slug} picture={pic} demo={p.demo} />}
+      {p.slug === "alphaaudit" && <Graph />}
+
+      <section class:list={["board flow", { tall: p.slug === "awaaz" }]} id="how">
+        <h2>How it works</h2>
+        <ol class="steps">{p.steps.map((s) => <li set:html={rich(s)} />)}</ol>
+        {p.slug === "awaaz" && pic && <div class="ph"><img src={pic.src} width={pic.width} height={pic.height} alt={pic.alt} loading="lazy" decoding="async" /></div>}
+      </section>
+    </div>
+
+    {p.slug === "vani" && (
+      <section class="sec w">
+        <div class="top"><div><h2>Taken apart</h2><p>Six parts work on every sentence. Pick one to see what it does.</p></div><a class="t" href="/guides/voice-agent-turn-detection/">Read the turn detection guide</a></div>
+        <Vani />
+      </section>
+    )}
+
+    {p.slug === "awaaz" && (
+      <section class="sec w two" id="android">
+        <div><h2>Run it on Android</h2><p class="beside">You need a Mac for the hub and a 64-bit Android phone. There’s no iPhone version.</p></div>
+        <ol class="setup">
+          <li>Get the code and start the hub on the Mac.<p>It runs the message nodes in Docker, and the speech and privacy models on the Mac itself.</p><code class="cmd">{hub}</code></li>
+          {p.apk
+            ? <li>Download the APK and open it on the phone.<p>Android will ask you to allow installs from your browser. <a class="t" href={go("awaaz-apk")}>Download the APK</a></p></li>
+            : <li>Plug in the phone and install the app.<p>You need Node and the Android SDK and NDK.</p><code class="cmd">{app}</code></li>}
+          <li>Join the same Wi-Fi or hotspot as the Mac and open Awaaz.<p>It finds the hub by itself in a few seconds. If it doesn’t, type the Mac’s address in Settings.</p></li>
+        </ol>
+      </section>
+    )}
+
+    {p.excerpt && (
+      <section class="sec w two">
+        <div><h2>From the code</h2><p class="beside">{p.excerpt.note}</p></div>
+        <Code excerpt={p.excerpt} />
+      </section>
+    )}
+
+    {p.limits.length > 0 && (
+      <section class="sec w two"><h2>Good to know</h2><ul class="plain">{p.limits.map((l) => <li>{l}</li>)}</ul></section>
+    )}
+
+    <section class="sec w">
+      <div class="top"><h2>{alike.length ? "Built with similar tools" : "More projects"}</h2><a class="t" href="/projects/">All projects by stack</a></div>
+      <div class="near">{(alike.length ? alike.map((r) => r.project) : projects.filter((o) => o !== p).slice(0, 2)).map((o) => <ProjectRow p={o} />)}</div>
+    </section>
   </article>
 </Base>

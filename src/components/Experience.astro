@@ -1,0 +1,13 @@
+---
+// `brief` is for the home and role pages: company, what I did, year. /my-story/ shows the rest.
+import { experience } from "../data/site";
+interface Props { brief?: boolean }
+const { brief = false } = Astro.props;
+---
+{experience.map((x) => (
+  <div class:list={["x", { brief }]}>
+    <div><h3>{x.company}</h3><p>{brief ? x.short : x.text}</p></div>
+    {!brief && <span>{x.how}</span>}
+    <time>{x.when}</time>
+  </div>
+))}

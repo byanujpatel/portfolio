@@ -1,0 +1,36 @@
+---
+import Base from "../../layouts/Base.astro";
+import Experience from "../../components/Experience.astro";
+import ProjectRow from "../../components/ProjectRow.astro";
+import { applications, rolePath, crumbs, personId } from "../../data/portfolio";
+import { findProject } from "../../data/projects";
+import { site, go } from "../../data/site";
+export function getStaticPaths() {
+  return applications.map((job) => ({ params: { slug: job.slug }, props: { job } }));
+}
+const { job } = Astro.props;
+const path = rolePath(job.slug);
+const title = (job.search ?? job.title + ", open to remote roles") + " | Anuj Patel";
+const schema = { "@graph": [{ "@type": "WebPage", name: title, url: site.url + path, about: personId, author: personId, description: job.intro }, crumbs([job.title, path])] };
+---
+<Base {title} description={job.intro + " Open to remote roles worldwide."} {schema} {path} end={{ heading: "Hiring for this role?", text: "Book 15 minutes and you’ll know if I’m a fit. Or say hi first." }}>
+  <article>
+    <div class="w head">
+      <h1>{job.title}</h1>
+      <p class="say">{job.intro}</p>
+      <div class="act">
+        <a class="btn sig" href={go("call")} target="_blank" rel="noopener">Book a 15-minute call</a>
+        <a class="btn ghost" href={go("github")} target="_blank" rel="noopener">See my code ↗</a>
+      </div>
+    </div>
+    <section class="sec w two">
+      <h2>What you’d ask me</h2>
+      <div class="rows">{job.proof.map((p) => <div><h3>{p.q}</h3><div><p>{p.a}</p><a class="t" href={p.href}>{p.link}</a></div></div>)}</div>
+    </section>
+    <section class="sec w">
+      <div class="top"><h2>Projects to look at first</h2><a class="t" href="/projects/">All projects by stack</a></div>
+      <div class="near">{job.projects.map(findProject).map((p) => <ProjectRow {p} />)}</div>
+    </section>
+    <section class="sec w two"><h2>Experience</h2><div><Experience brief /></div></section>
+  </article>
+</Base>

@@ -1,0 +1,27 @@
+---
+// One project in a list. `panel` is for the full list, where "How it works" opens in place and the
+// stack heading already names the main tools. `brief` is the home page: its own stack, no other tools.
+import { projectPath, toolId, type Project } from "../data/projects";
+import { go } from "../data/site";
+import Icon from "./Icon.astro";
+interface Props { p: Project; panel?: boolean; brief?: boolean; level?: 2 | 3 }
+const { p, panel = false, brief = false, level = 3 } = Astro.props;
+const Name = `h${level}` as "h3";
+const tools = panel ? p.also : [...p.group, ...p.also];
+const filter = panel && {
+  "data-tools": JSON.stringify(p.tools),
+  "data-also": JSON.stringify(p.also),
+  "data-words": [p.name, p.line, p.kind, p.find, ...p.tools].join(" ").toLowerCase(),
+};
+const out = { target: "_blank", rel: "noopener" };
+---
+<article class="r" {...filter}>
+  {brief && <div class="stack">{p.group.map((t) => <a class="chip" href={"/projects/#" + toolId(t)}>{t}</a>)}</div>}
+  <div class="text"><Name class="name"><a href={projectPath(p.slug)}>{p.name}</a></Name><p>{p.line}</p></div>
+  {!brief && <span class="also">{tools.join(", ")}</span>}
+  <div class="lk">
+    <a class="how" href={projectPath(p.slug) + "#how"} data-panel={panel || brief ? "panel-" + p.slug : undefined}>How it works<span class="sr">: {p.name}</span></a>
+    {p.demo && <a href={go(p.slug + "-demo")} data-play={p.slug} {...out}><Icon name="play" />Demo<span class="sr"> of {p.name}</span></a>}
+    <a class="to-code" href={go(p.slug + "-code")} {...out}><Icon name="code" />Code<span class="sr"> for {p.name}</span></a>
+  </div>
+</article>

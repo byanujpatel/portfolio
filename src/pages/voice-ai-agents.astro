@@ -1,0 +1,84 @@
+---
+// Targets: "voice ai agent development", "voice ai development services", "ai voice agent for business",
+// "voice ai agents for indian languages", "how to build a voice ai agent". Claims must match ../../../AGENT-CONTEXT.md §3.
+import ServicePage, { type Block, type Faq } from "../components/ServicePage.astro";
+import { findProject, projectPath } from "../data/projects";
+
+const blocks: Block[] = [
+  {
+    heading: "What I can build for you",
+    cards: [
+      { title: "Answer questions", html: "From your own documents, with the source behind each answer." },
+      { title: "Take bookings", html: "It collects the details and hands over to a person when it should." },
+      { title: "Speak your customers’ language", html: "English, Hindi and other Indian languages, even mixed in one sentence." },
+      { title: "Help people practise", html: "Tutors and practice partners, like <a href=\"/projects/vani/\">Vani</a>." },
+    ],
+  },
+  {
+    heading: "Voice projects I’ve built",
+    cards: ["vani", "awaaz", "smriti"].map(findProject).map((p) => ({ title: p.name, href: projectPath(p.slug), html: p.line })),
+  },
+  {
+    heading: "How a project works",
+    steps: [
+      "<strong>A 15-minute call.</strong> What should the agent do, for whom, and in which language?",
+      "<strong>Days 1–3.</strong> A working prototype your team can talk to.",
+      "<strong>Then production.</strong> Evals, guardrails, monitoring and human review.",
+    ],
+  },
+];
+
+const faqs: Faq[] = [
+  {
+    q: "How long does it take to build a voice AI agent?",
+    html: "A working prototype usually takes 2–3 days, and a week at most for complex ones. Production adds evals, guardrails, monitoring and human review, and depends on what the prototype shows.",
+  },
+  {
+    q: "How do you build a voice agent?",
+    html: `As a pipeline. Each step adds delay, so I tune the whole thing together.
+      <ol>
+        <li><strong>Listen.</strong> Speech-to-text turns audio into words while the person is still talking. For Indian languages I use Sarvam AI’s Saaras models, which can detect the language on their own.</li>
+        <li><strong>Decide when they’ve finished.</strong> Guess early and the agent cuts people off. Guess late and it leaves awkward silences.</li>
+        <li><strong>Think.</strong> An LLM works out the reply and calls tools, such as your calendar, CRM or documents, inside guardrails you agree on.</li>
+        <li><strong>Speak.</strong> Text-to-speech answers out loud and starts talking before the whole reply is written.</li>
+        <li><strong>Carry it in real time.</strong> LiveKit moves the audio both ways and keeps the session alive.</li>
+        <li><strong>Test it like a product.</strong> Evals on real conversations, and a person takes over anything the agent shouldn’t decide alone.</li>
+      </ol>`,
+  },
+  {
+    q: "Can a voice agent speak Hindi or other Indian languages?",
+    html: "Yes. Sarvam AI’s speech models cover Indian English and 10 Indian languages, including Hindi, Tamil, Telugu, Bengali, Marathi and Gujarati, and can detect the language automatically. <a href=\"/projects/vani/\">Vani</a>, my voice tutor, talks with Hindi speakers in Hindi and English. More in the <a href=\"/guides/voice-ai-agents-indian-languages/\">Indian languages guide</a>.",
+  },
+  {
+    q: "Where can people talk to the agent?",
+    html: "In the browser or an app over WebRTC, or on a phone number through a telephony provider.",
+  },
+  {
+    q: "What do you build voice agents with?",
+    html: "Usually LiveKit Agents for real-time audio, Sarvam AI for Indian-language speech, an LLM such as Gemini, an OpenAI model or Sarvam’s own, and Python with FastAPI around it. I pick models per project based on language, speed and cost.",
+  },
+  {
+    q: "Why do voice agents interrupt people or pause too long?",
+    html: "Because the agent has to guess when you’ve finished speaking. Simple agents wait for a fixed stretch of silence. Turn detection models also use what the agent just asked and how the person sounds. The <a href=\"/guides/voice-agent-turn-detection/\">turn detection guide</a> explains both.",
+  },
+];
+---
+
+<ServicePage
+  slug="voice-ai-agents"
+  title="Voice AI Agent Development | Anuj Patel, Voice AI Engineer"
+  description="I build real-time voice AI agents for support, booking and tutoring, in English, Hindi and other Indian languages. Talk to a first version in 2–3 days."
+  heading="Voice AI agents for real conversations"
+  lede="I build agents that listen and speak in real time, in English, Hindi and other Indian languages."
+  serviceName="Voice AI agent development"
+  serviceType="Voice AI agent development"
+  blocks={blocks}
+  faqs={faqs}
+  related={[
+    { label: "AI automation", href: "/ai-automation/" },
+    { label: "AI MVP development", href: "/ai-mvp-development/" },
+    { label: "Turn detection guide", href: "/guides/voice-agent-turn-detection/" },
+    { label: "Indian languages guide", href: "/guides/voice-ai-agents-indian-languages/" },
+  ]}
+  cta={{ heading: "Want a voice agent you can talk to this week?", text: "Book 15 minutes. Tell me what the agent should do and who it’s for, and I’ll tell you what you could be talking to in 2–3 days." }}
+/>
