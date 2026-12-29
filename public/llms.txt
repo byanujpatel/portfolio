@@ -1,24 +1,49 @@
 # Anuj Patel
 
-> Anuj Patel is an AI engineer and developer advocate who builds real-time voice AI agents, AI agents and RAG systems, ships client prototypes in 2–3 days, and publishes open-source builds and breakdowns. Open to remote roles with global teams.
+> Anuj Patel (@byanujpatel) is a self-taught AI engineer and developer advocate who builds real-world AI apps anyone can use in daily life. He builds voice agents, AI agents and RAG systems: a working prototype in 2–3 days, then production. Open to remote roles and consulting worldwide.
 
 Portfolio: https://www.byanujpatel.online
 Full details: https://www.byanujpatel.online/llms-full.txt
 
-## Roles he fits
-- Developer Advocate / DevRel
-- Solutions Engineer / Forward-Deployed Engineer
-- AI Engineer on voice or agent products
+## Projects by stack
+Every project has its code on GitHub. All of them, sorted by tool: https://www.byanujpatel.online/projects/
+- [Vani](https://www.byanujpatel.online/projects/vani/): a voice tutor that understands Hindi and English (LiveKit, Sarvam, Silero VAD, Python, React).
+- [Awaaz](https://www.byanujpatel.online/projects/awaaz/): an Android app for reporting a problem by voice without giving your name (React Native, Parakeet, Qwen, Logos).
+- [AlphaAudit](https://www.byanujpatel.online/projects/alphaaudit/): checks claims in SEC filings against live web data (LangGraph, Gemini, FastAPI, React).
+- [Smriti](https://www.byanujpatel.online/projects/smriti/): answers questions about past doctor visits, with dates (Groq, FastAPI, Whisper, Supermemory).
+- [Content Repurposing Engine](https://www.byanujpatel.online/projects/content-repurposing-engine/): turns one article, PDF or link into posts for each platform (Groq, Gemini, Whisper, Streamlit).
+- [Avsar](https://www.byanujpatel.online/projects/avsar/): finds local jobs and scholarships, and flags fake ones (Groq, FastAPI, SerpApi, Whisper).
+- [HealthLabel](https://www.byanujpatel.online/projects/healthlabel/): scans a food label or barcode and gives a health rating (OCR, LangGraph, OpenAI).
+- [Ingredient Analyser](https://www.byanujpatel.online/projects/ingredient-analyser/): reads a product label and explains what's inside (OCR, Agno, OpenAI, Streamlit).
+- [Jan Aushadhi Sugam](https://www.byanujpatel.online/projects/jan-aushadhi-sugam/): scans a prescription and finds cheaper generics (OCR, Gemini, React, Express).
+- [TrendChain AI](https://www.byanujpatel.online/projects/trendchain-ai/): turns live crypto trends into content ideas (Claude, Python, Streamlit).
 
-## Production work
-- AI translation platform used by 10+ Andhra Pradesh government departments (built at Tech Bharat AI, Sep 2025 – Feb 2026): 200+ daily users, 10K+ documents a week. Client system; code is private.
-- Enterprise knowledge assistant that answers from private documents with citations (RAG).
-- OCR + LLM healthcare extraction at 95%+ accuracy.
+## Client work and experience
+- A document translation platform used by 10+ Andhra Pradesh government departments (at Tech Bharat AI, 2025–2026): 200+ daily users, 10K+ documents a week. Client project, so the code and how it works stay private.
+- Infolanze (full time, 2025–2026): AI website generator, and a knowledge assistant that cites its sources.
+- 10x Impact Labs (full time, 2025): healthcare data extraction with OCR and LLMs at 95%+ accuracy.
+- SBI Foundation (2023–2024): led 200+ volunteers across 10+ villages in the Himalayas and brought 50+ mountain springs back to life.
+- Content: demos, guides and launch videos, with 350K+ impressions on his own and clients' accounts.
 
-## Projects (demo + public code)
-- [Vani](https://www.byanujpatel.online/projects/vani/): real-time multilingual voice tutor (LiveKit, Sarvam AI).
-- [Smriti](https://www.byanujpatel.online/projects/smriti/): voice-first health memory for seniors with dated, cited answers (Groq Whisper, Llama 3.3, Supermemory).
-- [Awaaz](https://www.byanujpatel.online/projects/awaaz/): anonymous voice reports sent encrypted over Logos Messaging.
+## What he builds for teams
+- [Voice AI agent development](https://www.byanujpatel.online/voice-ai-agents/): real-time voice agents for support, booking and tutoring, in English, Hindi and other Indian languages.
+- [AI automation and AI agents](https://www.byanujpatel.online/ai-automation/): document processing, assistants that cite their sources, and agent workflows a person can check.
+- [AI MVP development](https://www.byanujpatel.online/ai-mvp-development/): from an idea to an AI app people use. A working version in 2–3 days, then production.
+
+## Guides
+- [Voice AI agents for Indian languages](https://www.byanujpatel.online/guides/voice-ai-agents-indian-languages/): building a Hindi voice agent with LiveKit and Sarvam AI, including Hinglish.
+- [Turn detection in voice AI agents, explained](https://www.byanujpatel.online/guides/voice-agent-turn-detection/): why voice agents interrupt people or pause too long, and how LiveKit's turn detector works.
+
+## Roles he is looking for
+- [Founding AI Engineer](https://www.byanujpatel.online/roles/founding-ai-engineer/)
+- [Forward-Deployed Engineer](https://www.byanujpatel.online/roles/forward-deployed-engineer/)
+- [Developer Advocate](https://www.byanujpatel.online/roles/developer-advocate/)
+
+## More
+- [My story](https://www.byanujpatel.online/my-story/): who Anuj Patel is, and how he got from agriculture to AI.
+- [Writing: guides and build stories](https://www.byanujpatel.online/guides/)
+- [How The Daily You works](https://www.byanujpatel.online/projects/the-daily-you/)
+- [The Daily You](https://2027.byanujpatel.online/): a free newspaper about your 2027. Enter a name, a win and a goal, and print a front page. No login.
 
 ## Contact
 - Book a 15-minute call: https://cal.com/anuj-patel-xhrcwq/intro-call
@@ -29,4 +54,4 @@ Full details: https://www.byanujpatel.online/llms-full.txt
 - Newsletter (Beyond the Demo): https://byanujpatel.substack.com
 - YouTube: https://www.youtube.com/@byanujpatel
 - Medium: https://byanujpatel.medium.com
-- Buy me a coffee: https://buymeacoffee.com/byanujpatel
+- Buy him a coffee: https://buymeacoffee.com/byanujpatel

@@ -1,0 +1,15 @@
+---
+// A real excerpt from the project's repository, linked to the exact lines.
+import { Code } from "astro:components";
+import type { Excerpt } from "../data/projects";
+interface Props { excerpt: Excerpt }
+const { excerpt } = Astro.props;
+const files = import.meta.glob<string>("../excerpts/*", { query: "?raw", import: "default", eager: true });
+const code = files["../excerpts/" + excerpt.file];
+if (!code) throw new Error("Missing code excerpt: " + excerpt.file);
+const href = "https://github.com/byanujpatel/" + excerpt.path + "#" + excerpt.lines;
+---
+<div class="code">
+  <div class="bar"><span>{excerpt.path.replace(/^[^/]+\/blob\/main\//, "")}</span><a href={href} target="_blank" rel="noopener">Open on GitHub ↗</a></div>
+  <Code code={code.trimEnd()} lang={excerpt.lang} theme="css-variables" />
+</div>

@@ -1,0 +1,6 @@
+---
+import { client } from "../data/site";
+import Icon from "./Icon.astro";
+---
+<p class="claim" set:html={client.html} />
+<p class="priv"><Icon name="lock" />{client.note}</p>

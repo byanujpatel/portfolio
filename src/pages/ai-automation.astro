@@ -1,0 +1,73 @@
+---
+// Targets: "ai automation for small businesses", "ai automation services", "ai automation consultant",
+// "ai agents for business", "ai agents vs automation". Claims must match ../../../AGENT-CONTEXT.md §3.
+import ServicePage, { type Block, type Faq } from "../components/ServicePage.astro";
+
+const blocks: Block[] = [
+  {
+    heading: "What I automate",
+    lede: "Work with a lot of reading, writing or talking, where mistakes are easy to check.",
+    cards: [
+      { title: "Documents in, clean data out", html: "Fields pulled out of scanned, messy documents. My healthcare pipeline reached 95%+ accuracy." },
+      { title: "Translation at scale", html: "At a startup, I worked on a platform used by 10+ Andhra Pradesh government departments, with 10K+ documents a week." },
+      { title: "Answers from your documents", html: "An assistant that shows the source for every answer." },
+      { title: "Work with many steps", html: "An agent that calls your APIs and waits for a person’s approval when it matters." },
+    ],
+  },
+  {
+    heading: "How a project works",
+    steps: [
+      "<strong>A 15-minute call.</strong> Which workflow eats the most time, and how would we know the automation is working?",
+      "<strong>Days 1–3.</strong> A working prototype on a sample of your real inputs.",
+      "<strong>Then production.</strong> Validation, human review, evals and monitoring.",
+    ],
+  },
+];
+
+const faqs: Faq[] = [
+  {
+    q: "How do you stop AI automation from making mistakes?",
+    html: `By not trusting the model alone. The model is usually the easy part, and the work is everything around it.
+      <ol>
+        <li><strong>Start with the messy inputs.</strong> I test scanned, rotated and half-filled forms from the start.</li>
+        <li><strong>Check every output.</strong> A fluent answer can still be wrong. Validation rules and citations catch the mistakes that read well.</li>
+        <li><strong>Keep people in the loop.</strong> Reviewers check what matters, and their corrections feed back into the system.</li>
+        <li><strong>Measure it.</strong> Evals on real examples, so every change is judged by results.</li>
+      </ol>`,
+  },
+  {
+    q: "What can AI automation do for a business?",
+    html: "It can take over repetitive work: pulling data out of documents, translating, answering questions from your own docs, <a href=\"/voice-ai-agents/\">handling calls</a> and moving information between tools. The best first project is one workflow where the volume is high and mistakes are easy to check.",
+  },
+  {
+    q: "What is the difference between AI automation and an AI agent?",
+    html: "Automation follows steps you define, with AI handling the fuzzy parts such as reading a document. An agent decides some of the steps itself, for example which tool to call next. Most business workflows need automation first, and agents only where the path really varies. I build agents in LangGraph or Agno.",
+  },
+  {
+    q: "How fast can you build an AI automation prototype?",
+    html: "Usually 2–3 days for a working prototype on your real data, and a week at most for complex workflows. <a href=\"/ai-mvp-development/\">How that works</a>",
+  },
+  {
+    q: "What have you automated before?",
+    html: "A document translation platform used by 10+ Andhra Pradesh government departments (at Tech Bharat AI) with 200+ daily users and 10K+ documents a week, OCR + LLM healthcare extraction at 95%+ accuracy, and a company knowledge assistant that cites its sources.",
+  },
+];
+---
+
+<ServicePage
+  slug="ai-automation"
+  title="AI Automation and AI Agents for Business | Anuj Patel"
+  description="AI automation that holds up in production: document processing, assistants that cite sources, voice agents and agent workflows, with human review built in."
+  heading="AI automation with human review"
+  lede="I build agents that read documents, find answers and flag uncertain results for someone on your team to check."
+  serviceName="AI automation and AI agents"
+  serviceType="AI automation consulting and development"
+  blocks={blocks}
+  faqs={faqs}
+  related={[
+    { label: "Voice AI agents", href: "/voice-ai-agents/" },
+    { label: "AI MVP development", href: "/ai-mvp-development/" },
+    { label: "Guides", href: "/guides/" },
+  ]}
+  cta={{ heading: "Which workflow should go first?", text: "Book 15 minutes and walk me through it. I’ll tell you honestly whether AI will help, and what you could be using in 2–3 days." }}
+/>

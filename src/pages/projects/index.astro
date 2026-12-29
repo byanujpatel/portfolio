@@ -1,0 +1,38 @@
+---
+import Base from "../../layouts/Base.astro";
+import ClientWork from "../../components/ClientWork.astro";
+import Find from "../../components/Find.astro";
+import ProjectList from "../../components/ProjectList.astro";
+import { projectPath, toolId, toolIndex } from "../../data/projects";
+import { site, projects, dailyYou } from "../../data/site";
+import { collection } from "../../data/portfolio";
+const path = "/projects/";
+const schema = collection("Projects by stack", path, [...projects, dailyYou].map((p) => [p.name, projectPath(p.slug)]));
+const often = toolIndex.filter((t) => t.projects.length > 1);
+const all = [...toolIndex].sort((a, b) => a.tool.localeCompare(b.tool));
+---
+<Base title="AI projects by stack: LiveKit, LangGraph, FastAPI | Anuj Patel" description="Ten AI projects sorted by the tools behind them: LiveKit, LangGraph, FastAPI, Groq, Gemini, Claude and more. Each has a demo or code you can read." {path} {schema}>
+  <section class="w head">
+    <div class="top">
+      <div><h1>Projects by stack</h1><p class="say">Find the tool you use. Every project has its code on GitHub.</p></div>
+      <Find />
+    </div>
+    <nav class="chips often" aria-label="Tools I use most">{often.map((t) => <a class="chip" href={"#" + toolId(t.tool)} data-tool={t.tool}>{t.tool}<i>{t.projects.length}</i></a>)}</nav>
+    <ProjectList level={2} open="awaaz" />
+    <div class="all">
+      <a href={projectPath(dailyYou.slug)}>Also live: The Daily You, a newspaper about your year →</a>
+      <a href={site.repos} target="_blank" rel="noopener">All my repositories on GitHub ↗</a>
+    </div>
+  </section>
+  <section class="sec w two" id="client"><h2>Client work</h2><div><ClientWork /></div></section>
+  <section class="sec w">
+    <details class="fold">
+    <summary><h2>All {all.length} tools, and where I used them</h2></summary>
+    <ul class="index">
+      {all.map((t) => (
+        <li id={toolId(t.tool)} data-name={t.tool}><span class="mono">{t.tool}</span><span>{t.projects.map((p, i) => <>{i > 0 && ", "}<a href={projectPath(p.slug)}>{p.name}</a></>)}</span></li>
+      ))}
+    </ul>
+    </details>
+  </section>
+</Base>

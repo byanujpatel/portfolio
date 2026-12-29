@@ -1,0 +1,80 @@
+---
+// One service page = one kind of search (see ../../AGENT-CONTEXT.md §5, "Search keywords").
+// Content is passed in from src/pages/<slug>.astro. Strings marked "html" may contain links.
+// The offer stays short and visible. Longer explanations go in a question, which starts folded.
+import Base from "../layouts/Base.astro";
+import Shot from "./Shot.astro";
+import { site, go } from "../data/site";
+import { crumbs, faqSchema, personId } from "../data/portfolio";
+import { findProject } from "../data/projects";
+
+export type Card = { title: string; href?: string; html: string };
+export type Faq = { q: string; html: string };
+export type Block = { heading: string; lede?: string; cards?: Card[]; steps?: string[] };
+
+interface Props {
+  slug: string;
+  title: string;
+  description: string;
+  heading: string;
+  lede: string;
+  serviceName: string;
+  serviceType: string;
+  blocks: Block[];
+  faqs: Faq[];
+  related?: { label: string; href: string }[];
+  cta: { heading: string; text: string };
+}
+const { slug, title, description, heading, lede, serviceName, serviceType, blocks, faqs, related = [], cta } = Astro.props;
+const path = `/${slug}/`;
+const url = site.url + path;
+const sample = findProject(slug === "ai-automation" ? "content-repurposing-engine" : slug === "voice-ai-agents" ? "vani" : "avsar");
+const schema = {
+  "@graph": [
+    { "@type": "WebPage", "@id": `${url}#webpage`, url, name: title, description, inLanguage: "en", isPartOf: { "@id": `${site.url}/#website` }, about: { "@id": `${url}#service` }, author: personId },
+    {
+      "@type": "Service",
+      "@id": `${url}#service`,
+      name: serviceName,
+      serviceType,
+      description,
+      url,
+      provider: personId,
+      areaServed: "Worldwide",
+      availableChannel: { "@type": "ServiceChannel", serviceUrl: site.bookingUrl, name: "15-minute intro call" },
+    },
+    faqSchema(faqs.map((f) => ({ q: f.q, a: f.html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").replace(/ ([.,])/g, "$1").trim() }))),
+    crumbs([serviceName, path]),
+  ],
+};
+---
+<Base {title} {description} {path} {schema} end={cta}>
+  <article>
+    <div class="w head long split">
+      <div>
+        <h1>{heading}</h1>
+        <p class="say">{lede}</p>
+        <div class="act">
+          <a class="btn sig" href={go("call")} target="_blank" rel="noopener">Book a 15-minute call</a>
+          <a class="btn ghost" href="/projects/">See projects</a>
+        </div>
+      </div>
+      <Shot slug={sample.slug} picture={{ ...sample.picture!, caption: `${sample.name}, one of my projects.` }} demo={sample.demo} link />
+    </div>
+    {blocks.map((b) => (
+      <section class="sec w two">
+        <h2>{b.heading}</h2>
+        <div>
+          {b.lede && <p class="intro">{b.lede}</p>}
+          {b.cards && <div class:list={["cards", { three: b.cards.length === 3 }]}>{b.cards.map((c) => <div><h3>{c.href ? <a class="t" href={c.href}>{c.title}</a> : c.title}</h3><p set:html={c.html} /></div>)}</div>}
+          {b.steps && <ol class="setup">{b.steps.map((s) => <li set:html={s} />)}</ol>}
+        </div>
+      </section>
+    ))}
+    <section class="sec w two">
+      <h2>Questions</h2>
+      <div class="faq">{faqs.map((f) => <details><summary>{f.q}</summary><div set:html={f.html} /></details>)}</div>
+    </section>
+    {related.length > 0 && <nav class="sec w two" aria-labelledby="also"><h2 id="also">Related</h2><div class="seealso">{related.map((r) => <a class="t" href={r.href}>{r.label}</a>)}</div></nav>}
+  </article>
+</Base>

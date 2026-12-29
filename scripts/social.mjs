@@ -1,0 +1,155 @@
+// Draws the 1200 × 630 link previews and the browser icons: npm run art:share
+// Uses an installed Chrome, Brave, Edge or Chromium, so the text is set in the site's own font.
+import sharp from "sharp";
+import { spawn } from "node:child_process";
+import { existsSync } from "node:fs";
+import { mkdir, mkdtemp, readFile, rm, writeFile, copyFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+
+const browser = [
+  process.env.BROWSER_PATH,
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser",
+  "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
+  "/Applications/Chromium.app/Contents/MacOS/Chromium",
+  "/usr/bin/google-chrome",
+  "/usr/bin/chromium",
+].find((path) => path && existsSync(path));
+if (!browser) throw new Error("Install Chrome, or set BROWSER_PATH to a Chromium browser.");
+
+const pub = "file://" + resolve("public");
+const part = (n) => ({ part: n });
+const code = (file) => ({ code: file });
+// title, line under it, picture. A picture is a screenshot in public/shots, one of Vani's six parts,
+// or an excerpt from the project's code.
+const cards = {
+  home: ["I build real-world AI apps<br>anyone can use in daily life.", "", { row: true }],
+  projects: ["Projects by stack", "Find the tool you use. The code is on GitHub.", { row: true }],
+  guides: ["Writing", "Guides to voice agents, and build stories.", part(2)],
+  "my-story": ["My story", "How I got from agriculture to AI.", { photo: "/images/desk-in-the-mountains.webp" }],
+  vani: ["Vani", "A voice tutor that understands Hindi and English.", "vani"],
+  awaaz: ["Awaaz", "Report a problem by voice, without giving your name.", { photo: "/shots/awaaz-talk.webp", at: "56% 0" }],
+  alphaaudit: ["AlphaAudit", "Checks claims in SEC filings against live web data.", code("alphaaudit.py")],
+  "content-repurposing-engine": ["Content Repurposing Engine", "One article in. Posts for each platform out.", "content-repurposing-engine"],
+  smriti: ["Smriti", "Ask about past doctor visits, get answers with dates.", "smriti"],
+  avsar: ["Avsar", "Finds local jobs, and flags fake ones.", "avsar"],
+  healthlabel: ["HealthLabel", "Scan a food label, get a health rating.", "healthlabel"],
+  "ingredient-analyser": ["Ingredient Analyser", "Photograph a label, see what’s inside.", code("ingredient-analyser.py")],
+  "jan-aushadhi-sugam": ["Jan Aushadhi Sugam", "Scan a prescription, find cheaper generics.", "jan-aushadhi-sugam"],
+  "trendchain-ai": ["TrendChain AI", "Turns live crypto trends into content ideas.", "trendchain-ai"],
+  "the-daily-you": ["The Daily You", "A newspaper about your year, dated 2027.", "the-daily-you"],
+  "voice-agent-turn-detection": ["Why voice agents interrupt you", "Turn detection, explained.", part(2)],
+  "voice-ai-agents-indian-languages": ["Building a Hindi voice agent", "With LiveKit and Sarvam AI.", part(3)],
+  "voice-ai-agents": ["Voice AI agents", "Talk to a first version in 2–3 days.", part(5)],
+  "ai-automation": ["AI automation", "Work that reads, writes or talks.", part(4)],
+  "ai-mvp-development": ["AI MVP development", "From an idea to an app people use.", part(1)],
+  "founding-ai-engineer": ["Founding AI Engineer", "Open to remote roles worldwide.", part(4)],
+  "forward-deployed-engineer": ["Forward-Deployed Engineer", "Open to remote roles worldwide.", part(1)],
+  "developer-advocate": ["Developer Advocate", "Open to remote roles worldwide.", part(5)],
+};
+
+const text = (s) => s.replaceAll("&", "&amp;").replaceAll("<", "&lt;");
+const picture = async (p) => {
+  if (p.row) return `<div class="row">${[0, 1, 2, 3, 4, 5].map((n) => `<img src="${pub}/art/part${n}.webp">`).join("")}</div>`;
+  if (typeof p.part === "number") return `<img class="part" src="${pub}/art/part${p.part}.webp">`;
+  if (p.code) return `<div class="shot"><pre>${text(await readFile("src/excerpts/" + p.code, "utf8"))}</pre></div>`;
+  const { photo, at = "0 0" } = typeof p === "string" ? { photo: `/shots/${p}.webp` } : p;
+  return `<div class="shot"><img src="${pub}${photo}" style="object-position:${at}"></div>`;
+};
+const size = (t) => (t.length > 22 ? 76 : t.length > 12 ? 84 : Math.max(...t.split(" ").map((w) => w.length)) > 9 ? 92 : 104);
+const html = async ([title, line, pic]) => `<meta charset="utf-8"><style>
+@font-face{font-family:"Geist Mono";src:url("${pub}/type/geist-mono.woff2");font-weight:100 900}
+@font-face{font-family:Geist;src:url("${pub}/type/geist.woff2");font-weight:100 900}
+*{box-sizing:border-box;margin:0}
+body{width:1200px;height:630px;overflow:hidden;position:relative;background:#edf1f5;color:#151d31;font:400 34px/1.32 Geist}
+header{position:absolute;left:64px;top:52px;display:flex;align-items:center;gap:20px;font-size:34px;font-weight:600;letter-spacing:-.02em}
+svg{width:98px;fill:none;stroke:#d8370e;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+h1{font-weight:600;letter-spacing:-.05em;line-height:1}
+p{color:#535d76;letter-spacing:-.01em}
+.side{position:absolute;left:64px;top:0;height:630px;width:556px;padding-top:60px;display:flex;flex-direction:column;justify-content:center;gap:24px}
+.side h1{font-size:${size(title)}px}
+.part{position:absolute;right:34px;top:112px;width:500px;filter:drop-shadow(0 34px 26px #1b254033)}
+.shot{position:absolute;left:660px;top:128px;width:640px;height:560px;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px #151d311f,0 24px 60px #1b254030}
+.shot img{height:100%;width:100%;object-fit:cover}
+pre{padding:34px 36px;font:500 21px/1.62 "Geist Mono";letter-spacing:-.02em;color:#151d31}
+.wide{position:absolute;left:64px;right:0;top:142px}
+.wide h1{font-size:${title.includes("<br>") ? 80 : 118}px;line-height:1.04;margin-left:-5px;white-space:nowrap}
+.wide p{margin-top:18px}
+.row{position:absolute;left:44px;top:352px;display:flex}
+.row img{width:206px;margin-right:-20px;filter:drop-shadow(0 16px 13px #1b254026)}
+</style><header><svg viewBox="0 0 105 40"><path d="M2 32 28 12 39 21 57 3 73 24 78 19 80 29 83 9 86 36 90 2 93 31 98 15 101 22 104 20"/></svg>Anuj Patel</header>
+<div class="${pic.row ? "wide" : "side"}"><h1>${title}</h1>${line ? `<p>${line}</p>` : ""}</div>${await picture(pic)}`;
+
+// One browser draws every card, driven over its own debugging connection.
+const work = await mkdtemp(join(tmpdir(), "share-"));
+const app = spawn(browser, ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${join(work, "profile")}`, "--no-first-run", "--no-default-browser-check", "--hide-scrollbars", "--allow-file-access-from-files", "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
+const address = await new Promise((ok, no) => {
+  let text = "";
+  const late = setTimeout(() => no(new Error("The browser did not start.")), 20000);
+  app.stderr.on("data", (d) => {
+    const found = (text += d).match(/ws:\/\/\S+/);
+    if (found) (clearTimeout(late), ok(found[0]));
+  });
+});
+const socket = new WebSocket(address);
+await new Promise((ok) => (socket.onopen = ok));
+let count = 0;
+const waiting = new Map();
+socket.onmessage = ({ data }) => {
+  const m = JSON.parse(data);
+  if (!m.id) return;
+  const { ok, no } = waiting.get(m.id);
+  waiting.delete(m.id);
+  m.error ? no(new Error(m.error.message)) : ok(m.result);
+};
+const send = (method, params = {}, sessionId) => new Promise((ok, no) => {
+  waiting.set(++count, { ok, no });
+  socket.send(JSON.stringify({ id: count, method, params, sessionId }));
+});
+await mkdir("public/social", { recursive: true });
+try {
+  const { targetId } = await send("Target.createTarget", { url: "about:blank" });
+  const { sessionId } = await send("Target.attachToTarget", { targetId, flatten: true });
+  await send("Emulation.setDeviceMetricsOverride", { width: 1200, height: 630, deviceScaleFactor: 1, mobile: false }, sessionId);
+  const evaluate = async (expression) => {
+    const { result, exceptionDetails } = await send("Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true }, sessionId);
+    if (exceptionDetails) throw new Error(exceptionDetails.exception?.description ?? exceptionDetails.text);
+    return result.value;
+  };
+  for (const [key, card] of Object.entries(cards)) {
+    const file = join(work, key + ".html");
+    await writeFile(file, `<!doctype html><title>${key}</title>` + (await html(card)));
+    await send("Page.navigate", { url: "file://" + file }, sessionId);
+    for (let tries = 0; !(await evaluate(`document.title === ${JSON.stringify(key)} && document.readyState === "complete"`).catch(() => false)); tries++) {
+      if (tries > 300) throw new Error(key + " did not load.");
+      await new Promise((ok) => setTimeout(ok, 30));
+    }
+    const fonts = await evaluate(`Promise.all([document.fonts.load("600 40px Geist"), document.fonts.load("500 21px 'Geist Mono'"), ...[...document.images].map((i) => i.decode())]).then(() => document.fonts.check("600 40px Geist"))`);
+    if (!fonts) throw new Error(key + ": the font did not load.");
+    const { data } = await send("Page.captureScreenshot", { format: "png" }, sessionId);
+    await sharp(Buffer.from(data, "base64")).png({ palette: true, quality: 92 }).toFile(`public/social/${key}.png`);
+  }
+} finally {
+  socket.close();
+  const closed = new Promise((ok) => app.once("exit", ok));
+  app.kill();
+  await closed;
+  await rm(work, { recursive: true, force: true, maxRetries: 5 });
+}
+
+// Icons. og-image.png is an older address that some sites still use.
+await sharp("public/favicon.svg").resize(180, 180).flatten({ background: "#172039" }).png().toFile("public/apple-touch-icon.png");
+await sharp("public/favicon.svg").resize(512, 512).png().toFile("public/icon-512.png");
+await copyFile("public/social/home.png", "public/og-image.png");
+const icon = await sharp("public/favicon.svg").resize(64, 64).png().toBuffer();
+const header = Buffer.alloc(22);
+header.writeUInt16LE(1, 2);
+header.writeUInt16LE(1, 4);
+header[6] = header[7] = 64;
+header.writeUInt16LE(1, 10);
+header.writeUInt16LE(32, 12);
+header.writeUInt32LE(icon.length, 14);
+header.writeUInt32LE(22, 18);
+await writeFile("public/favicon.ico", Buffer.concat([header, icon]));
+console.log(Object.keys(cards).length + " link previews and the icons are drawn.");

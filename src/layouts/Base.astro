@@ -1,7 +1,9 @@
 ---
 import "../styles/site.css";
 import Analytics from "@vercel/analytics/astro";
-import { site, socials, now, go } from "../data/site";
+import { site, socials, go } from "../data/site";
+import Contact from "../components/Contact.astro";
+import Dialogs from "../components/Dialogs.astro";
 
 interface Props {
   title: string;
@@ -9,148 +11,95 @@ interface Props {
   path?: string;
   schema?: Record<string, unknown>;
   ogType?: string;
+  published?: string;
+  modified?: string;
+  end?: { heading: string; text: string }; // the ask in the footer
 }
-
-const { title, description, path = "/", schema, ogType = "website" } = Astro.props;
-const canonical = new URL(path, site.url).toString();
-const ogImage = `${site.url}/og-image.png`;
-const isHome = path === "/";
-const nav = [
-  { label: "Story", href: "/#story" },
-  { label: "Work", href: "/#work" },
-  { label: "Now", href: "/#now" },
-  { label: "Hire me", href: "/#faq" },
-  { label: "Coffee", href: "/#coffee" },
-];
+const { title, description, path = "/", schema, ogType = "website", published, modified, end } = Astro.props;
+const canonical = new URL(path, site.url).href;
+const lost = path === "/404/"; // page not found: stays out of search and borrows the home share picture
+const image = site.url + "/social/" + ((!lost && path.split("/").filter(Boolean).at(-1)) || "home") + ".png";
+const here = (section: string) => (path.startsWith(section) ? "page" : undefined);
+const person = {
+  "@type": "Person",
+  "@id": site.url + "/#person",
+  url: site.url + "/",
+  name: site.name,
+  alternateName: site.handle,
+  description: site.about,
+  jobTitle: site.role,
+  sameAs: socials.map((s) => s.href),
+  knowsAbout: ["AI engineering", "Voice AI", "AI agents", "Retrieval augmented generation", "AI automation", "AI app development", "Developer relations"],
+  alumniOf: { "@type": "CollegeOrUniversity", name: "University of Göttingen" },
+};
+const graph = {
+  "@context": "https://schema.org",
+  "@graph": [
+    person,
+    { "@type": "WebSite", "@id": site.url + "/#website", name: site.name, url: site.url + "/", author: { "@id": person["@id"] } },
+    ...((schema?.["@graph"] as object[]) || []),
+  ],
+};
 ---
-
 <!doctype html>
-<html lang="en" data-now-updated={now.updated}>
+<html lang="en">
   <head>
-    <meta charset="UTF-8" />
+    <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#edf1f5" />
+    <script is:inline>document.documentElement.classList.add("js")</script>
     <title>{title}</title>
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="description" content={description} />
     <meta name="author" content={site.name} />
-    <link rel="canonical" href={canonical} />
-    <link rel="icon" href="/favicon.ico" sizes="32x32" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#f3eee4" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" />
+    <meta name="robots" content={lost ? "noindex, follow" : "index, follow, max-image-preview:large, max-video-preview:-1"} />
     <meta name="google-site-verification" content="l4kqyExiNKJyqOllK04zRTyC_zlqxPWtiZ96hEyyD9Q" />
-    <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
+    <link rel="preload" href="/type/geist.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/type/geist-mono.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="Portfolio summary" />
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={ogImage} />
+    <meta property="og:image" content={image} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
+    {published && <meta property="article:published_time" content={published} />}
+    {modified && <meta property="article:modified_time" content={modified} />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@byanujpatel" />
     <meta name="twitter:creator" content="@byanujpatel" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={ogImage} />
-    {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />}
-    <Analytics />
+    <meta name="twitter:image" content={image} />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(graph).replaceAll("<", "\\u003c")} />
+    {import.meta.env.PROD && <Analytics />}
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header">
-      <div class="wrap">
-        <a class="brand" href="/" aria-label={`${site.name}, home`}>
-          <span class="mark" aria-hidden="true">a</span>
-          <span>{site.name}</span>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="mast">
+      <div class="w">
+        <a href="/" class="brand" aria-label="Anuj Patel, home">
+          <svg class="wave" viewBox="0 0 105 40" aria-hidden="true"><path d="M2 32 28 12 39 21 57 3 73 24 78 19 80 29 83 9 86 36 90 2 93 31 98 15 101 22 104 20" /></svg>Anuj Patel
         </a>
-        <nav class="nav" aria-label="Main">
-          {nav.map((item) => <a href={isHome ? item.href.slice(1) : item.href}>{item.label}</a>)}
+        <button type="button" class="btn ghost menu" aria-expanded="false" aria-controls="nav">Menu</button>
+        <nav class="nav" id="nav" aria-label="Main">
+          <a href="/#client">Client work</a>
+          <a href="/projects/" aria-current={here("/projects/")}>Projects</a>
+          <a href="/#experience">Experience</a>
+          <a href="/guides/" aria-current={here("/guides/")}>Writing</a>
+          <a href={go("github")} target="_blank" rel="noopener">GitHub ↗</a>
         </nav>
-        <a class="btn btn-ink btn-sm" href={go("call")} target="_blank" rel="noopener" data-from="header">Book a call</a>
+        <a class="btn dark call" href={go("call")} target="_blank" rel="noopener">Book a call</a>
       </div>
     </header>
-
-    <main id="main">
-      <slot />
-    </main>
-
-    <footer class="site-footer">
-      <div class="wrap">
-        <span class="sig">Made with chai, code and mountain air.</span>
-        <span>
-          {socials.map((s, i) => (
-            <>
-              {i > 0 && " · "}
-              <a href={s.href} target="_blank" rel="noopener me">{s.label}</a>
-            </>
-          ))}
-          {" · "}<a href={go("coffee")} target="_blank" rel="noopener" data-from="footer">☕ Buy me a coffee</a>
-        </span>
-        <span>© {new Date().getFullYear()} {site.name}</span>
-      </div>
-    </footer>
-
-    <div class="toast" id="toast" role="status" aria-live="polite" hidden>
-      <span id="toast-text"></span>
-      <button type="button" id="toast-close" aria-label="Dismiss">×</button>
-    </div>
-
-    <script>
-      import { track } from "@vercel/analytics";
-      // Custom events (recorded on Vercel Pro). On Hobby, /go/* page views carry the click counts.
-      document.addEventListener("click", (e) => {
-        const a = (e.target as HTMLElement)?.closest?.("a");
-        if (!a) return;
-        const href = a.getAttribute("href") || "";
-        const from = a.dataset.from || a.closest("section")?.id || "page";
-        if (href.startsWith("/go/")) track("outbound_click", { target: href.split("/")[2], from });
-        else if (href.startsWith("mailto:")) track("email_click", { from });
-        else if (href === "#work" || href === "#coffee") track("cta_click", { target: href.slice(1), from });
-      });
-
-      const header = document.querySelector(".site-header");
-      const onScroll = () => header?.classList.toggle("scrolled", window.scrollY > 8);
-      onScroll();
-      window.addEventListener("scroll", onScroll, { passive: true });
-
-      // Returning visitors: a small "welcome back" note, plus what's new since last time.
-      try {
-        const NOW_UPDATED = document.documentElement.dataset.nowUpdated || "";
-        const last = localStorage.getItem("ap:lastVisit");
-        const visits = Number(localStorage.getItem("ap:visits") || "0") + 1;
-        localStorage.setItem("ap:visits", String(visits));
-        localStorage.setItem("ap:lastVisit", new Date().toISOString());
-        const toast = document.getElementById("toast");
-        const text = document.getElementById("toast-text");
-        if (last && toast && text) {
-          const isNew = NOW_UPDATED && new Date(NOW_UPDATED) > new Date(last);
-          text.innerHTML = isNew
-            ? 'Welcome back. There\'s something new: <a href="/#now">see what I\'m building now</a>'
-            : visits >= 3
-              ? 'Visit #' + visits + '. You\'re basically a regular now. <a href="/#coffee">The coffee\'s on you?</a>'
-              : 'Welcome back. <a href="/#now">Here\'s what I\'m working on now</a>';
-          toast.hidden = false;
-          requestAnimationFrame(() => setTimeout(() => toast.classList.add("show"), 900));
-          const hide = () => toast.classList.remove("show");
-          document.getElementById("toast-close")?.addEventListener("click", hide);
-          setTimeout(hide, 9000);
-        }
-      } catch {}
-
-      const items = document.querySelectorAll(".reveal");
-      if ("IntersectionObserver" in window) {
-        const io = new IntersectionObserver((entries) => {
-          for (const e of entries) if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-        }, { rootMargin: "0px 0px -8% 0px" });
-        items.forEach((el) => io.observe(el));
-      } else {
-        items.forEach((el) => el.classList.add("in"));
-      }
-    </script>
-    <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
+    <main id="main"><slot /></main>
+    <Contact {end} />
+    <Dialogs />
+    <script>import "../scripts/ui";</script>
   </body>
 </html>

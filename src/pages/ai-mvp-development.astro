@@ -1,0 +1,80 @@
+---
+// Targets: "ai mvp development services", "ai mvp development", "ai app development", "ai prototype",
+// "ai poc vs mvp". Claims must match ../../../AGENT-CONTEXT.md §3.
+import ServicePage, { type Block, type Faq } from "../components/ServicePage.astro";
+
+const blocks: Block[] = [
+  {
+    heading: "What you get",
+    cards: [
+      { title: "An app you can use", html: "Your team can talk to it, upload to it or click through it, on your real inputs." },
+      { title: "An honest write-up", html: "What worked, what didn’t and what production needs." },
+      { title: "A clear next step", html: "Ship it, change it, or stop before the big spend." },
+    ],
+  },
+  {
+    heading: "From call to working app",
+    steps: [
+      "<strong>15-minute call.</strong> We agree on the one job the app has to do well.",
+      "<strong>Day 1.</strong> A first version that runs end to end.",
+      "<strong>Days 2–3.</strong> It works on real examples, and your team gets a walkthrough.",
+      "<strong>Then production.</strong> Evals, guardrails and human review, so people can rely on it.",
+    ],
+  },
+  {
+    heading: "Work you can check",
+    cards: [
+      { title: "Used every day", html: "At a startup, I worked on a document translation platform with 200+ daily users across 10+ Andhra Pradesh government departments." },
+      { title: "Accuracy you can measure", html: "95%+ on healthcare data, and an assistant that shows its sources." },
+      { title: "Code you can read", html: "<a href=\"/projects/vani/\">Vani</a>, <a href=\"/projects/smriti/\">Smriti</a> and <a href=\"/projects/awaaz/\">Awaaz</a>, each with a demo and its code on GitHub." },
+    ],
+  },
+];
+
+const faqs: Faq[] = [
+  {
+    q: "What is an AI MVP?",
+    html: "The smallest version of an AI app that real people can rely on. It does one job well, runs on your real inputs and shows you what to build next.",
+  },
+  {
+    q: "How long does an AI MVP take?",
+    html: "A working version usually takes 2–3 days, and a week at most for harder ones. How long production takes depends on what that version shows.",
+  },
+  {
+    q: "What kinds of AI apps can you build?",
+    html: `These four, or a mix of them:
+      <ul>
+        <li><strong>Voice agents.</strong> Real-time agents that listen and talk, in English, Hindi and other Indian languages. <a href="/voice-ai-agents/">Voice AI agents</a></li>
+        <li><strong>Assistants that cite sources.</strong> Answers from your private documents, with the source for each answer (RAG).</li>
+        <li><strong>Document AI.</strong> OCR + LLM extraction from scanned and messy documents, and translation.</li>
+        <li><strong>AI automation and agents.</strong> Workflows and agents that use your tools and APIs. <a href="/ai-automation/">AI automation</a></li>
+      </ul>`,
+  },
+  {
+    q: "What is the difference between an AI POC, a prototype and an MVP?",
+    html: "A proof of concept shows the idea can work. A prototype shows how it would feel to use. An MVP is the smallest version that real users rely on. I start with a working prototype people can try, then take it to production.",
+  },
+  {
+    q: "What happens after the first version?",
+    html: "If it works, we plan production: evals, guardrails, monitoring and human review. If it doesn’t, you’ve found out in days instead of months.",
+  },
+];
+---
+
+<ServicePage
+  slug="ai-mvp-development"
+  title="AI MVP Development: Idea to Working App | Anuj Patel"
+  description="Turn your AI idea into an app people use. A working version in 2–3 days, then production: voice agents, RAG assistants, document AI and AI agents."
+  heading="From an idea to an AI app people use"
+  lede="Bring one real problem and a few real examples. You get a working version in 2–3 days, a week at most for harder ones. Then I take it to production."
+  serviceName="AI MVP development"
+  serviceType="AI MVP and app development"
+  blocks={blocks}
+  faqs={faqs}
+  related={[
+    { label: "Voice AI agents", href: "/voice-ai-agents/" },
+    { label: "AI automation", href: "/ai-automation/" },
+    { label: "Guides", href: "/guides/" },
+  ]}
+  cta={{ heading: "Have an AI idea?", text: "Book 15 minutes. Bring the idea and one real example, and you’ll leave knowing what we could have working in 2–3 days." }}
+/>

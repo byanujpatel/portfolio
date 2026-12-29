@@ -1,28 +1,27 @@
-# Anuj Patel Portfolio
+# byanujpatel.online
 
-Minimal Astro portfolio for applied AI, backend, and full-stack positioning.
+Anuj Patel's portfolio, built with Astro and hosted on Vercel. Every page is static except the site chat, which runs on the server.
 
 ## Commands
 
 ```bash
-npm run dev     # local preview
-npm run build   # typecheck + production build
+npm run dev -- --host 127.0.0.1 --port 4321   # local preview at http://127.0.0.1:4321/
+npm run build                                 # type check, then build
+npm run check:portfolio                       # after a build: links, titles, share images
+npm run art:share                             # redraw share images and icons (needs Chrome, Brave or Edge)
 ```
 
-Local preview runs at `http://localhost:4321/`.
+`npm run preview` doesn't work with the Vercel adapter.
 
-> Note: `npm run preview` is not supported with the Vercel adapter — use
-> `npm run dev` for local preview instead.
+## Where things live
 
-## Content
+- `src/data/projects.ts`: every project. One entry feeds the home page, `/projects/`, its own page, the chat and the llms files.
+- `src/data/site.ts`: experience, services, guides, questions and links.
+- `src/data/notes.ts`: build stories on `/guides/`.
+- `src/styles/site.css`: the whole design.
+- `public/shots/`: project screenshots.
+- `src/excerpts/`: the code shown on project pages, copied from each repository.
 
-- Main portfolio copy and project data: `src/data/portfolio.ts`
-- One-page site: `src/pages/index.astro`
-- Portfolio chatbot endpoint: `src/pages/api/ask.ts`
-- Journey and article drafts: `src/content/`
+## Chat
 
-## Chatbot
-
-The chatbot uses `GROQ_API_KEY` on the server when available. If the key is
-missing or the model request fails, it returns a safe portfolio-specific
-fallback answer so the UI still works.
+The chat uses `GROQ_API_KEY` on the server. Without a key, or if the model can't be reached, it answers from the same data as the pages.

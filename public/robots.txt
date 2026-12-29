@@ -1,47 +1,34 @@
-# Search engines
+# Every crawler is welcome: search engines and AI answer engines alike.
+# The main ones are named so the welcome is explicit. The rules are the same for all.
+# /go/ pages are tracked redirects marked noindex. They stay crawlable on purpose:
+# a crawler has to fetch a page to see its noindex tag.
+
 User-agent: Googlebot
-Allow: /
-
 User-agent: Bingbot
-Allow: /
-
 User-agent: DuckDuckBot
-Allow: /
-
-# AI answer / generative engines — explicitly welcome
+User-agent: Applebot
 User-agent: GPTBot
-Allow: /
-
 User-agent: OAI-SearchBot
-Allow: /
-
 User-agent: ChatGPT-User
-Allow: /
-
 User-agent: ClaudeBot
-Allow: /
-
+User-agent: Claude-SearchBot
+User-agent: Claude-User
 User-agent: anthropic-ai
-Allow: /
-
 User-agent: PerplexityBot
-Allow: /
-
+User-agent: Perplexity-User
 User-agent: Google-Extended
-Allow: /
-
 User-agent: Applebot-Extended
-Allow: /
-
+User-agent: meta-externalagent
+User-agent: Amazonbot
+User-agent: MistralAI-User
+User-agent: CCBot
 User-agent: cohere-ai
-Allow: /
-
 User-agent: YouBot
 Allow: /
-
-# Keep API and tracked redirects out of indexes
-User-agent: *
 Disallow: /api/
-Disallow: /go/
+
+User-agent: *
+Allow: /
+Disallow: /api/
 
 Sitemap: https://www.byanujpatel.online/sitemap-index.xml

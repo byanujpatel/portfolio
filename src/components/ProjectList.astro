@@ -1,0 +1,27 @@
+---
+// Projects under their stack headings, with the filter's status line on top.
+// `show` is for the home page: that many projects, then a button that opens the rest in place.
+import { groups, projects, toolId } from "../data/projects";
+import Panel from "./Panel.astro";
+import ProjectRow from "./ProjectRow.astro";
+interface Props { level?: 2 | 3; open?: string; show?: number }
+const { level = 3, open, show } = Astro.props;
+---
+{show ? (
+  <div id="list" class="brief">
+    {projects.map((p, i) => <div class:list={["g", { later: i >= show }]}><ProjectRow {p} {level} brief /><Panel {p} /></div>)}
+  </div>
+) : (
+  <>
+    <div class="found" id="found" hidden><p role="status"></p><button type="button" class="t">Show all projects</button></div>
+    <div id="list">
+      {groups.map((g) => (
+        <section class="g" aria-label={g.tools.join(" and ") + " projects"}>
+          <div class="stack">{g.tools.map((t) => <a class="chip" href={"/projects/#" + toolId(t)} data-tool={t}>{t}</a>)}</div>
+          {g.projects.map((p) => <><ProjectRow {p} {level} panel /><Panel {p} open={p.slug === open} /></>)}
+        </section>
+      ))}
+    </div>
+  </>
+)}
+<script>import "../scripts/projects";</script>

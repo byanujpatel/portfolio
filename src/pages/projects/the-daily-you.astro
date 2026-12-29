@@ -1,0 +1,45 @@
+---
+import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
+import Shot from "../../components/Shot.astro";
+import { projectPath, rich } from "../../data/projects";
+import { site, go, dailyYou as d } from "../../data/site";
+import { crumbs, personId } from "../../data/portfolio";
+const path = projectPath(d.slug);
+const schema = {
+  "@graph": [
+    { "@type": "WebApplication", "@id": d.url + "#app", name: d.name, url: d.url, creator: personId, description: d.line + " " + d.what, applicationCategory: "EntertainmentApplication", operatingSystem: "Web", isAccessibleForFree: true },
+    { "@type": "VideoObject", name: d.name + " demo", description: d.demo.summary, uploadDate: d.demo.published, duration: d.demo.length, thumbnailUrl: site.url + "/social/the-daily-you.png", embedUrl: d.demo.embed, creator: personId },
+    crumbs(["Projects", "/projects/"], [d.name, path]),
+  ],
+};
+---
+<Base title="The Daily You: a newspaper about your 2027 | Anuj Patel" description="Enter a name, a win and a goal, and print a vintage 2027 front page for you or a friend. Watch the demo and see how Anuj Patel built it in one evening." {path} {schema}>
+  <article>
+    <div class="w head split">
+      <div>
+        <nav class="crumb" aria-label="Breadcrumb"><a href="/projects/">Projects</a><span aria-hidden="true">/</span><span>{d.name}</span></nav>
+        <h1>{d.name}</h1>
+        <p class="say">{d.line}</p>
+        <p class="what">{d.what}</p>
+        <div class="act">
+          <a class="btn sig" href={d.url}>{d.cta} ↗</a>
+          <a class="btn ghost" href={go("the-daily-you-demo")} data-play={d.slug} target="_blank" rel="noopener"><Icon name="play" />Watch the demo</a>
+        </div>
+        <div class="chips">{d.tools.map((t) => <span class="chip">{t}</span>)}<span class="made">{d.made}</span></div>
+      </div>
+      <Shot slug={d.slug} picture={d.picture} demo={d.demo} />
+    </div>
+    <div class="w">
+      <section class="board flow" id="how"><h2>How it works</h2><ol class="steps">{d.steps.map((s) => <li set:html={rich(s)} />)}</ol></section>
+    </div>
+    <section class="sec w two">
+      <h2>The launch</h2>
+      <ul class="plain">
+        <li>The idea came at 7 PM. By midnight I had a working front page.</li>
+        <li>In its first five days it had 107 visits from 10 countries, and one reader sent me a coffee. <a class="t" href="/guides/#first-coffee">Read the launch notes</a></li>
+        <li>I made a 15-second trailer for it. <a class="t" href="https://x.com/byanujpatel/status/2137284887967056272" data-play="trailer" target="_blank" rel="noopener">Watch the trailer</a></li>
+      </ul>
+    </section>
+  </article>
+</Base>

@@ -1,0 +1,33 @@
+---
+// The dark board that opens under a project in the list.
+import { minutes, projectPath, rich, type Project } from "../data/projects";
+import { go } from "../data/site";
+import Icon from "./Icon.astro";
+interface Props { p: Project; open?: boolean }
+const { p, open = false } = Astro.props;
+const phone = p.slug === "awaaz";
+const pic = p.picture;
+const watch = p.demo && { href: go(p.slug + "-demo"), "data-play": p.slug, target: "_blank", rel: "noopener" };
+---
+<div class:list={["board panel", { phone, first: open }]} id={"panel-" + p.slug} hidden={!open}>
+  {phone && pic && <div class="ph"><img src={pic.src} width={pic.width} height={pic.height} alt={pic.alt} loading="lazy" decoding="async" /></div>}
+  <div>
+    <p class="label">How it works</p>
+    <ol class="steps">{p.steps.map((s) => <li set:html={rich(s)} />)}</ol>
+    {!phone && <a class="more" href={projectPath(p.slug)}>Open the {p.name} page</a>}
+  </div>
+  {phone ? (
+    <div class="watch">
+      <div class="frame">
+        <img src="/shots/awaaz-talk.webp" width="724" height="430" alt="Anuj presenting Awaaz live with two phones." loading="lazy" decoding="async" />
+        <a class="play" {...watch}><Icon name="play" />Watch the live demo</a>
+      </div>
+      <div class="apk">{p.apk ? <a class="btn sig" href={go(p.slug + "-apk")}><Icon name="down" />Download the APK</a> : <a class="btn sig" href={projectPath(p.slug) + "#android"}>Run it on Android</a>}<span>No iPhone version</span></div>
+    </div>
+  ) : pic ? (
+    <div class="view">
+      <div class="frame"><img src={pic.src} width={pic.width} height={pic.height} alt={pic.alt} loading="lazy" decoding="async" /></div>
+      {watch && <div class="act"><a class="btn white" {...watch}><Icon name="play" />Watch the demo, {minutes(p.demo!.length)}</a></div>}
+    </div>
+  ) : <p class="about">{p.what}</p>}
+</div>

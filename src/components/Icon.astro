@@ -1,0 +1,16 @@
+---
+// Small line icons. Sizes match the text they sit beside.
+interface Props { name: "play" | "code" | "down" | "lock" | "find" | "x" }
+const { name } = Astro.props;
+const size = { play: [13, 13], code: [19, 13], down: [17, 17], lock: [16, 18], find: [18, 18], x: [16, 16] }[name];
+const box = { play: "0 0 14 14", code: "0 0 20 14", down: "0 0 18 18", lock: "0 0 18 20", find: "0 0 18 18", x: "0 0 16 16" }[name];
+const stroke = { fill: "none", stroke: "currentColor", "stroke-width": 1.9, "stroke-linecap": "round", "stroke-linejoin": "round" } as const;
+---
+<svg class="ic" width={size[0]} height={size[1]} viewBox={box} aria-hidden="true">
+  {name === "play" && <path d="M2.5 1.2v11.6L12.4 7z" fill="currentColor" />}
+  {name === "code" && <path d="M6 1.5.9 7 6 12.5M14 1.5 19.1 7 14 12.5" {...stroke} />}
+  {name === "down" && <path d="M9 1.5v10M4.8 7.5 9 11.7l4.2-4.2M2 16h14" {...stroke} />}
+  {name === "lock" && <Fragment><path d="M4.5 9V6a4.5 4.5 0 0 1 9 0v3" {...stroke} /><rect x="1.5" y="9" width="15" height="10" rx="2.2" fill="currentColor" /></Fragment>}
+  {name === "find" && <path d="M13.2 7.5a5.7 5.7 0 1 1-11.4 0 5.7 5.7 0 0 1 11.4 0ZM12 12l4.5 4.5" {...stroke} />}
+  {name === "x" && <path d="m2 2 12 12M14 2 2 14" {...stroke} />}
+</svg>

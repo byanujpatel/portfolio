@@ -1,0 +1,51 @@
+// Vani's six parts. `id` is part of public links, so keep it.
+export const parts = [
+  {
+    id: "microphone",
+    name: "Microphone",
+    does: "Hears you",
+    shift: "-3.4px",
+    title: "It starts with you talking",
+    text: "You can switch between Hindi and English in the middle of a sentence, like “Kal mera interview hai, how do I introduce myself?”",
+  },
+  {
+    id: "livekit",
+    name: "LiveKit",
+    does: "Carries the audio",
+    shift: "4.6px",
+    title: "One call, two directions",
+    text: "LiveKit carries your voice to the agent and streams the reply back. Notes and flashcards travel beside the audio on their own channel.",
+  },
+  {
+    id: "silero",
+    name: "Silero VAD",
+    does: "Knows when you stop",
+    shift: "-3.2px",
+    title: "When is your turn over?",
+    text: "Silero detects speech. After 0.6 seconds of silence, Vani treats your turn as finished. A shorter wait would cut people off, and a longer one feels slow.",
+  },
+  {
+    id: "saaras",
+    name: "Saaras",
+    does: "Turns speech into text",
+    shift: "3.8px",
+    title: "Which language was that?",
+    text: "Sarvam’s speech model turns the audio into text and works out the language itself, so you never have to pick one first.",
+  },
+  {
+    id: "sarvam",
+    name: "Sarvam 105B",
+    does: "Plans the reply",
+    shift: "-3.4px",
+    title: "What should you practise next?",
+    text: "The language model writes the reply. It can also call a tool to save a word, make a flashcard or change your level.",
+  },
+  {
+    id: "bulbul",
+    name: "Bulbul",
+    does: "Says it out loud",
+    shift: "5.8px",
+    title: "Then it’s your turn again",
+    text: "Bulbul turns the reply into speech. You listen, then try the sentence out loud.",
+  },
+] as const;

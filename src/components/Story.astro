@@ -1,0 +1,13 @@
+---
+// The story, one line a step, beside one photo. Used on the home page and /my-story/.
+import { journey } from "../data/site";
+interface Props { more?: boolean } // adds the link to /my-story/
+const { more = false } = Astro.props;
+---
+<div class="story">
+  <ol class="path">{journey.map((j) => <li><span class="when">{j.when}</span><p>{j.text}</p></li>)}</ol>
+  <figure>
+    <img src="/images/desk-in-the-mountains.webp" width="720" height="900" alt="A laptop on a table overlooking the mountains." loading="lazy" decoding="async" />
+    <figcaption>My office for a while.{more && <a class="t" href="/my-story/">More about me →</a>}</figcaption>
+  </figure>
+</div>

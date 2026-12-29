@@ -1,0 +1,42 @@
+---
+// Ends every page: how to reach Anuj, the roles he wants, and the smaller links.
+import { site, socials, go, services, dailyYou } from "../data/site";
+import { applications, rolePath } from "../data/portfolio";
+interface Props { end?: { heading: string; text: string } }
+const { end = { heading: "Tell me what you’re building.", text: "Book 15 minutes to see if I can help. Nothing to build yet? Say hi anyway." } } = Astro.props;
+const out = { target: "_blank", rel: "noopener" };
+---
+<footer class="end" id="contact">
+  <div class="w">
+    <div>
+      <h2>{end.heading}</h2>
+      <p class="s">{end.text}</p>
+      <div class="act">
+        <a class="btn sig" href={go("call")} {...out}>Book a 15-minute call</a>
+        <a class="btn ghost" href={go("x")} {...out}>Say hi on X</a>
+        <a class="btn ghost" href={go("linkedin")} {...out}>Connect on LinkedIn</a>
+      </div>
+      <p class="mail"><a href={"mailto:" + site.email}>{site.email}</a><button type="button" data-copy={site.email}>Copy</button></p>
+    </div>
+    <nav class="roles" aria-label="Roles I’m looking for">
+      <p>Open to consulting and remote roles</p>
+      <ul>{applications.map((a) => <li><a href={rolePath(a.slug)}>{a.title}</a></li>)}</ul>
+    </nav>
+    <div class="far">
+      <nav aria-label="Social profiles"><ul>{socials.map((s) => <li><a href={go(s.key)} {...out}>{s.label}</a></li>)}</ul></nav>
+      <nav aria-label="More pages">
+        <ul>
+          <li><a href="/my-story/">My story</a></li>
+          {services.map((s) => <li><a href={`/${s.slug}/`}>{s.name}</a></li>)}
+          <li><a href={dailyYou.url}>The Daily You</a></li>
+          <li><a href={"mailto:" + site.email} data-ask>Ask the site</a></li>
+          <li id="coffee"><a href={go("coffee")} {...out}>Buy me a coffee</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+  <picture>
+    <source srcset="/art/ridge-line.avif" type="image/avif" />
+    <img class="ridge" src="/art/ridge-line.webp" width="1956" height="341" alt="" loading="lazy" decoding="async" />
+  </picture>
+</footer>

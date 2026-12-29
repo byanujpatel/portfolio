@@ -1,0 +1,53 @@
+---
+// Vani's six parts. Pick one to read what it does. Links like /projects/vani/#silero open that part.
+import { parts } from "../data/parts";
+---
+<div class="parts" id="parts">
+  <ol class="chain">
+    {parts.map((p, i) => (
+      <li style={`--dx:${p.shift}`}>
+        <button type="button" id={p.id} aria-pressed={i === 2 ? "true" : "false"} aria-controls="part-note">
+          <img src={`/art/part${i}.webp`} width="512" height="418" alt="" loading="lazy" decoding="async" />
+          <b class="mono">{p.name}</b><span>{p.does}</span>
+        </button>
+      </li>
+    ))}
+  </ol>
+  <div class="partnote" id="part-note">
+    <div aria-live="polite">{parts.map((p, i) => <article class:list={{ on: i === 2 }}><h3>{p.title}</h3><p>{p.text}</p></article>)}</div>
+    <div class="keys"><button type="button" aria-label="Previous part">←</button><button type="button">Next part →</button></div>
+  </div>
+</div>
+<script>
+  const box = document.getElementById("parts")!;
+  const keys = [...box.querySelectorAll<HTMLButtonElement>(".chain button")];
+  const notes = [...box.querySelectorAll("article")];
+  const [back, next] = box.querySelectorAll<HTMLButtonElement>(".keys button");
+  let at = 2;
+  function choose(i: number, save = true) {
+    at = (i + keys.length) % keys.length;
+    keys.forEach((k, n) => {
+      k.setAttribute("aria-pressed", String(n === at));
+      notes[n].classList.toggle("on", n === at);
+    });
+    if (save) history.replaceState(null, "", "#" + keys[at].id);
+  }
+  keys.forEach((k, i) => {
+    k.onclick = () => choose(i);
+    k.onkeydown = (e) => {
+      const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (!step) return;
+      e.preventDefault();
+      choose(i + step);
+      keys[at].focus({ preventScroll: true });
+    };
+  });
+  back.onclick = () => choose(at - 1);
+  next.onclick = () => choose(at + 1);
+  function fromHash() {
+    const i = keys.findIndex((k) => k.id === location.hash.slice(1));
+    if (i >= 0) choose(i, false);
+  }
+  fromHash();
+  addEventListener("hashchange", fromHash);
+</script>
