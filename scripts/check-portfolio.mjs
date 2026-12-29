@@ -59,7 +59,7 @@ for (const page of pages) {
   assert(path === "/" || summary.includes(page), `llms.txt leaves out ${path}`);
   for (const g of graph) {
     if (g["@type"] === "VideoObject") assert(/T.*(Z|[+-]\d\d:\d\d)$/.test(g.uploadDate), `${path} video date needs a time zone`);
-    if (g["@type"] === "TechArticle") assert.equal(g.dateModified, dates.get(page), `${path} changed, so set its \`updated\` date in site.ts`);
+    if (g["@type"] === "TechArticle") assert(g.dateModified.startsWith(dates.get(page) + "T"), `${path} changed, so set its \`updated\` date in site.ts`);
   }
   titles.add(title);
   descriptions.add(description);
