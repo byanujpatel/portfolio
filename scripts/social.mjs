@@ -26,11 +26,11 @@ const code = (file) => ({ code: file });
 // title, line under it, picture. A picture is a screenshot in public/shots, one of Vani's six parts,
 // or an excerpt from the project's code.
 const cards = {
-  home: ["I build real-world AI apps<br>anyone can use in daily life.", "", { row: true }],
+  home: ["I build voice agents and<br>automate workflows.", "", { row: true }],
   projects: ["Projects by stack", "Find the tool you use. The code is on GitHub.", { row: true }],
   guides: ["Writing", "Guides to voice agents, and build stories.", part(2)],
   "my-story": ["My story", "How I got from agriculture to AI.", { photo: "/images/desk-in-the-mountains.webp" }],
-  vani: ["Vani", "A voice tutor that understands Hindi and English.", "vani"],
+  vani: ["Vani", "A Hindi-English voice tutor built with LiveKit and Sarvam AI.", "vani"],
   awaaz: ["Awaaz", "Report a problem by voice, without giving your name.", { photo: "/shots/awaaz-talk.webp", at: "56% 0" }],
   alphaaudit: ["AlphaAudit", "Checks claims in SEC filings against live web data.", code("alphaaudit.py")],
   "content-repurposing-engine": ["Content Repurposing Engine", "One article in. Posts for each platform out.", "content-repurposing-engine"],

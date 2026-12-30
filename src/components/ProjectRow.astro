@@ -22,6 +22,6 @@ const out = { target: "_blank", rel: "noopener" };
   <div class="lk">
     <a class="how" href={projectPath(p.slug) + "#how"} data-panel={panel || brief ? "panel-" + p.slug : undefined}>How it works<span class="sr">: {p.name}</span></a>
     {p.demo && <a href={go(p.slug + "-demo")} data-play={p.slug} {...out}><Icon name="play" />Demo<span class="sr"> of {p.name}</span></a>}
-    <a class="to-code" href={go(p.slug + "-code")} {...out}><Icon name="code" />Code<span class="sr"> for {p.name}</span></a>
+    <a class="to-code" href={p.code} {...out}><Icon name="code" />Code<span class="sr"> for {p.name}</span></a>
   </div>
 </article>

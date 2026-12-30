@@ -1,4 +1,5 @@
 ---
+import ProjectNext from "../../components/ProjectNext.astro";
 import Base from "../../layouts/Base.astro";
 import Code from "../../components/Code.astro";
 import Graph from "../../components/Graph.astro";
@@ -31,7 +32,7 @@ const app = `cd ../awaaz
 npm install
 npm run android`;
 const full = `${p.name}: ${p.kind} built with ${p.group.join(" and ")}`.replace("built with OCR", "with OCR") + " | Anuj Patel";
-const title = full.length > 60 ? `${p.name}: ${p.kind} | Anuj Patel` : full; // Google cuts longer titles off
+const title = p.slug === "vani" ? "Vani, Hindi-English tutor with LiveKit & Sarvam | Anuj Patel" : full.length > 60 ? `${p.name}: ${p.kind} | Anuj Patel` : full; // Google cuts longer titles off
 const description = `${p.line} ${p.demo ? "Watch the demo, see" : "See"} how it works and read the code: ${p.tools.slice(0, 4).join(", ")}.`;
 const schema = {
   "@graph": [
@@ -71,13 +72,13 @@ const schema = {
       <div>
         <nav class="crumb" aria-label="Breadcrumb"><a href="/projects/">Projects</a><span aria-hidden="true">/</span><span>{p.name}</span></nav>
         <h1>{p.name}{p.meaning && <span class="mean">{p.meaning}</span>}</h1>
-        <p class="say">{p.line}</p>
+        <p class="say">{p.slug === "vani" ? "A Hindi-English voice tutor by Anuj Patel, built with LiveKit and Sarvam AI." : p.line}</p>
         <p class="what">{p.what}</p>
         <div class="act">
           {p.slug === "awaaz"
             ? p.apk ? <a class="btn sig" href={go("awaaz-apk")}><Icon name="down" />Download the APK</a> : <a class="btn sig" href="#android">Run it on Android</a>
             : watch && <a class="btn sig" {...watch}><Icon name="play" />Watch the demo</a>}
-          <a class:list={["btn", p.demo ? "ghost" : "sig"]} href={go(p.slug + "-code")} {...out}><Icon name="code" />Read the code</a>
+          <a class:list={["btn", p.demo ? "ghost" : "sig"]} href={p.code} {...out}><Icon name="code" />Read the code</a>
         </div>
         <div class="chips">
           {p.tools.map((t) => <a class="chip" href={"/projects/#" + toolId(t)}>{t}</a>)}
@@ -97,6 +98,7 @@ const schema = {
       {pic && !beside && <Shot slug={p.slug} picture={pic} demo={p.demo} />}
       {p.slug === "alphaaudit" && <Graph />}
 
+      <ProjectNext slug={p.slug} />
       <section class:list={["board flow", { tall: p.slug === "awaaz" }]} id="how">
         <h2>How it works</h2>
         <ol class="steps">{p.steps.map((s) => <li set:html={rich(s)} />)}</ol>

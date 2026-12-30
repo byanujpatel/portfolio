@@ -17,7 +17,7 @@ export const applications: Role[] = [
       },
       {
         q: "Has your work run in production?",
-        a: "Yes. At a startup, I worked on a document translation platform used by 10+ Andhra Pradesh government departments, with 10K+ documents a week.",
+        a: "Yes. At Tech Bharat AI, I worked on a document translation platform used by 10+ Andhra Pradesh government departments, with 10K+ documents a week.",
         link: "See client work",
         href: "/projects/#client",
       },

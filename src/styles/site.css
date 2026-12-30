@@ -310,6 +310,14 @@ html:not(.js) #show-all { display: none; }
 .cards a, .setup a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--signal); text-underline-offset: 4px; }
 .intro { font-size: 21px; line-height: 1.45; letter-spacing: -0.01em; margin-bottom: 30px; max-width: 34em; }
 .setup > li:last-child { padding-bottom: 0; }
+.more-services, .sample { margin-top: 26px; }
+.use-cases { display: grid; gap: 32px; }
+.example > p { max-width: 39em; margin: 7px 0; color: var(--muted); font-size: 18px; line-height: 1.5; }
+.example:target h3 { text-decoration: underline; text-decoration-color: var(--signal); text-underline-offset: 5px; }
+.proof-link { display: inline-block; padding: 6px 0; }
+.sample h4 { margin-bottom: 10px; }
+.build-next { margin: 30px 0; padding: 18px 0; border-block: 1px solid var(--rule); }
+.build-next .seealso { margin-top: 4px; }
 .seealso { display: flex; flex-wrap: wrap; gap: 8px 28px; }
 .seealso a { display: inline-flex; align-items: center; min-height: 44px; }
 

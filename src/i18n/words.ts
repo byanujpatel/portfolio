@@ -13,6 +13,12 @@ export type Service = {
 };
 
 export type Words = {
+  examples: string;
+  sampleAnswers: string;
+  roles: string;
+  specialties: [Item, Item, Item, Item, Item]; // Same order as specialtyTargets in data/hire.ts.
+  voiceExample: Item;
+  retrieval: [Item, Item, Item]; // Cited, unknown, restricted.
   ui: {
     skip: string;
     home: string;

@@ -4,7 +4,7 @@ import Experience from "../../components/Experience.astro";
 import ProjectRow from "../../components/ProjectRow.astro";
 import { applications, rolePath, crumbs, personId } from "../../data/portfolio";
 import { findProject } from "../../data/projects";
-import { site, go } from "../../data/site";
+import { site, socials, go } from "../../data/site";
 export function getStaticPaths() {
   return applications.map((job) => ({ params: { slug: job.slug }, props: { job } }));
 }
@@ -20,7 +20,7 @@ const schema = { "@graph": [{ "@type": "WebPage", name: title, url: site.url + p
       <p class="say">{job.intro}</p>
       <div class="act">
         <a class="btn sig" href={go("call")} target="_blank" rel="noopener">Book a 15-minute call</a>
-        <a class="btn ghost" href={go("github")} target="_blank" rel="noopener">See my code ↗</a>
+        <a class="btn ghost" href={socials.find((s) => s.key === "github")!.href} target="_blank" rel="noopener">See my code ↗</a>
       </div>
     </div>
     <section class="sec w two">

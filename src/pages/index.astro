@@ -28,9 +28,9 @@ const schema = {
 ---
 <Base title={site.title} description={site.description} path="/" {schema} page="home">
   <section class="hero w">
-    <h1>I build <span class="nb">real-world</span> AI apps anyone can use in <span class="nb">daily life.</span></h1>
+    <h1>I build voice agents and automate workflows.</h1>
     <div class="lead">
-      <p>{site.intro}</p>
+      <div class="focus"><p>{site.intro}</p><nav class="seealso" aria-label="AI services"><a class="t" href="/voice-ai-agents/">Voice AI</a><a class="t" href="/ai-automation/">Automation</a><a class="t" href="/ai-automation/#rag">RAG</a><a class="t" href="/ai-mvp-development/">Apps &amp; websites</a></nav></div>
       <div>
         <p class="open-to"><a class="t" href={pagePath("en", "hire")}>{site.availability}</a></p>
         <div class="act">
@@ -51,10 +51,10 @@ const schema = {
       ))}
     </ol>
     <div class="cap">
-      <b>Vani, my voice tutor, taken apart.</b>
+      <b><a class="t" href="/projects/vani/">Vani</a>, my Hindi-English voice tutor.</b>
       <div class="lk">
         <a href={go("vani-demo")} data-play="vani" {...out}><Icon name="play" />Demo</a>
-        <a href={go("vani-code")} {...out}><Icon name="code" />Code</a>
+        <a href={findProject("vani").code} {...out}><Icon name="code" />Code</a>
       </div>
     </div>
   </section>
@@ -77,7 +77,7 @@ const schema = {
       </div>
       <div>
         <div><h3>Quick</h3><p>A working prototype in <span class="nb">2–3 days.</span></p></div>
-        <div><h3>Reliable</h3><p>95%+ accuracy on healthcare data.</p></div>
+        <div><h3>Answers you can check</h3><p>My document assistant shows the source behind each answer.</p></div>
         <div><h3>Visible</h3><p>{reach} impressions on my own and clients’ accounts.</p></div>
         <a class="t onward" href={pagePath("en", "hire") + "#why"}>More reasons to hire me →</a>
       </div>
@@ -101,7 +101,7 @@ const schema = {
     <h2>Latest posts</h2>
     <div>
       <ul class="latest">{posts.map((p) => <li><a href={p.link} {...(p.link.startsWith("/") ? {} : out)}><b>{p.title}</b> <span>{p.where}</span></a></li>)}</ul>
-      <a class="t onward" href="/guides/">All posts and guides →</a>
+      <div class="seealso"><a class="t" href="/guides/">All posts and guides →</a><a class="t" href="https://byanujpatel.substack.com/" {...out}>Beyond the Demo on Substack ↗</a></div>
     </div>
   </section>
 </Base>

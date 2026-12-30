@@ -2,6 +2,22 @@ import type { Local } from "./words.ts";
 
 export const de: Local = {
   nav: ["Freelancer", "Telefonassistent", "Automatisierung", "KI-Agenten"],
+  examples: "Beispiele aus der Praxis",
+  sampleAnswers: "Drei Beispielantworten",
+  roles: "Verstärkung fürs Team",
+  specialties: [
+    ["RAG für interne Dokumente", "Vor der Suche prüfe ich die Zugriffsrechte. Jede Antwort verweist auf eine Textstelle. Bei Smriti lässt sie sich bis zum Datum des Arztbesuchs zurückverfolgen."],
+    ["KI im eigenen Netz oder auf dem Gerät", "Bei Awaaz laufen die Modelle auf einem Mac. Android-Handys verbinden sich per WLAN. Soll alles auf dem Handy laufen, teste ich Speicherbedarf und Antwortzeit im Flugmodus."],
+    ["Fine-Tuning von Sprachmodellen", "Mit neuen Testfällen vergleiche ich das Basismodell, RAG und Fine-Tuning. Entscheidend sind Fehler, Antwortzeit und Kosten."],
+    ["Multi-Agenten-Systeme", "AlphaAudit prüft mit LangGraph mehrere Quellen parallel und versucht einen fehlgeschlagenen Abruf bis zu zweimal erneut. Bei mehreren Agenten trenne ich Recherche, Prüfung und menschliche Freigabe."],
+    ["Websites und Webanwendungen", "Dieses Portfolio habe ich mit Astro in zehn Sprachen gebaut. Ich kann Anfragen aus Ihrem Formular ins CRM übertragen und Antworten zur Freigabe vorlegen."],
+  ],
+  voiceExample: ["KI-Telefonassistent für Handwerksbetriebe", "Ein Beispiel für einen Sanitärbetrieb. Der Assistent fragt nach Problem und Postleitzahl, schlägt einen Rückruf vor und leitet dringende Fälle an das Team weiter. Mein Sprachtrainer Vani nutzt LiveKit und Sarvam AI für Hindi und Englisch."],
+  retrieval: [
+    ["Was brauche ich für Awaaz?", "Einen Mac als Zentrale und ein 64-Bit-Android-Handy im selben WLAN."],
+    ["Wie lange hält der Akku?", "Die Anleitung nennt keine Laufzeit. Dafür wäre ein Test nötig."],
+    ["Darf ich einen gesperrten Bericht sehen?", "Zugriff verweigert. Die Rechte werden vor der Suche geprüft."],
+  ],
   ui: {
     skip: "Zum Inhalt springen",
     home: "Start",
@@ -52,8 +68,8 @@ export const de: Local = {
   home: {
     title: "Anuj Patel | KI-Freelancer für Voice-KI und Automatisierung",
     description: "Anuj Patel ist freiberuflicher KI-Entwickler. Er baut KI-Telefonassistenten, Automatisierungen, RAG-Systeme und KI-Agenten. Prototyp in 2–3 Tagen.",
-    h1: "Ich baue KI-Apps, die im Alltag helfen.",
-    intro: "Ich bin Anuj Patel, KI-Entwickler. Ich baue Sprachassistenten, KI-Agenten und RAG-Systeme. Sie bekommen in 2–3 Tagen einen funktionierenden Prototyp, danach bringe ich ihn in den Live-Betrieb.",
+    h1: "Ich entwickle Sprachagenten und automatisiere Abläufe.",
+    intro: "Ich bin Anuj Patel, KI-Entwickler und Developer Advocate. Ich baue KI-Telefonassistenten und verbinde Ihre Dokumente per RAG mit Ihrem Arbeitsablauf.",
     parts: ["Hört Ihnen zu", "Überträgt den Ton", "Merkt, wann Sie fertig sind", "Macht aus Sprache Text", "Plant die Antwort", "Spricht sie aus"],
     micro: "Mikrofon",
     cap: "Vani, mein Sprachtrainer, in Einzelteilen.",
@@ -61,14 +77,14 @@ export const de: Local = {
     services: "Was ich für Sie tun kann",
     line: "Freiberuflich oder auf Vertragsbasis, remote, mit Teams auf der ganzen Welt.",
     client: "Kundenprojekt",
-    clientHtml: "Eine Plattform für Dokumentenübersetzung, genutzt von <b>über 10 Behörden in Andhra Pradesh</b>, mit <b>mehr als 10.000 Dokumenten pro Woche</b> und <b>über 200 Nutzern am Tag</b>.",
+    clientHtml: "Bei Tech Bharat AI arbeitete ich an einer Übersetzungsplattform, die <b>10 oder mehr Behörden in Andhra Pradesh</b> nutzten.",
     clientNote: "Projekt bei Tech Bharat AI. Der Code bleibt privat.",
     daily: "Apps für den Alltag",
     jobs: ["Englisch sprechen üben", "Wissen, was im Essen steckt", "Weniger für Medikamente zahlen", "Sich merken, was der Arzt gesagt hat", "Einen Job in der Nähe finden", "Ein Problem melden"],
     why: "Warum ich",
     reasons: [
       ["Schnell", "Ein funktionierender Prototyp in 2–3 Tagen."],
-      ["Zuverlässig", "Über 95 % Genauigkeit bei Gesundheitsdaten."],
+      ["Nachprüfbar", "Mein Wissensassistent nennt die Quelle jeder Antwort."],
       ["Sichtbar", "Über {reach} Impressionen auf meinen Kanälen und denen von Kunden."],
     ],
     end: ["Was möchten Sie bauen?", "Buchen Sie 15 Minuten, kostenlos. Danach wissen Sie, ob ich helfen kann."],
@@ -92,7 +108,7 @@ export const de: Local = {
     jobs: [
       ["Plattform zum Übersetzen von Dokumenten", "Genutzt von über 10 Behörden in Andhra Pradesh, mit mehr als 10.000 Dokumenten pro Woche und über 200 Nutzern am Tag (bei Tech Bharat AI)."],
       ["Wissensassistent für ein Unternehmen", "Antwortet aus internen Dokumenten und nennt die Quelle (bei Infolanze)."],
-      ["Gesundheitsdaten auslesen", "OCR und Sprachmodelle lesen Gesundheitsdokumente mit über 95 % Genauigkeit (bei 10x Impact Labs)."],
+      ["Gesundheitsdaten auslesen", "Bei 10x Impact Labs las ich Gesundheitsdokumente mit OCR und Sprachmodellen aus."],
       ["Dashboard für eine NGO", "Daten aus 75 Distrikten, bereinigt, sortiert und an einem Ort (mit der Yeh Ek Soch Foundation)."],
       ["Vani", "Ein Sprachtrainer, mit dem man Englisch übt. Versteht auch Hindi."],
       ["Awaaz", "Eine Android-App, um ein Problem per Sprache zu melden, ohne den eigenen Namen zu nennen."],
@@ -102,7 +118,7 @@ export const de: Local = {
     why: "Warum Sie mich beauftragen sollten",
     reasons: [
       ["Schnell", "Ein funktionierender Prototyp in 2–3 Tagen, bei schwierigen Fällen höchstens eine Woche."],
-      ["Zuverlässig", "Über 95 % Genauigkeit bei Gesundheitsdaten. Mehr als 10.000 Dokumente pro Woche auf einer Kundenplattform."],
+      ["Nachprüfbar", "Mein Wissensassistent nennt die Quelle jeder Antwort."],
       ["Ausgewählt", "Ein Platz bei Field Station, der Residency von ZuGrama und Logos. Dort habe ich Awaaz gebaut."],
       ["Finalist", "Mit Smriti im Finale des Best Possible AI Hackathon in Dharamshala."],
       ["Sichtbar", "Über {reach} Impressionen auf meinen Kanälen und denen von Kunden."],
@@ -112,7 +128,7 @@ export const de: Local = {
     said: "Die Yeh Ek Soch Foundation auf LinkedIn, nach drei Monaten mit zwei AI Changemakers. Einer davon war ich.",
     faqs: [
       ["Sind Sie als KI-Freelancer gerade verfügbar?", "Ja. Ich nehme jetzt Freelance-Projekte und Aufträge auf Vertragsbasis an, mit Teams auf der ganzen Welt. Auch für eine feste Remote-Stelle bin ich offen."],
-      ["Warum sollte ich Sie beauftragen?", "Nach 2–3 Tagen sehen Sie etwas, das mit Ihren eigenen Daten funktioniert. Ich habe an einer Plattform gearbeitet, die mehr als 10.000 Dokumente pro Woche verarbeitet. Meinen Code und meine Demos können Sie vor dem ersten Gespräch ansehen."],
+      ["Warum sollte ich Sie beauftragen?", "Nach 2–3 Tagen sehen Sie etwas, das mit Ihren eigenen Daten funktioniert. Mein Wissensassistent nennt die Quelle jeder Antwort."],
       ["KI-Freelancer oder Agentur: Was passt besser?", "Ich passe, wenn eine einzelne Person die Arbeit stemmen kann: ein Telefonassistent, eine Automatisierung, ein RAG-System oder die erste Version eines Produkts. Sie sprechen direkt mit dem, der den Code schreibt. Braucht das Projekt viele Leute gleichzeitig, passt eine Agentur besser."],
       ["Arbeiten Sie mit LiveKit, Vapi und Retell AI?", "Ja. Mit LiveKit habe ich <a href='/projects/vani/'>Vani</a> gebaut, und der Code ist auf GitHub. Ich übernehme auch Projekte mit Vapi, Retell AI, Twilio und ElevenLabs. Bringen Sie einfach die Plattform mit, die Sie schon nutzen."],
       ["Übernehmen Sie Projekte als n8n-Freelancer?", "Ja. Ich übernehme Projekte mit n8n und Make und schreibe Python, wenn ein Ablauf mehr braucht. Sagen Sie mir, welche Aufgabe sich am häufigsten wiederholt, und wir fangen dort an."],
@@ -155,10 +171,10 @@ export const de: Local = {
     h1: "KI-Automatisierung für Unternehmen",
     lede: "Ich baue Abläufe, die Dokumente lesen, Antworten finden und wiederkehrende Arbeit übernehmen. Unsichere Ergebnisse prüft jemand aus Ihrem Team.",
     cards: [
-      ["Dokumente auslesen", "Aus gescannten, unordentlichen Unterlagen werden saubere Daten. Bei Gesundheitsdaten mit über 95 % Genauigkeit."],
+      ["Dokumente auslesen", "Aus gescannten, unordentlichen Unterlagen werden saubere Daten."],
       ["Abläufe mit n8n und Make", "Daten wandern von selbst zwischen Ihren Programmen, und Sie geben frei, was wichtig ist."],
       ["Antworten aus Ihren Dokumenten", "Ein RAG-Assistent, der zu jeder Antwort die Quelle zeigt."],
-      ["Texte in vielen Sprachen", "Ich habe an einer Übersetzungsplattform mit mehr als 10.000 Dokumenten pro Woche gearbeitet."],
+      ["Texte in vielen Sprachen", "Bei Tech Bharat AI arbeitete ich an einer Übersetzungsplattform, die 10 oder mehr Behörden in Andhra Pradesh nutzten."],
     ],
     faqs: [
       ["Welche Aufgaben kann KI in kleinen Unternehmen übernehmen?", "Alles, was sich wiederholt und leicht zu prüfen ist: Rechnungen und Formulare auslesen, E-Mails sortieren, Fragen aus eigenen Unterlagen beantworten, Daten zwischen Programmen übertragen. Beginnen Sie mit einem Ablauf, der viel Zeit kostet."],

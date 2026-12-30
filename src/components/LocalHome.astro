@@ -56,10 +56,10 @@ const schema = {
       ))}
     </ol>
     <div class="cap">
-      <b>{home.cap}</b>
+      <b><a class="t" href="/projects/vani/" hreflang="en">{home.cap} (EN)</a></b>
       <div class="lk">
         <a href={go("vani-demo")} data-play="vani" {...out}><Icon name="play" />Demo</a>
-        <a href={go("vani-code")} {...out}><Icon name="code" />{home.code}</a>
+        <a href={findProject("vani").code} {...out}><Icon name="code" />{home.code}</a>
       </div>
     </div>
   </section>

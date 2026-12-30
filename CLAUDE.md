@@ -31,9 +31,9 @@ Astro site (not Next.js), deployed on Vercel. Pages are static; only `src/pages/
 - Addresses are in `slugs` in `src/i18n/index.ts`. Once live, an address only changes with a redirect in `vercel.json`.
 - `{reach}` becomes the impressions number the way that language writes it. In Japanese headlines `|` marks where a line may break. `headline()` turns a headline into HTML, and `bare()` cleans text for titles, descriptions and schema.
 - Titles are 62 characters at most and descriptions 162. A Japanese or Korean character counts as two.
-- `/` opens in the browser's first language through the redirects in `vercel.json`, unless the visitor picked a language (cookie `lang`). Googlebot sends no language and gets English. Inner pages show a small bar that offers the visitor's language.
+- `/` always serves the English default. The five multilingual pages offer a matching translation based on an explicit selection (cookie `lang`) or browser preference. English-only pages label the destinations as homepages. Keep this behavior when adding languages.
 - Calls and messages are in English, and every hiring page says so.
-- To add a language: a file in `src/i18n/`, its lines in `src/i18n/index.ts`, a redirect in `vercel.json`, its pages in `public/llms.txt`, then `npm run art:share` and the page count in `scripts/check-portfolio.mjs`.
+- To add a language: a file in `src/i18n/`, its lines in `src/i18n/index.ts`, its pages in `public/llms.txt`, then `npm run art:share` and the page count in `scripts/check-portfolio.mjs`.
 
 ## How the site is put together
 - **Projects live in `src/data/projects.ts`.** One entry feeds the home page (the first four, then a button for the rest, so the order in the file matters), `/projects/` (sorted by stack, with the filter), its own page, the chat, `/llms-full.txt` and the `/go/<slug>-demo|code/` links. Facts come from each repository's code. To add one: add the entry, a screenshot in `public/shots/`, an excerpt in `src/excerpts/`, a card in `scripts/social.mjs`, and its line in `public/llms.txt`; then raise the page count in `scripts/check-portfolio.mjs`.

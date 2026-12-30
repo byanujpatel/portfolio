@@ -6,7 +6,8 @@ import Base from "../layouts/Base.astro";
 import Shot from "./Shot.astro";
 import { site, go } from "../data/site";
 import { faqSchema, personId, plain, trail } from "../data/portfolio";
-import { findProject } from "../data/projects";
+import { specialtyTargets } from "../data/hire";
+import { findProject, projectPath } from "../data/projects";
 import { about, headline, pagePath, words, type Lang, type PageKey } from "../i18n";
 
 export type Card = { title: string; href?: string; html: string };
@@ -28,11 +29,13 @@ interface Props {
   cta: { heading: string; text: string };
 }
 const { lang = "en", page, title, description, heading, lede, serviceName, serviceType, blocks, faqs, related = [], cta } = Astro.props;
-const { ui } = words[lang];
+const { ui, hire, examples, specialties, retrieval, sampleAnswers, voiceExample } = words[lang];
+const note = lang === "en" ? "" : " (EN)";
+const details = specialtyTargets.map((target, i) => ({ ...target, copy: specialties[i] })).filter((item) => item.page === page);
 const path = pagePath(lang, page);
 const url = site.url + path;
-const sample = findProject({ automation: "content-repurposing-engine", voice: "vani", apps: "avsar" }[page]);
-const caption = ui.mine.replace("{name}", sample.name);
+const sample = findProject({ automation: "smriti", voice: "vani", apps: "avsar" }[page]);
+const caption = page === "apps" ? ui.mine.replace("{name}", sample.name) : sample.name + " · " + hire.jobs[page === "voice" ? 4 : 6][1];
 const picture = { ...sample.picture!, caption, ...(lang === "en" ? {} : { alt: caption }) };
 const schema = {
   "@graph": [
@@ -45,6 +48,12 @@ const schema = {
       description,
       url,
       provider: personId,
+      ...(details.length && { hasOfferCatalog: {
+        "@type": "OfferCatalog", name: examples,
+        itemListElement: details.map(({ id, copy: [name, description] }) => ({
+          "@type": "Offer", itemOffered: { "@type": "Service", name, description, url: url + "#" + id },
+        })),
+      } }),
       areaServed: "Worldwide",
       availableChannel: { "@type": "ServiceChannel", serviceUrl: site.bookingUrl, name: "15-minute intro call", availableLanguage: "en" },
     },
@@ -66,6 +75,43 @@ const schema = {
       </div>
       <Shot slug={sample.slug} {picture} demo={sample.demo} watch={ui.watch} link />
     </div>
+    <section class="sec w two" aria-labelledby="examples">
+      <h2 id="examples">{examples}</h2>
+      {page === "voice" ? (
+        <div class="example">
+          <h3>{voiceExample[0]}</h3>
+          <p>{voiceExample[1]}</p>
+          <div class="seealso">
+            <a class="t" href={projectPath("vani")} hreflang="en">Vani{note}</a>
+            <a class="t" href={sample.code}>GitHub · Vani</a>
+            <a class="t" href={pagePath(lang, "hire")}>{hire.name}</a>
+          </div>
+        </div>
+      ) : (
+        <div class="use-cases">
+          {details.map(({ id, project, copy: [title, text] }) => (
+            <div class="example" id={id}>
+              <h3>{title}</h3>
+              <p>{text}</p>
+              {project && <a class="t proof-link" href={projectPath(project)} hreflang="en">{findProject(project).name}{note} →</a>}
+              {id === "websites" && <a class="t proof-link" href={pagePath(lang, "home")}>{ui.home} →</a>}
+              {id === "fine-tuning" && <a class="t proof-link" href={pagePath(lang, "hire")}>{hire.name} →</a>}
+              {id === "rag" && (
+                <div class="faq sample">
+                  <h4>{sampleAnswers} · Awaaz</h4>
+                  {retrieval.map(([question, answer], i) => (
+                    <details open={i === 0}>
+                      <summary>{question}</summary>
+                      <div>{answer} {i < 2 && <a href="/projects/awaaz/#android" hreflang="en">Awaaz · Android{note}</a>}</div>
+                    </details>
+                  ))}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      )}
+    </section>
     {blocks.map((b) => (
       <section class="sec w two">
         <h2>{b.heading}</h2>

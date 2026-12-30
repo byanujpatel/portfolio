@@ -3,12 +3,20 @@
 // These are offers, so keep them apart from past work.
 import type { PageKey } from "../i18n/index.ts";
 
-export const offers: { tools: string[]; page?: PageKey }[] = [
+export const specialtyTargets = [
+  { page: "automation", id: "rag", project: "smriti" },
+  { page: "automation", id: "private-ai", project: "awaaz" },
+  { page: "automation", id: "fine-tuning", project: null },
+  { page: "apps", id: "agents", project: "alphaaudit" },
+  { page: "apps", id: "websites", project: null },
+] as const;
+
+export const offers: { tools: string[]; page?: PageKey; id?: string }[] = [
   { tools: ["LiveKit", "Vapi", "Retell AI", "Twilio", "ElevenLabs"], page: "voice" },
   { tools: ["n8n", "Make", "Python"], page: "automation" },
-  { tools: ["LangChain", "pgvector", "OCR"], page: "automation" },
-  { tools: ["LangGraph", "Agno", "MCP"], page: "apps" },
-  { tools: ["React", "FastAPI", "Supabase"], page: "apps" },
+  { tools: ["LangChain", "pgvector", "OCR"], ...specialtyTargets[0] },
+  { tools: ["LangGraph", "Agno", "MCP"], ...specialtyTargets[3] },
+  { tools: ["React", "FastAPI", "Supabase"], ...specialtyTargets[4] },
   { tools: ["Python", "TypeScript", "AWS"] },
 ];
 export const allTools = [...new Set(offers.flatMap((o) => o.tools))];

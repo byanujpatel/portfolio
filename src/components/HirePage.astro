@@ -3,15 +3,17 @@
 // The words are in ../i18n, the tools, links and years in ../data/hire.ts. English lives at /freelance-ai-engineer/.
 import Base from "../layouts/Base.astro";
 import Icon from "./Icon.astro";
-import { offers, proof, quote, work } from "../data/hire";
-import { faqSchema, personId, plain, trail } from "../data/portfolio";
+import { offers, proof, quote, work, specialtyTargets } from "../data/hire";
+import { applications, rolePath, faqSchema, personId, plain, trail } from "../data/portfolio";
 import { projectPath } from "../data/projects";
 import { go, site } from "../data/site";
 import { about, headline, pagePath, words, type Lang } from "../i18n";
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const { ui, hire } = words[lang];
+const { ui, hire, roles, specialties } = words[lang];
+const note = lang === "en" ? "" : " (EN)";
+const destinations = offers.map(({ page, id }) => page ? pagePath(lang, page) + (id ? "#" + id : "") : "#roles");
 const path = pagePath(lang, "hire");
 const url = site.url + path;
 const out = { target: "_blank", rel: "noopener" };
@@ -34,7 +36,7 @@ const schema = {
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: hire.does,
-        itemListElement: hire.offers.map(([name, text], i) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name, description: `${text} (${offers[i].tools.join(", ")})` } })),
+        itemListElement: hire.offers.map(([name, text], i) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name, url: new URL(destinations[i], url).href, description: `${text} (${offers[i].tools.join(", ")})` } })),
       },
     },
     {
@@ -69,23 +71,33 @@ const schema = {
 
     <section class="sec w two" id="offers">
       <h2>{hire.does}</h2>
-      <div class="cards">
-        {hire.offers.map(([name, text], i) => {
-          const { page, tools } = offers[i];
-          return (
-            <div>
-              <h3>{page ? <a class="t" href={pagePath(lang, page)}>{name}</a> : name}</h3>
-              <p>{text}</p>
-              <div class="chips">{tools.map((t) => <span class="chip">{t}</span>)}</div>
-            </div>
-          );
-        })}
+      <div>
+        <div class="cards">
+          {hire.offers.map(([name, text], i) => {
+            const { tools } = offers[i];
+            return (
+              <div>
+                <h3><a class="t" href={destinations[i]}>{name}</a></h3>
+                <p>{text}</p>
+                <div class="chips">{tools.map((t) => <span class="chip">{t}</span>)}</div>
+              </div>
+            );
+          })}
+        </div>
+        <nav class="seealso more-services" aria-label={ui.related}>
+          {specialtyTargets.map(({ page, id }, i) => <a class="t" href={pagePath(lang, page) + "#" + id}>{specialties[i][0]}</a>)}
+        </nav>
       </div>
+    </section>
+
+    <section class="sec w two" id="roles">
+      <h2>{roles}</h2>
+      <div class="seealso">{applications.map((a) => <a class="t" href={rolePath(a.slug)} hreflang="en">{a.title}{note}</a>)}</div>
     </section>
 
     <section class="sec w two" id="work">
       <h2>{hire.work}</h2>
-      <div>{jobs.map((j) => <div class="x brief"><div><h3>{j.href ? <a class="t" href={j.href} hreflang={lang === "en" ? undefined : "en"}>{j.name}</a> : j.name}</h3><p>{j.text}</p></div><time>{j.when}</time></div>)}</div>
+      <div>{jobs.map((j) => <div class="x brief"><div><h3>{j.href ? <a class="t" href={j.href} hreflang={lang === "en" ? undefined : "en"}>{j.name}{note}</a> : j.name}</h3><p>{j.text}</p></div><time>{j.when}</time></div>)}</div>
     </section>
 
     <section class="sec w two" id="why">

@@ -1,7 +1,7 @@
 // Everything on the site as plain text, for AI search and assistants. Built from the same data as the pages.
 import type { APIRoute } from "astro";
 import { site, socials, client, daily, experience, faqs, journey, now, offClock, reach, services, guides, dailyYou } from "../data/site";
-import { offers, proof, quote, work } from "../data/hire";
+import { offers, proof, quote, work, specialtyTargets } from "../data/hire";
 import { plain, projects, projectPath, toolIndex } from "../data/projects";
 import { applications, plain as noLinks, rolePath } from "../data/portfolio";
 import { about, bare, localLangs, locals, pageKeys, pagePath, words } from "../i18n";
@@ -14,7 +14,7 @@ const links: Record<string, string> = { Picked: ` Video: ${proof.residency}`, Fi
 export const GET: APIRoute = () => {
   const body = `# ${site.name}: ${site.role}
 
-${site.about} He builds voice agents, AI agents and RAG systems: a working prototype in 2–3 days, then production. ${site.availability}.
+${site.about} Most prototypes take 2–3 days. ${site.availability}.
 
 Several people share this name. He is ${site.which.replace(/^The/, "the")}
 
@@ -75,6 +75,8 @@ ${toolIndex.map((t) => `- ${t.tool}: ${t.projects.map((p) => p.name).join(", ")}
 ## Services
 ${services.map((s) => `- ${s.name}: ${s.text} ${page(`/${s.slug}/`)}`).join("\n")}
 
+${words.en.specialties.map(([name, text], i) => `- ${name}: ${text} ${page(pagePath("en", specialtyTargets[i].page) + "#" + specialtyTargets[i].id)}`).join("\n")}
+
 ## Guides he has written
 ${guides.map((g) => `- ${g.title} (updated ${g.updated}): ${g.description} ${page(`/guides/${g.slug}/`)}`).join("\n")}
 
@@ -100,7 +102,8 @@ ${faqs.map((f) => `Q: ${f.q}\nA: ${f.a}`).join("\n\n")}
 ${localLangs
   .map((lang) => {
     const { home, ...rest } = locals[lang];
-    return `### ${about[lang].name}\n${pageKeys.map((key) => `- ${key === "home" ? home.title : rest[key].title}: ${key === "home" ? home.description : rest[key].description} ${page(pagePath(lang, key))}`).join("\n")}`;
+    return `### ${about[lang].name}\n${pageKeys.map((key) => `- ${key === "home" ? home.title : rest[key].title}: ${key === "home" ? home.description : rest[key].description} ${page(pagePath(lang, key))}`).join("\n")}
+${rest.specialties.map(([name], i) => `- ${name} ${page(pagePath(lang, specialtyTargets[i].page) + "#" + specialtyTargets[i].id)}`).join("\n")}`;
   })
   .join("\n\n")}
 

@@ -1,0 +1,27 @@
+---
+import { go } from "../data/site";
+const { slug } = Astro.props as { slug: string };
+const services: Record<string, [string, string]> = {
+  vani: ["Build a voice agent", "/voice-ai-agents/"],
+  smriti: ["Search private documents with RAG", "/ai-automation/#rag"],
+  awaaz: ["Run AI on your own hardware", "/ai-automation/#private-ai"],
+  alphaaudit: ["Build an agent workflow", "/ai-mvp-development/#agents"],
+  "the-daily-you": ["Build a website", "/ai-mvp-development/#websites"],
+  avsar: ["Develop a web app", "/ai-mvp-development/#websites"],
+  "jan-aushadhi-sugam": ["Build an AI app", "/ai-mvp-development/"],
+  "ingredient-analyser": ["Build an AI app", "/ai-mvp-development/"],
+  healthlabel: ["Extract data from documents", "/ai-automation/"],
+  "content-repurposing-engine": ["Automate a workflow", "/ai-automation/"],
+  "trendchain-ai": ["Automate a workflow", "/ai-automation/"],
+};
+const [label, href] = services[slug];
+---
+<nav class="build-next" aria-label="Related services">
+  {slug === "vani" && <h2>Need a Hindi-English voice agent?</h2>}
+  <div class="seealso">
+    <a class="t" href={href}>{label}</a>
+    {slug === "vani" && <a class="t" href="/guides/voice-ai-agents-indian-languages/">How Vani switches languages</a>}
+    <a class="t" href="/freelance-ai-engineer/">Hire me</a>
+    {slug === "vani" && <a class="t" href={go("call")} target="_blank" rel="noopener">Book a free 15-minute call</a>}
+  </div>
+</nav>

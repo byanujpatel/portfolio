@@ -2,6 +2,22 @@ import type { Local } from "./words.ts";
 
 export const it: Local = {
   nav: ["Freelance", "Agenti vocali", "Automazione", "Agenti AI"],
+  examples: "Esempi pratici",
+  sampleAnswers: "Tre esempi di risposta",
+  roles: "Per il tuo team",
+  specialties: [
+    ["RAG per documenti interni", "Verifico i permessi prima di cercare e collego ogni risposta al passaggio originale. In Smriti puoi risalire alla data della visita."],
+    ["IA in sede o sul dispositivo", "I modelli di Awaaz girano su un Mac collegato via Wi-Fi ai telefoni Android. Per usarli solo sul telefono, misuro memoria e tempi di risposta offline."],
+    ["Fine-tuning dei modelli", "Confronto il modello di base, il RAG e il fine-tuning sugli stessi casi inediti. Valutiamo errori, tempi e costi."],
+    ["Sistemi multiagente", "AlphaAudit usa LangGraph per verificare più fonti in parallelo. Se una richiesta fallisce, riprova fino a due volte. Nei sistemi multiagente separo ricerca, verifica e approvazione umana."],
+    ["Siti e applicazioni web", "Ho creato questo portfolio in dieci lingue con Astro. Posso collegare il modulo di contatto al CRM e sottoporre le risposte al team per l’approvazione."],
+  ],
+  voiceExample: ["Quanto costa un centralino AI?", "Esempio di calcolo. Con 300 chiamate al mese da 3 minuti si arriva a 900 minuti. Moltiplica 900 per la tariffa al minuto e aggiungi il canone del numero. La configurazione iniziale si paga a parte. Vani è il mio tutor vocale in hindi e inglese con LiveKit e Sarvam AI."],
+  retrieval: [
+    ["Cosa serve per Awaaz?", "Un Mac come server e un telefono Android a 64 bit sulla stessa rete Wi-Fi."],
+    ["Quanto dura la batteria?", "La guida non lo specifica. Serve una prova sul dispositivo."],
+    ["Posso leggere un rapporto senza autorizzazione?", "Accesso negato. I permessi si verificano prima della ricerca."],
+  ],
   ui: {
     skip: "Vai al contenuto",
     home: "Home",
@@ -52,8 +68,8 @@ export const it: Local = {
   home: {
     title: "Anuj Patel | AI engineer freelance, voce e agenti AI",
     description: "Anuj Patel è un AI engineer freelance. Crea centralini AI, automazioni, sistemi RAG e agenti AI. Un prototipo funzionante in 2–3 giorni.",
-    h1: "Creo app AI utili nella vita di tutti i giorni.",
-    intro: "Sono Anuj Patel, AI engineer. Creo agenti vocali, agenti AI e sistemi RAG. In 2–3 giorni hai un prototipo funzionante, poi lo porto in produzione.",
+    h1: "Creo agenti vocali e automatizzo il lavoro.",
+    intro: "Sono Anuj Patel, ingegnere AI e Developer Advocate. Sviluppo centralini AI e assistenti che rispondono usando i tuoi documenti con il RAG.",
     parts: ["Ti ascolta", "Trasporta l’audio", "Capisce quando hai finito", "Trasforma la voce in testo", "Prepara la risposta", "La dice ad alta voce"],
     micro: "Microfono",
     cap: "Vani, il mio tutor vocale, pezzo per pezzo.",
@@ -61,14 +77,14 @@ export const it: Local = {
     services: "Cosa posso fare per te",
     line: "Come freelance o a contratto, da remoto, con team di tutto il mondo.",
     client: "Progetto per un cliente",
-    clientHtml: "Una piattaforma per tradurre documenti usata da <b>oltre 10 dipartimenti del governo dell’Andhra Pradesh</b>, con <b>più di 10.000 documenti a settimana</b> e <b>oltre 200 utenti al giorno</b>.",
+    clientHtml: "In Tech Bharat AI ho lavorato a una piattaforma di traduzione usata da <b>almeno dieci dipartimenti del governo dell’Andhra Pradesh</b>.",
     clientNote: "Progetto svolto in Tech Bharat AI. Il codice resta privato.",
     daily: "App per tutti i giorni",
     jobs: ["Esercitarsi a parlare inglese", "Sapere cosa c’è nel cibo", "Spendere meno per le medicine", "Ricordare cosa ha detto il medico", "Trovare un lavoro vicino a casa", "Segnalare un problema"],
     why: "Perché io",
     reasons: [
       ["Veloce", "Un prototipo funzionante in 2–3 giorni."],
-      ["Affidabile", "Oltre il 95% di accuratezza su dati sanitari."],
+      ["Verificabile", "Il mio assistente cita la fonte di ogni risposta."],
       ["Visibile", "Oltre {reach} impression sui miei account e su quelli dei clienti."],
     ],
     end: ["Cosa vuoi creare?", "Prenota 15 minuti, gratis. Alla fine saprai se posso aiutarti."],
@@ -92,7 +108,7 @@ export const it: Local = {
     jobs: [
       ["Piattaforma per tradurre documenti", "Usata da oltre 10 dipartimenti del governo dell’Andhra Pradesh, con più di 10.000 documenti a settimana e oltre 200 utenti al giorno (in Tech Bharat AI)."],
       ["Assistente per la conoscenza aziendale", "Risponde dai documenti interni e cita le fonti (in Infolanze)."],
-      ["Estrazione di dati sanitari", "OCR e LLM che leggono documenti sanitari con oltre il 95% di accuratezza (in 10x Impact Labs)."],
+      ["Estrazione di dati sanitari", "In 10x Impact Labs ho estratto dati da documenti sanitari con OCR e modelli linguistici."],
       ["Dashboard per una ONG", "I dati di 75 distretti, puliti, ordinati e in un solo posto (con la Yeh Ek Soch Foundation)."],
       ["Vani", "Un tutor vocale per esercitarsi in inglese. Capisce anche l’hindi."],
       ["Awaaz", "Un’app Android per segnalare un problema a voce, senza dire il proprio nome."],
@@ -102,7 +118,7 @@ export const it: Local = {
     why: "Perché scegliermi",
     reasons: [
       ["Veloce", "Un prototipo funzionante in 2–3 giorni, al massimo una settimana per i casi difficili."],
-      ["Affidabile", "Oltre il 95% di accuratezza su dati sanitari. Più di 10.000 documenti a settimana sulla piattaforma di un cliente."],
+      ["Verificabile", "Il mio assistente cita la fonte di ogni risposta."],
       ["Scelto", "Selezionato per Field Station, la residenza di ZuGrama e Logos. Lì ho creato Awaaz."],
       ["Finalista", "Con Smriti sono arrivato in finale al Best Possible AI Hackathon, a Dharamshala."],
       ["Visibile", "Oltre {reach} impression sui miei account e su quelli dei clienti."],
@@ -112,7 +128,7 @@ export const it: Local = {
     said: "La Yeh Ek Soch Foundation su LinkedIn, dopo tre mesi con due AI Changemaker. Uno ero io.",
     faqs: [
       ["Sei disponibile come freelance adesso?", "Sì. Accetto da subito progetti freelance e a contratto, con team di tutto il mondo. Sono aperto anche a un ruolo da remoto a tempo pieno."],
-      ["Perché dovrei scegliere te?", "In 2–3 giorni vedi qualcosa che funziona con i tuoi dati. Ho lavorato a una piattaforma che gestisce più di 10.000 documenti a settimana, e puoi leggere il mio codice e guardare le demo prima di parlare con me."],
+      ["Perché dovrei scegliere te?", "In 2–3 giorni vedi qualcosa che funziona con i tuoi dati. Il mio assistente cita la fonte di ogni risposta."],
       ["Freelance o agenzia?", "Scegli me quando una persona sola può seguire il lavoro: un agente vocale, un’automazione, un sistema RAG o la prima versione di un prodotto. Parli con chi scrive il codice. Se servono molte persone insieme, un’agenzia è più adatta."],
       ["Lavori con LiveKit, Vapi e Retell AI?", "Sì. Con LiveKit ho creato <a href='/projects/vani/'>Vani</a>, e il codice è su GitHub. Accetto anche progetti con Vapi, Retell AI, Twilio ed ElevenLabs. Porta la piattaforma che usi già."],
       ["Accetti progetti n8n?", "Sì. Accetto flussi in n8n e Make, e scrivo Python quando un flusso ha bisogno di altro. Dimmi quale attività si ripete di più e partiamo da lì."],
@@ -155,10 +171,10 @@ export const it: Local = {
     h1: "Automazione AI per aziende e PMI",
     lede: "Creo flussi che leggono documenti, trovano risposte e si occupano del lavoro ripetitivo. Una persona del tuo team controlla i risultati incerti.",
     cards: [
-      ["Leggere documenti", "Da documenti scansionati e disordinati a dati puliti. Oltre il 95% di accuratezza su dati sanitari."],
+      ["Leggere documenti", "Da documenti scansionati e disordinati a dati puliti."],
       ["Flussi con n8n e Make", "I dati passano da soli da uno strumento all’altro, e tu approvi ciò che conta."],
       ["Risposte dai tuoi documenti", "Un assistente RAG che mostra la fonte di ogni risposta."],
-      ["Testi in più lingue", "Ho lavorato a una piattaforma di traduzione da più di 10.000 documenti a settimana."],
+      ["Testi in più lingue", "In Tech Bharat AI ho lavorato a una piattaforma di traduzione usata da almeno dieci dipartimenti del governo dell’Andhra Pradesh."],
     ],
     faqs: [
       ["Quali attività può fare l’AI in una PMI?", "Quelle che si ripetono e si controllano facilmente: leggere fatture e moduli, smistare email, rispondere dai tuoi documenti, spostare dati tra strumenti. Parti da quella che ti porta via più tempo."],

@@ -2,6 +2,22 @@ import type { Local } from "./words.ts";
 
 export const nl: Local = {
   nav: ["Freelancer", "Telefoonassistent", "Automatisering", "AI-agents"],
+  examples: "Praktijkvoorbeelden",
+  sampleAnswers: "Drie voorbeeldantwoorden",
+  roles: "Voor je team",
+  specialties: [
+    ["RAG voor interne documenten", "Ik controleer eerst de toegangsrechten. Elk antwoord verwijst naar de bron. In Smriti zie je op welke datum het gesprek met de arts plaatsvond."],
+    ["AI op locatie of op het toestel", "De modellen van Awaaz draaien op een Mac. Android-telefoons maken via wifi verbinding. Voor gebruik op de telefoon zelf test ik het geheugenverbruik en de reactietijd offline."],
+    ["Modellen verfijnen", "Ik vergelijk het basismodel, RAG en fine-tuning met dezelfde nieuwe testgevallen. We kijken naar fouten, snelheid en kosten."],
+    ["Systemen met meerdere AI-agents", "AlphaAudit controleert met LangGraph meerdere bronnen tegelijk en probeert een mislukte aanvraag nog maximaal twee keer. Bij meerdere agents scheid ik onderzoek, controle en menselijke goedkeuring."],
+    ["Websites en webapps", "Ik bouwde dit portfolio in tien talen met Astro. Ik kan je contactformulier aan een CRM koppelen en je team de antwoorden laten goedkeuren."],
+  ],
+  voiceExample: ["Een telefoonassistent laten bouwen", "Je team kan in het prototype een afspraak aanvragen en de overdracht aan een medewerker testen. De assistent boekt pas echt als we je agenda koppelen. Mijn spraakcoach Vani spreekt Hindi en Engels met LiveKit en Sarvam AI."],
+  retrieval: [
+    ["Wat heb ik nodig voor Awaaz?", "Een Mac als centrale server en een 64-bits Android-telefoon op hetzelfde wifinetwerk."],
+    ["Hoe lang gaat de batterij mee?", "De handleiding geeft geen schatting. We moeten dat op het toestel testen."],
+    ["Kan ik zonder toestemming een rapport bekijken?", "Toegang geweigerd. De rechten worden vóór de zoekopdracht gecontroleerd."],
+  ],
   ui: {
     skip: "Naar de inhoud",
     home: "Home",
@@ -52,8 +68,8 @@ export const nl: Local = {
   home: {
     title: "Anuj Patel | Freelance AI engineer, voice en AI-agents",
     description: "Anuj Patel is freelance AI engineer. Hij bouwt AI-telefoonassistenten, automatisering, RAG-systemen en AI-agents. Een werkend prototype in 2–3 dagen.",
-    h1: "Ik bouw AI-apps waar je elke dag iets aan hebt.",
-    intro: "Ik ben Anuj Patel, AI engineer. Ik bouw voice agents, AI-agents en RAG-systemen. Je hebt binnen 2–3 dagen een werkend prototype, daarna breng ik het naar productie.",
+    h1: "Ik bouw spraakassistenten en automatiseer werk.",
+    intro: "Ik ben Anuj Patel, AI-engineer en Developer Advocate. Ik bouw telefoonassistenten en RAG-systemen die vragen over je eigen documenten beantwoorden.",
     parts: ["Luistert naar je", "Geeft het geluid door", "Weet wanneer je klaar bent", "Maakt tekst van spraak", "Bedenkt het antwoord", "Zegt het hardop"],
     micro: "Microfoon",
     cap: "Vani, mijn spraakassistent, in onderdelen.",
@@ -61,14 +77,14 @@ export const nl: Local = {
     services: "Wat ik voor je kan doen",
     line: "Als freelancer of op contract, op afstand, met teams over de hele wereld.",
     client: "Klantproject",
-    clientHtml: "Een platform voor het vertalen van documenten, gebruikt door <b>meer dan 10 overheidsdiensten in Andhra Pradesh</b>, met <b>meer dan 10.000 documenten per week</b> en <b>ruim 200 gebruikers per dag</b>.",
+    clientHtml: "Bij Tech Bharat AI werkte ik aan een vertaalplatform dat <b>minstens tien overheidsdiensten in Andhra Pradesh</b> gebruikten.",
     clientNote: "Project bij Tech Bharat AI. De code blijft privé.",
     daily: "Apps voor elke dag",
     jobs: ["Hardop Engels oefenen", "Weten wat er in je eten zit", "Minder betalen voor medicijnen", "Onthouden wat de dokter zei", "Een baan in de buurt vinden", "Een probleem melden"],
     why: "Waarom ik",
     reasons: [
       ["Snel", "Een werkend prototype in 2–3 dagen."],
-      ["Betrouwbaar", "Meer dan 95% nauwkeurig op zorgdata."],
+      ["Controleerbaar", "Mijn kennisassistent vermeldt bij elk antwoord de bron."],
       ["Zichtbaar", "Meer dan {reach} weergaven op mijn accounts en die van klanten."],
     ],
     end: ["Wat wil je bouwen?", "Plan 15 minuten, gratis. Daarna weet je of ik kan helpen."],
@@ -92,7 +108,7 @@ export const nl: Local = {
     jobs: [
       ["Platform voor het vertalen van documenten", "Gebruikt door meer dan 10 overheidsdiensten in Andhra Pradesh, met meer dan 10.000 documenten per week en ruim 200 gebruikers per dag (bij Tech Bharat AI)."],
       ["Kennisassistent voor een bedrijf", "Antwoordt uit interne documenten en noemt de bron (bij Infolanze)."],
-      ["Gegevens uit zorgdocumenten", "OCR en LLM’s die zorgdocumenten lezen met meer dan 95% nauwkeurigheid (bij 10x Impact Labs)."],
+      ["Gegevens uit zorgdocumenten", "Bij 10x Impact Labs haalde ik met OCR en taalmodellen gegevens uit medische documenten."],
       ["Dashboard voor een ngo", "Gegevens uit 75 districten, opgeschoond, gesorteerd en op één plek (met de Yeh Ek Soch Foundation)."],
       ["Vani", "Een spraakassistent om Engels te oefenen. Verstaat ook Hindi."],
       ["Awaaz", "Een Android-app om met je stem een probleem te melden, zonder je naam te geven."],
@@ -102,7 +118,7 @@ export const nl: Local = {
     why: "Waarom mij inhuren",
     reasons: [
       ["Snel", "Een werkend prototype in 2–3 dagen, hooguit een week voor lastige gevallen."],
-      ["Betrouwbaar", "Meer dan 95% nauwkeurig op zorgdata. Meer dan 10.000 documenten per week op het platform van een klant."],
+      ["Controleerbaar", "Mijn kennisassistent vermeldt bij elk antwoord de bron."],
       ["Gekozen", "Geselecteerd voor Field Station, de residency van ZuGrama en Logos. Daar bouwde ik Awaaz."],
       ["Finalist", "Met Smriti in de finale van de Best Possible AI Hackathon in Dharamshala."],
       ["Zichtbaar", "Meer dan {reach} weergaven op mijn accounts en die van klanten."],
@@ -112,7 +128,7 @@ export const nl: Local = {
     said: "De Yeh Ek Soch Foundation op LinkedIn, na drie maanden met twee AI Changemakers. Een van hen was ik.",
     faqs: [
       ["Ben je nu beschikbaar als freelancer?", "Ja. Ik neem nu freelance- en contractwerk aan, met teams over de hele wereld. Ik sta ook open voor een vaste baan op afstand."],
-      ["Waarom zou ik jou inhuren?", "Binnen 2–3 dagen zie je iets dat werkt met je eigen gegevens. Ik werkte aan een platform dat meer dan 10.000 documenten per week verwerkt, en je kunt mijn code lezen en mijn demo’s bekijken voordat we elkaar spreken."],
+      ["Waarom zou ik jou inhuren?", "Binnen 2–3 dagen zie je iets dat werkt met je eigen gegevens. Mijn kennisassistent vermeldt bij elk antwoord de bron."],
       ["Freelancer of bureau?", "Kies mij als één persoon het werk aankan: een voice agent, een automatisering, een RAG-systeem of de eerste versie van een product. Je praat met degene die de code schrijft. Zijn er veel mensen tegelijk nodig, dan past een bureau beter."],
       ["Werk je met LiveKit, Vapi en Retell AI?", "Ja. Met LiveKit bouwde ik <a href='/projects/vani/'>Vani</a>, en de code staat op GitHub. Ik neem ook projecten aan met Vapi, Retell AI, Twilio en ElevenLabs. Neem gewoon het platform mee dat je al gebruikt."],
       ["Ben je ook in te huren als n8n-freelancer?", "Ja. Ik neem projecten met n8n en Make aan, en schrijf Python als een workflow meer nodig heeft. Vertel me welke taak het vaakst terugkomt, dan beginnen we daar."],
@@ -155,10 +171,10 @@ export const nl: Local = {
     h1: "AI-automatisering voor het MKB",
     lede: "Ik bouw workflows die documenten lezen, antwoorden vinden en terugkerend werk overnemen. Iemand uit je team controleert de resultaten die onzeker zijn.",
     cards: [
-      ["Documenten uitlezen", "Van gescande, rommelige papieren naar schone gegevens. Meer dan 95% nauwkeurig op zorgdata."],
+      ["Documenten uitlezen", "Van gescande, rommelige papieren naar schone gegevens."],
       ["Workflows met n8n en Make", "Gegevens gaan vanzelf van de ene tool naar de andere, en jij keurt goed wat belangrijk is."],
       ["Antwoorden uit je documenten", "Een RAG-assistent die bij elk antwoord de bron laat zien."],
-      ["Teksten in meerdere talen", "Ik werkte aan een vertaalplatform met meer dan 10.000 documenten per week."],
+      ["Teksten in meerdere talen", "Bij Tech Bharat AI werkte ik aan een vertaalplatform dat minstens tien overheidsdiensten in Andhra Pradesh gebruikten."],
     ],
     faqs: [
       ["Welk werk kan AI overnemen in een klein bedrijf?", "Werk dat zich herhaalt en makkelijk te controleren is: facturen en formulieren uitlezen, e-mail sorteren, vragen beantwoorden uit je documenten en gegevens tussen tools overzetten. Begin met de taak die de meeste tijd kost."],
