@@ -8,7 +8,7 @@ export const site = {
   name: "Anuj Patel",
   handle: "byanujpatel",
   role: "AI Engineer & Developer Advocate",
-  availability: "Open to remote roles and consulting worldwide",
+  availability: "Open to contract work, consulting and remote roles worldwide",
   intro:
     "I’m Anuj Patel, an AI engineer and developer advocate. I build voice agents, AI agents and RAG systems. You get a working prototype in 2–3 days, then I take it to production.",
   // Who he is in one sentence, for search and AI tools. Use the same sentence on every profile.
