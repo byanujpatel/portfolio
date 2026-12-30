@@ -32,18 +32,22 @@ addEventListener("keydown", (e) => {
   }
 });
 
-// Languages. Picking one is remembered, and vercel.json stops choosing for that person.
+// Languages. Remember the explicit choice and offer only equivalent translations.
 const remember = (lang: string) => (document.cookie = `lang=${lang}; path=/; max-age=31536000; samesite=lax`);
-document.querySelectorAll<HTMLElement>("[data-lang]").forEach((a) => a.addEventListener("click", () => remember(a.dataset.lang!)));
+document.querySelectorAll<HTMLAnchorElement>("[data-lang]").forEach((a) => {
+  if (Object.keys(says.offers).length) a.href = a.pathname + location.search + location.hash;
+  a.addEventListener("click", () => remember(a.dataset.lang!));
+});
 // Someone whose browser is set to another of our languages gets one quiet line at the bottom.
-const theirs = (navigator.languages ?? [navigator.language]).map((l) => l.slice(0, 2).toLowerCase()).find((l) => l === says.lang || l in says.offers);
-if (theirs && theirs !== says.lang && !/(^|; )lang=/.test(document.cookie)) {
+const saved = document.cookie.match(/(?:^|; )lang=([a-z]{2})(?:;|$)/)?.[1];
+const theirs = saved && (saved === says.lang || Object.hasOwn(says.offers, saved)) ? saved : (navigator.languages ?? [navigator.language]).map((l) => l.slice(0, 2).toLowerCase()).find((l) => l === says.lang || l in says.offers);
+if (theirs && theirs !== says.lang && Object.hasOwn(says.offers, theirs)) {
   const offer = says.offers[theirs];
   const bar = document.createElement("aside");
   bar.className = "offer";
   bar.lang = offer.html;
   const go = document.createElement("a");
-  go.href = offer.href;
+  go.href = offer.href + location.search + location.hash;
   go.textContent = offer.text;
   go.onclick = () => remember(theirs);
   const shut = document.createElement("button");

@@ -2,7 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import Icon from "../../components/Icon.astro";
 import { notes, month } from "../../data/notes";
-import { guides, go } from "../../data/site";
+import { guides, socials } from "../../data/site";
 import { collection } from "../../data/portfolio";
 const path = "/guides/";
 const schema = collection("Writing", path, [...guides.map((g) => [g.title, path + g.slug + "/"]), ...notes.map((n) => [n.title, path + "#" + n.id])]);
@@ -40,9 +40,9 @@ const outside = (url: string) => (url.startsWith("http") ? out : {});
   <section class="sec w two">
     <h2>Follow along</h2>
     <div class="cards">
-      <div><h3><a class="t" href={go("substack")} {...out}>Beyond the Demo on Substack</a></h3><p>Voice agents, RAG and agents: the code, the numbers and what broke.</p></div>
-      <div><h3><a class="t" href={go("youtube")} {...out}>YouTube</a></h3><p>Demos and walkthroughs of what I build.</p></div>
-      <div><h3><a class="t" href={go("medium")} {...out}>Medium</a></h3><p>Plain-English guides, like how RAG gives AI knowledge about your company.</p></div>
+      <div><h3><a class="t" href={socials.find((s) => s.key === "substack")!.href} {...out}>Beyond the Demo on Substack</a></h3><p>Voice agents, RAG and agents: the code, the numbers and what broke.</p></div>
+      <div><h3><a class="t" href={socials.find((s) => s.key === "youtube")!.href} {...out}>YouTube</a></h3><p>Demos and walkthroughs of what I build.</p></div>
+      <div><h3><a class="t" href={socials.find((s) => s.key === "medium")!.href} {...out}>Medium</a></h3><p>Plain-English guides, like how RAG gives AI knowledge about your company.</p></div>
     </div>
   </section>
 </Base>

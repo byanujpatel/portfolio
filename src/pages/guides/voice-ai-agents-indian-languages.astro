@@ -4,7 +4,7 @@
 // "sarvam ai text to speech", "sarvam ai livekit".
 import { Code } from "astro:components";
 import GuideLayout, { type Faq } from "../../components/GuideLayout.astro";
-import { go } from "../../data/site";
+import { findProject } from "../../data/projects";
 
 const vaniModels = String.raw`stt=sarvam.STT(language="unknown", model="saaras:v3", mode="transcribe", flush_signal=True),
 llm=sarvam.LLM(model="sarvam-105b"),
@@ -137,5 +137,5 @@ const ext = { target: "_blank", rel: "noopener" };
   <p>If you’d rather not assemble the stack, Sarvam also offers a managed Voice Agents platform with telephony, testing and analytics included. Its docs list pricing from ₹3 per minute. Building your own pipeline on LiveKit gives you control over each part, which matters when latency, cost or a specific behaviour is the point.</p>
 
   <h2>Try it</h2>
-  <p>Watch the <a href="/projects/vani/#demo" data-play="vani">Vani demo</a> or <a href={go("vani-code")} {...ext}>read the code on GitHub</a>. If you’re building a voice agent for Indian languages, <a href="/voice-ai-agents/">here’s how I can help</a>.</p>
+  <p>Watch the <a href="/projects/vani/#demo" data-play="vani">Vani demo</a> or <a href={findProject("vani").code} {...ext}>read the code on GitHub</a>. If you’re building a voice agent for Indian languages, <a href="/voice-ai-agents/">here’s how I can help</a>.</p>
 </GuideLayout>

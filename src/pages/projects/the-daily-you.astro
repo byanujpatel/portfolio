@@ -1,4 +1,5 @@
 ---
+import ProjectNext from "../../components/ProjectNext.astro";
 import Base from "../../layouts/Base.astro";
 import Icon from "../../components/Icon.astro";
 import Shot from "../../components/Shot.astro";
@@ -31,6 +32,7 @@ const schema = {
       <Shot slug={d.slug} picture={d.picture} demo={d.demo} />
     </div>
     <div class="w">
+      <ProjectNext slug={d.slug} />
       <section class="board flow" id="how"><h2>How it works</h2><ol class="steps">{d.steps.map((s) => <li set:html={rich(s)} />)}</ol></section>
     </div>
     <section class="sec w two">

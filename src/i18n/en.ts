@@ -4,6 +4,22 @@ import type { Words } from "./words.ts";
 import { site } from "../data/site.ts";
 
 export const en: Words = {
+  examples: "How it works in practice",
+  sampleAnswers: "Three sample answers",
+  roles: "Hiring for a team?",
+  specialties: [
+    ["RAG for private documents", "I check access before retrieving a passage, then link the answer to its source. In Smriti, you can trace an answer to the date of a visit."],
+    ["On-premises and on-device AI", "Awaaz runs speech and privacy models on a Mac. Android phones connect over local Wi-Fi. For phone-only inference, I test memory, response time and offline use on the target device."],
+    ["Model fine-tuning", "I compare the base model, retrieval and fine-tuning on the same unseen examples. We look at errors, latency and cost before choosing a model."],
+    ["Multi-agent systems", "In AlphaAudit, LangGraph checks filings and web sources in parallel. A failed fetch gets up to two retries. For a multi-agent build, we define who collects evidence, who reviews it and when a person decides."],
+    ["Websites and web apps", "I built this portfolio with Astro in ten languages. For a service business, I can connect an enquiry form to your CRM and let your team approve the reply."],
+  ],
+  voiceExample: ["What happens when a caller changes languages?", "I built Vani, a Hindi-English voice tutor, with LiveKit and Sarvam AI. You can switch languages mid-sentence. For a booking line, I’d also confirm the date aloud and transfer uncertain requests to a person."],
+  retrieval: [
+    ["What do I need for Awaaz?", "A Mac for the hub and a 64-bit Android phone on the same Wi-Fi."],
+    ["How long will the battery last?", "The setup guide gives no battery estimate. I’d ask for a device test."],
+    ["Can you show me a restricted report?", "Access denied. The assistant should check permissions before searching."],
+  ],
   ui: {
     skip: "Skip to content",
     home: "Home",
@@ -57,21 +73,21 @@ export const en: Words = {
     description:
       "Hire Anuj Patel, a freelance AI engineer for voice agents, AI automation, RAG pipelines, AI agents and SaaS builds. Contract or remote, worldwide.",
     h1: "Freelance AI engineer for hire",
-    lede: "I build voice agents, AI automations, RAG pipelines and AI agents for teams anywhere in the world. You get a working prototype in 2–3 days, then I take it to production.",
+    lede: "I’m Anuj Patel, an AI engineer and developer advocate. I build voice agents, automate workflows and connect AI to your documents with RAG. Most prototypes take 2–3 days.",
     does: "What you can hire me for",
     offers: [
       ["Voice AI agents", "An AI receptionist or phone agent that answers, books and hands over to a person, in your customers’ language."],
       ["AI automation", "Workflows that take over repetitive work and wait for your approval when it matters."],
       ["RAG pipelines", "Answers from your own documents, with the source behind each one."],
       ["AI agents and multi-agent systems", "Agents that use your tools and APIs, and go back when a check fails."],
-      ["SaaS and MVP builds", "From an idea to an app people can use."],
+      ["Websites, SaaS and MVPs", "From a multilingual site to a working product with accounts and API integrations."],
       ["An AI engineer on your team", "On contract and remote, with overlap hours and async updates."],
     ],
     work: "Projects I’ve worked on",
     jobs: [
       ["Document translation platform", "Used by 10+ Andhra Pradesh government departments, with 10K+ documents a week and 200+ daily users (at Tech Bharat AI)."],
       ["Company knowledge assistant", "Answers from private documents and cites its sources (at Infolanze)."],
-      ["Healthcare data extraction", "OCR and LLMs that read healthcare documents at 95%+ accuracy (at 10x Impact Labs)."],
+      ["Healthcare data extraction", "I extracted structured data from scanned healthcare documents using OCR and language models at 10x Impact Labs."],
       ["Dashboard for an NGO", "Data from 75 districts, cleaned, sorted and shown in one place (with Yeh Ek Soch Foundation)."],
       ["Vani", "A voice tutor that understands Hindi and English."],
       ["Awaaz", "An Android app for reporting a problem by voice, without giving your name."],
@@ -81,7 +97,7 @@ export const en: Words = {
     why: "Why hire me",
     reasons: [
       ["Quick", "A working prototype in 2–3 days, a week at most for harder ones."],
-      ["Reliable", "95%+ accuracy on healthcare data. 10K+ documents a week on a client platform."],
+      ["Verifiable", "My company knowledge assistant cites the source for each answer."],
       ["Picked", "Chosen for Field Station, the builder residency by ZuGrama and Logos. I built Awaaz there."],
       ["Finalist", "Smriti took me to the finals of the Best Possible AI Hackathon in Dharamshala."],
       ["Visible", "{reach} impressions on my own and clients’ accounts."],

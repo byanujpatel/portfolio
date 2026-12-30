@@ -38,7 +38,7 @@ const nav =
 const says = {
   lang,
   ...Object.fromEntries((["copy", "copied", "noCopy", "reading", "askFailed"] as const).map((key) => [key, ui[key]])),
-  offers: Object.fromEntries(versions.filter((v) => v.lang !== lang).map((v) => [v.lang, { text: words[v.lang].ui.offer, close: words[v.lang].ui.close, html: v.html, href: v.href }])),
+  offers: Object.fromEntries((page ? versions : []).filter((v) => v.lang !== lang).map((v) => [v.lang, { text: words[v.lang].ui.offer, close: words[v.lang].ui.close, html: v.html, href: v.href }])),
 };
 const canonical = new URL(path, site.url).href;
 const lost = path === "/404/"; // page not found: stays out of search and borrows the home share picture
@@ -58,7 +58,7 @@ const person = {
   image: site.url + site.photo,
   jobTitle: site.role,
   sameAs: socials.map((s) => s.href),
-  hasOccupation: { "@type": "Occupation", name: "Freelance AI engineer", skills: "Voice AI agents, AI automation, RAG pipelines, AI agents, multi-agent systems, SaaS and MVP development" },
+  hasOccupation: { "@type": "Occupation", name: "Freelance AI engineer", skills: "Voice AI agents, AI automation, RAG pipelines, AI agents, multi-agent systems, websites, SaaS and MVP development" },
   knowsAbout: ["AI engineering", "Voice AI", "AI agents", "Multi-agent systems", "Retrieval augmented generation", "AI automation", "AI app development", "LiveKit", "LangGraph", "Developer relations"],
   award: "Finalist, Best Possible AI Hackathon, August 2026",
   alumniOf: { "@type": "CollegeOrUniversity", name: "University of Göttingen" },
@@ -136,10 +136,10 @@ const graph = {
         <button type="button" class="btn ghost menu" aria-label={ui.menu} aria-expanded="false" aria-controls="nav"><span>{ui.menu}</span><Icon name="x" /></button>
         <nav class="nav" id="nav" aria-label={ui.menu}>
           {nav.map(([label, href]) => <a href={href} aria-current={!href.includes("#") && path.startsWith(href) ? "page" : undefined}>{label}</a>)}
-          <a class="git" href={go("github")} target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="git" href={socials.find((s) => s.key === "github")!.href} target="_blank" rel="noopener">GitHub ↗</a>
           <details class="langs">
             <summary aria-label={`${ui.language}: ${about[lang].name}`}><Icon name="globe" /><span class="short">{lang.toUpperCase()}</span><span class="full">{about[lang].name}</span></summary>
-            <ul>{versions.map((v) => <li><a href={v.href} lang={v.html} hreflang={v.lang} data-lang={v.lang} aria-current={v.lang === lang ? "true" : undefined}>{v.name}</a></li>)}</ul>
+            <ul>{versions.map((v) => <li><a href={v.href} lang={v.html} hreflang={v.lang} data-lang={v.lang} aria-current={v.lang === lang ? "true" : undefined}>{v.name}{!page && " · " + words[v.lang].ui.home}</a></li>)}</ul>
           </details>
         </nav>
         <a class="btn dark call" href={go("call")} target="_blank" rel="noopener">{ui.call}</a>

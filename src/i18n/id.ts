@@ -2,6 +2,22 @@ import type { Local } from "./words.ts";
 
 export const id: Local = {
   nav: ["Freelance", "Resepsionis AI", "Otomatisasi", "AI agent"],
+  examples: "Contoh penerapan",
+  sampleAnswers: "Tiga contoh jawaban",
+  roles: "Untuk tim Anda",
+  specialties: [
+    ["RAG untuk dokumen internal", "Saya memeriksa hak akses sebelum pencarian dan menautkan jawaban ke sumbernya. Di Smriti, Anda bisa melihat tanggal kunjungan ke dokter."],
+    ["AI di server lokal atau perangkat", "Model Awaaz berjalan di Mac yang terhubung ke ponsel Android lewat Wi-Fi. Untuk menjalankan model di ponsel saja, saya menguji penggunaan memori dan waktu respons tanpa internet."],
+    ["Fine-tuning model", "Saya membandingkan model dasar, RAG, dan hasil fine-tuning dengan contoh uji yang sama di luar data pelatihan. Kami menilai kesalahan, waktu respons, dan biaya."],
+    ["Sistem multiagen", "AlphaAudit memakai LangGraph untuk memeriksa beberapa sumber sekaligus dan mencoba lagi hingga dua kali jika gagal. Untuk beberapa agen, saya memisahkan riset, pemeriksaan, dan persetujuan manusia."],
+    ["Situs dan aplikasi web", "Saya membuat portofolio dalam sepuluh bahasa ini dengan Astro. Saya bisa menghubungkan formulir ke CRM agar tim Anda dapat menyetujui balasan sebelum dikirim."],
+  ],
+  voiceExample: ["Apa yang Anda dapatkan dari prototipe agen telepon?", "Kirim satu contoh alur kerja tanpa data pribadi. Tim Anda bisa menguji cara agen menerima pesanan, mengulang detail, dan mengalihkan panggilan ke staf. Vani adalah tutor suara Hindi dan Inggris buatan saya dengan LiveKit dan Sarvam AI."],
+  retrieval: [
+    ["Apa yang diperlukan untuk memakai Awaaz?", "Mac sebagai server dan ponsel Android 64-bit di jaringan Wi-Fi yang sama."],
+    ["Berapa lama daya tahan baterainya?", "Panduan tidak menyebutkannya. Perlu pengujian pada perangkat."],
+    ["Bisakah saya membuka laporan tanpa izin?", "Akses ditolak. Izin diperiksa sebelum pencarian."],
+  ],
   ui: {
     skip: "Langsung ke isi",
     home: "Beranda",
@@ -52,8 +68,8 @@ export const id: Local = {
   home: {
     title: "Anuj Patel | Freelance AI Engineer, Voice AI dan n8n",
     description: "Anuj Patel adalah freelance AI engineer. Ia membuat resepsionis AI, otomatisasi, sistem RAG, dan AI agent. Prototipe yang berfungsi dalam 2–3 hari.",
-    h1: "Saya membuat aplikasi AI untuk kehidupan sehari-hari.",
-    intro: "Saya Anuj Patel, AI engineer. Saya membuat voice agent, AI agent, dan sistem RAG. Dalam 2–3 hari Anda mendapat prototipe yang berfungsi, lalu saya bawa ke produksi.",
+    h1: "Saya membuat agen suara dan mengotomatiskan pekerjaan.",
+    intro: "Saya Anuj Patel, AI engineer dan Developer Advocate. Saya membuat asisten telepon dan sistem RAG yang menjawab pertanyaan berdasarkan dokumen Anda.",
     parts: ["Menangkap suara Anda", "Mengirim audio", "Tahu kapan Anda selesai", "Mengubah suara jadi teks", "Menyusun jawaban", "Mengucapkannya"],
     micro: "Mikrofon",
     cap: "Vani, tutor suara saya, bagian demi bagian.",
@@ -61,14 +77,14 @@ export const id: Local = {
     services: "Yang bisa saya bantu",
     line: "Freelance atau kontrak, remote, dengan tim di seluruh dunia.",
     client: "Proyek klien",
-    clientHtml: "Platform penerjemah dokumen yang dipakai <b>lebih dari 10 departemen pemerintah Andhra Pradesh</b>, dengan <b>lebih dari 10.000 dokumen per minggu</b> dan <b>lebih dari 200 pengguna per hari</b>.",
+    clientHtml: "Di Tech Bharat AI, saya ikut mengembangkan platform penerjemahan yang digunakan oleh <b>setidaknya sepuluh departemen pemerintah Andhra Pradesh</b>.",
     clientNote: "Proyek di Tech Bharat AI. Kodenya tetap privat.",
     daily: "Aplikasi untuk sehari-hari",
     jobs: ["Berlatih bicara bahasa Inggris", "Mengetahui isi makanan", "Menghemat biaya obat", "Mengingat pesan dokter", "Mencari kerja di dekat rumah", "Melaporkan masalah"],
     why: "Kenapa saya",
     reasons: [
       ["Cepat", "Prototipe yang berfungsi dalam 2–3 hari."],
-      ["Andal", "Akurasi lebih dari 95% pada data kesehatan."],
+      ["Bisa diperiksa", "Asisten dokumen buatan saya menyertakan sumber untuk setiap jawaban."],
       ["Terlihat", "Lebih dari {reach} tayangan di akun saya dan akun klien."],
     ],
     end: ["Apa yang ingin Anda buat?", "Jadwalkan 15 menit, gratis. Setelah itu Anda tahu apakah saya bisa membantu."],
@@ -92,7 +108,7 @@ export const id: Local = {
     jobs: [
       ["Platform penerjemah dokumen", "Dipakai lebih dari 10 departemen pemerintah Andhra Pradesh, dengan lebih dari 10.000 dokumen per minggu dan lebih dari 200 pengguna per hari (di Tech Bharat AI)."],
       ["Asisten pengetahuan perusahaan", "Menjawab dari dokumen internal dan menyebut sumbernya (di Infolanze)."],
-      ["Ekstraksi data kesehatan", "OCR dan LLM yang membaca dokumen kesehatan dengan akurasi lebih dari 95% (di 10x Impact Labs)."],
+      ["Ekstraksi data kesehatan", "Di 10x Impact Labs, saya mengekstrak data dokumen kesehatan dengan OCR dan model bahasa."],
       ["Dasbor untuk LSM", "Data dari 75 distrik, dibersihkan, dirapikan, dan disatukan di satu tempat (bersama Yeh Ek Soch Foundation)."],
       ["Vani", "Tutor suara untuk berlatih bahasa Inggris. Juga mengerti bahasa Hindi."],
       ["Awaaz", "Aplikasi Android untuk melaporkan masalah dengan suara, tanpa menyebut nama."],
@@ -102,7 +118,7 @@ export const id: Local = {
     why: "Kenapa memilih saya",
     reasons: [
       ["Cepat", "Prototipe yang berfungsi dalam 2–3 hari, paling lama seminggu untuk yang sulit."],
-      ["Andal", "Akurasi lebih dari 95% pada data kesehatan. Lebih dari 10.000 dokumen per minggu di platform klien."],
+      ["Bisa diperiksa", "Asisten dokumen buatan saya menyertakan sumber untuk setiap jawaban."],
       ["Terpilih", "Dipilih untuk Field Station, residensi ZuGrama dan Logos. Di sana saya membuat Awaaz."],
       ["Finalis", "Masuk final Best Possible AI Hackathon di Dharamshala dengan Smriti."],
       ["Terlihat", "Lebih dari {reach} tayangan di akun saya dan akun klien."],
@@ -112,7 +128,7 @@ export const id: Local = {
     said: "Yeh Ek Soch Foundation di LinkedIn, setelah tiga bulan bersama dua AI Changemaker. Saya salah satunya.",
     faqs: [
       ["Apakah Anda tersedia untuk kerja freelance sekarang?", "Ya. Saya menerima proyek freelance dan kontrak sekarang, dari tim di seluruh dunia. Saya juga terbuka untuk pekerjaan remote penuh waktu."],
-      ["Kenapa harus memilih Anda?", "Dalam 2–3 hari Anda melihat sesuatu yang berjalan dengan data Anda sendiri. Saya pernah mengerjakan platform yang memproses lebih dari 10.000 dokumen per minggu, dan Anda bisa membaca kode serta menonton demo saya sebelum kita bicara."],
+      ["Kenapa harus memilih Anda?", "Dalam 2–3 hari Anda melihat sesuatu yang berjalan dengan data Anda sendiri. Asisten dokumen buatan saya menyertakan sumber untuk setiap jawaban."],
       ["Freelancer atau agensi?", "Pilih saya kalau satu orang bisa menangani pekerjaannya: voice agent, otomatisasi, sistem RAG, atau versi pertama sebuah produk. Anda bicara langsung dengan yang menulis kodenya. Kalau butuh banyak orang sekaligus, agensi lebih cocok."],
       ["Bisakah Anda memakai LiveKit, Vapi, dan Retell AI?", "Bisa. Saya membuat <a href='/projects/vani/'>Vani</a> dengan LiveKit, dan kodenya ada di GitHub. Saya juga menerima proyek dengan Vapi, Retell AI, Twilio, dan ElevenLabs. Pakai saja platform yang sudah Anda punya."],
       ["Apakah Anda menyediakan jasa n8n?", "Ya. Saya menerima pembuatan workflow n8n dan Make, dan menulis Python kalau workflow butuh lebih dari itu. Ceritakan tugas yang paling sering berulang, kita mulai dari sana."],
@@ -155,10 +171,10 @@ export const id: Local = {
     h1: "Jasa otomatisasi AI untuk bisnis dan UMKM",
     lede: "Saya membuat workflow yang membaca dokumen, mencari jawaban, dan mengambil alih pekerjaan berulang. Anggota tim Anda memeriksa hasil yang belum pasti.",
     cards: [
-      ["Membaca dokumen", "Dari berkas pindaian yang berantakan menjadi data rapi. Akurasi lebih dari 95% pada data kesehatan."],
+      ["Membaca dokumen", "Dari berkas pindaian yang berantakan menjadi data rapi."],
       ["Workflow n8n dan Make", "Data berpindah sendiri dari satu alat ke alat lain, dan Anda menyetujui yang penting."],
       ["Jawaban dari dokumen Anda", "Asisten RAG yang menunjukkan sumber setiap jawaban."],
-      ["Teks dalam banyak bahasa", "Saya pernah mengerjakan platform terjemahan dengan lebih dari 10.000 dokumen per minggu."],
+      ["Teks dalam banyak bahasa", "Di Tech Bharat AI, saya ikut mengembangkan platform penerjemahan yang digunakan oleh setidaknya sepuluh departemen pemerintah Andhra Pradesh."],
     ],
     faqs: [
       ["Pekerjaan apa yang bisa diambil alih AI di UMKM?", "Pekerjaan yang berulang dan mudah diperiksa: membaca faktur dan formulir, menyortir email, menjawab dari dokumen Anda, dan memindahkan data antar alat. Mulailah dari tugas yang paling memakan waktu."],

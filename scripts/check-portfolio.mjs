@@ -16,6 +16,7 @@ const titles = new Set(),
   images = new Set(),
   ids = new Map(),
   links = new Map(),
+  outgoing = new Map(),
   versions = new Map();
 function walk(node, cb) {
   if (node.tagName) cb(node, Object.fromEntries(node.attrs.map(({ name, value }) => [name, value])));
@@ -26,6 +27,7 @@ for (const page of pages) {
   const path = new URL(page).pathname;
   const names = new Set();
   ids.set(path, names);
+  outgoing.set(path, new Set());
   const alternates = {};
   let lang,
     canonical,
@@ -35,7 +37,11 @@ for (const page of pages) {
     title,
     description;
   walk(parse(read(path + "index.html")), (el, a) => {
-    if (a.id) names.add(a.id);
+    if (a.id) {
+      assert(!names.has(a.id), path + " repeats #" + a.id);
+      names.add(a.id);
+    }
+    if (el.tagName === "a" && a.href) outgoing.get(path).add(a.href);
     if (el.tagName === "h1") main++;
     if (el.tagName === "title") title = el.childNodes[0].value;
     if (a.name === "description") description = a.content;
@@ -86,10 +92,37 @@ for (const [page, { lang, alternates }] of versions) {
   assert.equal(alternates["x-default"], alternates.en, page);
   for (const href of Object.values(alternates)) assert.deepEqual(versions.get(href)?.alternates, alternates, `${page} and ${href} don’t agree on their languages`);
 }
-// vercel.json sends a visitor from / to their language. Each one needs a home page.
+// Never redirect the English default based on a guessed language.
 const { redirects } = JSON.parse(readFileSync("vercel.json", "utf8"));
-const homes = redirects.filter((r) => r.source === "/").map((r) => base + r.destination);
-assert.deepEqual(new Set([base + "/", ...homes]), new Set(Object.values(versions.get(base + "/").alternates)), "vercel.json and the pages list different languages");
+assert(!redirects.some((r) => r.source === "/"), "Visitors choose a language at /");
+function needs(path, href) {
+  assert(outgoing.get(path)?.has(href), path + " should link to " + href);
+}
+const translated = (english, lang) => new URL(versions.get(base + english).alternates[lang]).pathname;
+for (const lang of Object.keys(versions.get(base + "/").alternates).filter((l) => l !== "x-default")) {
+  const hire = translated("/freelance-ai-engineer/", lang);
+  const automation = translated("/ai-automation/", lang);
+  const apps = translated("/ai-mvp-development/", lang);
+  const voice = translated("/voice-ai-agents/", lang);
+  for (const id of ["rag", "private-ai", "fine-tuning"]) needs(hire, automation + "#" + id);
+  for (const id of ["agents", "websites"]) needs(hire, apps + "#" + id);
+  for (const slug of ["founding-ai-engineer", "forward-deployed-engineer", "developer-advocate"]) needs(hire, "/roles/" + slug + "/");
+  for (const path of [hire, automation, apps, voice, translated("/", lang)]) {
+    const html = read(path + "index.html");
+    assert(!/95[\s\u00a0]*%/.test(html.replace(/<style[^>]*>[\s\S]*?<\/style>/g, "")), path + " contains an unsupported accuracy claim");
+    if (![voice, apps].includes(path)) assert(html.includes("Tech Bharat AI"), path + " needs employment attribution");
+  }
+  needs(automation, "/projects/smriti/");
+  needs(automation, "/projects/awaaz/#android");
+  needs(voice, "/projects/vani/");
+  needs(voice, "https://github.com/byanujpatel/Sarvam-AI/tree/main/VANI-Project");
+  needs(apps, "/projects/alphaaudit/");
+}
+for (const path of outgoing.keys()) if (/^\/projects\/[^/]+\/$/.test(path)) needs(path, "/freelance-ai-engineer/");
+needs("/projects/vani/", "/voice-ai-agents/");
+needs("/projects/vani/", "/guides/voice-ai-agents-indian-languages/");
+needs("/projects/smriti/", "/ai-automation/#rag");
+needs("/projects/alphaaudit/", "/ai-mvp-development/#agents");
 const errors = [];
 for (const [dest, from] of links) {
   const [path, id] = dest.split("#");

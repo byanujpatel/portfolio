@@ -30,7 +30,7 @@ const roles = [[hire.name, pagePath(lang, "hire")], ...(lang === "en" ? applicat
       <ul>{roles.map(([label, href]) => <li><a href={href}>{label}</a></li>)}</ul>
     </nav>
     <div class="far">
-      <nav aria-label={ui.social}><ul>{socials.map((s) => <li><a href={go(s.key)} {...out}>{s.label}</a></li>)}</ul></nav>
+      <nav aria-label={ui.social}><ul>{socials.map((s) => <li><a href={s.href} rel="me noopener" target="_blank">{s.label}</a></li>)}</ul></nav>
       <nav aria-label={ui.more}>
         <ul>
           <li><a href="/my-story/" {...english}>{ui.story}{note}</a></li>
@@ -46,7 +46,7 @@ const roles = [[hire.name, pagePath(lang, "hire")], ...(lang === "en" ? applicat
         </ul>
       </nav>
       <nav aria-label={ui.language}>
-        <ul>{langs.map((l) => <li><a href={pagePath(l, page ?? "home")} lang={about[l].html} hreflang={l} data-lang={l} aria-current={l === lang ? "true" : undefined}>{about[l].name}</a></li>)}</ul>
+        <ul>{langs.map((l) => <li><a href={pagePath(l, page ?? "home")} lang={about[l].html} hreflang={l} data-lang={l} aria-current={l === lang ? "true" : undefined}>{about[l].name}{!page && " · " + words[l].ui.home}</a></li>)}</ul>
       </nav>
     </div>
   </div>

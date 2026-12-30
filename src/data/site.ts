@@ -10,10 +10,10 @@ export const site = {
   role: "AI Engineer & Developer Advocate",
   availability: "Open to freelance, contract and remote work worldwide",
   intro:
-    "I’m Anuj Patel, an AI engineer and developer advocate. I build voice agents, AI agents and RAG systems. You get a working prototype in 2–3 days, then I take it to production.",
+    "I’m Anuj Patel, an AI engineer and developer advocate. I build Hindi-English voice agents with LiveKit and Sarvam AI, automate repetitive work and help teams find answers in their own documents.",
   // Who he is in one sentence, for search and AI tools. Use the same sentence on every profile.
   about:
-    "Anuj Patel is a self-taught AI engineer and developer advocate who builds real-world AI apps anyone can use in daily life.",
+    "Anuj Patel is an AI engineer and developer advocate who builds voice agents, automates workflows and creates RAG systems that cite their sources.",
   // Several people share his name. This tells Google and AI tools which one he is.
   which: "The AI engineer and developer advocate known online as @byanujpatel.",
   photo: "/shots/awaaz-talk.webp", // the picture of him that Google can use
@@ -23,7 +23,7 @@ export const site = {
   repos: "https://github.com/byanujpatel?tab=repositories",
   title: "Anuj Patel | Freelance AI Engineer: Voice AI & Automation",
   description:
-    "Anuj Patel is a freelance AI engineer. He builds voice agents, AI automation, RAG pipelines and AI apps for daily life. Watch the demos and read the code.",
+    "Anuj Patel is a freelance AI engineer and developer advocate. Explore Hindi-English voice agents, AI automation and RAG systems with demos and code.",
 } as const;
 
 export const socials = [
@@ -38,12 +38,12 @@ export const socials = [
 // Client work. Numbers can be shared. How it works, the code and screenshots can't.
 export const client = {
   name: "Document translation platform",
-  html: "A document translation platform used by <b>10+ Andhra Pradesh government departments</b>, with <b>10K+ documents a week</b> and <b>200+ daily users</b>.",
+  html: "At Tech Bharat AI, I worked on a document translation platform used by <b>10+ Andhra Pradesh government departments</b>, with <b>10K+ documents a week</b> and <b>200+ daily users</b>.",
   text: "A document translation platform used by 10+ Andhra Pradesh government departments (at Tech Bharat AI), with 10K+ documents a week and 200+ daily users.",
   note: "Client project. The code stays private.",
 } as const;
 
-// Company names appear in this list and in the folded answers below. The rest of the pages just say "a startup".
+// Company names appear in this list and in the folded answers below. Attribute the translation platform to Tech Bharat AI wherever it appears.
 // `short` is for the home and role pages. /my-story/ shows `text` and `how` as well.
 export const experience = [
   {
@@ -70,7 +70,7 @@ export const experience = [
   {
     company: "10x Impact Labs",
     short: "Healthcare data extraction",
-    text: "Healthcare data extraction with OCR and LLMs, 95%+ accuracy",
+    text: "Healthcare data extraction with OCR and LLMs",
     how: "Full time",
     when: "2025",
   },
@@ -158,15 +158,15 @@ export const roles = ["Founding AI Engineer", "Forward-Deployed Engineer", "Deve
 export const faqs = [
   {
     q: "Who is Anuj Patel?",
-    a: "Anuj Patel is a self-taught AI engineer and developer advocate. He builds real-world AI apps anyone can use in daily life, like Vani, Awaaz and Smriti. He freelances for teams anywhere and makes content about what he builds. Online he is @byanujpatel.",
+    a: "Anuj Patel is a self-taught AI engineer and developer advocate. He builds voice agents like Vani, automates workflows and creates RAG systems. He freelances for teams anywhere and makes content about what he builds. Online he is @byanujpatel.",
   },
   {
     q: "What does Anuj build?",
-    a: "Voice agents, AI agents and RAG systems, turned into apps people can use. Vani is a voice tutor for Hindi and English. HealthLabel rates a food label. Jan Aushadhi Sugam finds cheaper versions of a medicine. Each one has its code on GitHub.",
+    a: "Voice agents, AI automation and RAG systems that cite their sources. Vani is a voice tutor for Hindi and English. HealthLabel rates a food label. Jan Aushadhi Sugam finds cheaper versions of a medicine. Each one has its code on GitHub.",
   },
   {
     q: "What has Anuj shipped to production?",
-    a: "A document translation platform used by 10+ Andhra Pradesh government departments (at Tech Bharat AI), with 200+ daily users and 10K+ documents a week. Also a company knowledge assistant that cites its sources, and healthcare data extraction with OCR and LLMs at 95%+ accuracy.",
+    a: "A document translation platform used by 10+ Andhra Pradesh government departments (at Tech Bharat AI), with 200+ daily users and 10K+ documents a week. Also a company knowledge assistant that cites its sources, and healthcare data extraction with OCR and LLMs at 10x Impact Labs.",
   },
   {
     q: "How did Anuj get into AI?",
@@ -178,7 +178,7 @@ export const faqs = [
   },
   {
     q: "Is Anuj available for freelance work or a job?",
-    a: "Yes, to both. He freelances and takes contract work: voice agents, AI automation, RAG pipelines, AI agents and SaaS builds. He is also looking for a remote role as a Founding AI Engineer, Forward-Deployed Engineer or Developer Advocate. He works with teams anywhere, with overlap hours and async updates.",
+    a: "Yes, to both. He freelances and takes contract work: voice agents, AI automation, RAG pipelines, AI agents, websites, on-premises deployments, on-device inference and fine-tuning. He is also looking for a remote role as a Founding AI Engineer, Forward-Deployed Engineer or Developer Advocate. He works with teams anywhere, with overlap hours and async updates.",
   },
   {
     q: "How fast can Anuj build an AI app?",
@@ -204,7 +204,7 @@ export const journey = [
 export const now = {
   updated: "2026-12-30",
   items: [
-    "Building AI apps for daily life, and posting about them on LinkedIn and X.",
+    "Building voice agents and AI automation, and sharing what I learn on LinkedIn and X.",
     "Taking on freelance and contract work: voice agents, AI automation, RAG pipelines, AI agents and SaaS builds.",
     "Also looking for a remote role as a Founding AI Engineer, Forward-Deployed Engineer or Developer Advocate.",
   ],

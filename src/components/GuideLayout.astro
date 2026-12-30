@@ -2,7 +2,7 @@
 // Shared layout for /guides/<slug>/. Guide metadata lives in src/data/site.ts (`guides`).
 // Rules: every fact needs a source (listed at the bottom) or comes from Anuj's own code; no invented numbers.
 import Base from "../layouts/Base.astro";
-import { site, go, guides, type Guide } from "../data/site";
+import { site, socials, guides, type Guide } from "../data/site";
 import { crumbs, faqSchema, personId } from "../data/portfolio";
 import { stamp } from "../data/projects";
 
@@ -79,7 +79,7 @@ const schema = {
       <h2>Read next</h2>
       <div class="rows">
         {others.map((g) => <div><h3><a href={`/guides/${g.slug}/`}>{g.heading}</a></h3><p>{g.description}</p></div>)}
-        <div><h3><a href={go("substack")} target="_blank" rel="noopener">Beyond the Demo ↗</a></h3><p>My newsletter on Substack: voice agents, RAG and agents, with the code, the numbers and what broke.</p></div>
+        <div><h3><a href={socials.find((s) => s.key === "substack")!.href} target="_blank" rel="noopener">Beyond the Demo ↗</a></h3><p>My newsletter on Substack: voice agents, RAG and agents, with the code, the numbers and what broke.</p></div>
       </div>
     </section>
   </article>

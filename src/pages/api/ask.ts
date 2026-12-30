@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
 import { site, socials, client, experience, faqs, journey, offClock, now, reach, guides, dailyYou } from "@/data/site";
-import { offers } from "@/data/hire";
+import { offers, specialtyTargets } from "@/data/hire";
 import { plain, projects, projectPath, toolId, toolIndex } from "@/data/projects";
 import { applications, rolePath } from "@/data/portfolio";
 import { about, bare, langs, pagePath, words, type Lang } from "@/i18n";
@@ -35,13 +35,16 @@ function knowledge(question: string, lang: Lang) {
   const parts = [
     `ABOUT
 - ${site.about} ${site.availability}.
-- Builds voice agents, AI agents and RAG systems. A working prototype usually takes 2–3 days, a week at most for harder ones, and then he takes it to production.
+- Builds voice agents, AI automation and RAG systems. A working prototype usually takes 2–3 days, a week at most for harder ones, and then he takes it to production.
 - Wants a remote role as: ${applications.map((a) => a.title).join(", ")}. Page: ${page(rolePath(applications[0].slug))}
 
 HIRING HIM (freelance or on contract; proof, questions and booking: ${page(pagePath(lang, "hire"))})
 ${hire.offers.map(([name], i) => `- ${name}: ${offers[i].tools.join(", ")}`).join("\n")}
 - Vapi, Retell AI, Twilio, ElevenLabs, n8n, Make and WhatsApp chatbots: he takes on projects with them. None of his public projects uses them yet.
+- He offers websites, on-premises deployment, on-device inference and LLM fine-tuning. No published fine-tuning results or phone-only model benchmarks. Awaaz runs Parakeet and Qwen on a Mac hub with Android clients. AlphaAudit is a LangGraph workflow.
 - Pages: voice ${page(pagePath(lang, "voice"))} | automation and RAG ${page(pagePath(lang, "automation"))} | agents, SaaS and MVPs ${page(pagePath(lang, "apps"))}
+- Link to the matching section when relevant:
+${specialtyTargets.map(({ page: key, id }, i) => `  ${words.en.specialties[i][0]} ${page(pagePath(lang, key) + "#" + id)}`).join("\n")}
 - No price list, it depends on the work. The 15-minute call is free. Calls and messages are in English.
 - He takes work directly, so he isn’t on Upwork or Fiverr.
 
@@ -115,6 +118,11 @@ function fallbackAnswer(question: string, lang: Lang) {
   if (has("upwork", "fiverr", "toptal")) return `He takes work directly. Book a free 15-minute call: ${site.bookingUrl}`;
   if (has("hackathon", "award", "prize")) return `Smriti took him to the finals of the Best Possible AI Hackathon in Dharamshala: ${page(projectPath("smriti"))}`;
   if (has("residency", "zugrama", "zu grama", "field station", "logos")) return `He was chosen for Field Station, the builder residency by ZuGrama and Logos, and built Awaaz there: ${page(projectPath("awaaz"))}`;
+  if (exact(q, "rag") || has("retrieval", "private documents")) return `He builds RAG systems that cite their sources. See a worked example and how he handles missing answers and access limits. ${page("/ai-automation/#rag")}`;
+  if (has("on prem", "on device", "local llm", "offline ai", "private ai")) return `He offers private deployment on your hardware and on-device inference. Awaaz runs its models on a local Mac hub with Android clients. ${page("/ai-automation/#private-ai")}`;
+  if (has("fine tun", "finetun", "lora")) return `He takes on LLM fine-tuning and can compare it with retrieval on a held-out test set. ${page("/ai-automation/#fine-tuning")}`;
+  if (has("website", "web development", "web design")) return `He builds multilingual websites and AI web apps. This site runs on Astro and supports ten languages. ${page("/ai-mvp-development/#websites")}`;
+  if (has("multi agent", "multiagent")) return `He offers multi-agent development. AlphaAudit shows his work with LangGraph and retries. ${page("/ai-mvp-development/#agents")}`;
   if (has("n8n", "make.com", "zapier")) return `Yes, he takes on n8n and Make workflows, and writes Python when one needs more than the tool can do: ${page(pagePath("en", "automation"))}`;
   if (has("vapi", "retell", "twilio", "elevenlabs", "eleven labs", "11labs")) return `Yes, he takes on voice agents built with Vapi, Retell AI, Twilio and ElevenLabs. His own voice tutor, Vani, runs on LiveKit: ${page(pagePath("en", "voice"))}`;
   if (has("whatsapp", "chatbot")) return `Yes, he takes on chatbots for WhatsApp and websites that answer from your own documents and show the source: ${page(pagePath("en", "apps"))}`;
@@ -125,20 +133,20 @@ function fallbackAnswer(question: string, lang: Lang) {
   if (has("self taught", "learn", "get into", "got into", "story", "background", "career")) return `${told("How did Anuj get into AI?")} ${page("/my-story/")}`;
   if (has("consult", "freelance", "contract", "available", "open to")) return `${told("Is Anuj available for freelance work or a job?")} ${page(pagePath("en", "hire"))}`;
   if (has("why should", "why hire", "hire", "good at", "best")) {
-    return `He builds a working prototype in 2–3 days, then takes it to production. At Tech Bharat AI he worked on a document translation platform used by 10+ Andhra Pradesh government departments, with 10K+ documents a week. You can check the rest yourself, because every project has its code on GitHub: ${page(pagePath("en", "hire"))}`;
+    return `He builds a working prototype in 2–3 days, then takes it to production. At Tech Bharat AI he worked on a document translation platform used by 10+ Andhra Pradesh government departments, with 10K+ documents a week. You can check the rest yourself, because his featured projects include public code: ${page(pagePath("en", "hire"))}`;
   }
   const job = experience.find((x) => has(x.company.replace(/ (AI|startup|Impact Labs|Foundation)$/i, "")));
   if (job) return `${job.company}: ${job.how[0].toLowerCase() + job.how.slice(1)}, ${job.when}. ${job.text}.`;
   if (has("role", "job", "position")) return `Anuj wants a remote role as a ${list(applications.map((a) => a.title)).replace(" and ", " or ")}. He works with teams worldwide.`;
   if (has("content", "impression", "audience", "devrel", "advocate", "community", "posts")) return `${content} ${page("/guides/")}`;
   if (has("production", "shipped", "government", "scale", "client", "translat")) return translation;
-  if (has("accura", "95")) return "At 10x Impact Labs he built healthcare data extraction with OCR and LLMs, at 95%+ accuracy.";
+  if (has("accura", "95")) return "At 10x Impact Labs he built healthcare data extraction with OCR and LLMs. A public evaluation set is not available.";
   if (tools.length) {
     const { tool, projects: used } = tools[0];
     const more = tool === "RAG" ? " At Infolanze he also built a knowledge assistant that cites its sources." : "";
     return `${used.length === 1 ? "One project uses" : used.length + " projects use"} ${tool}: ${list(used.map((p) => p.name))}.${more} ${page("/projects/#" + toolId(tool))}`;
   }
-  if (has("voice")) return `He has built three projects that start from speech: Vani, Awaaz and Smriti. Each has a demo and its code on GitHub: ${page("/projects/")}`;
+  if (has("voice")) return `He builds voice agents. Vani is his Hindi-English voice tutor built with LiveKit and Sarvam AI. ${page("/voice-ai-agents/")}`;
   if (has("guide", "tutorial", "article", "writ")) return `His guides: ${guides.map((g) => `${g.title} (${page(`/guides/${g.slug}/`)})`).join("; ")}.`;
   if (has("automat", "service", "offer", "mvp", "saas", "idea", "multi agent", "agents")) return `He builds voice agents, AI automation, RAG pipelines, AI agents and SaaS products, starting with a working version in 2–3 days: ${page(pagePath("en", "hire"))}`;
   if (has("experience", "work", "compan")) return experience.map((x) => `${x.company} (${x.how}, ${x.when}): ${x.text}.`).join(" ");
@@ -150,7 +158,7 @@ function fallbackAnswer(question: string, lang: Lang) {
   if (social) return `He’s ${social.handle.replace("in/", "")} on ${social.label}: ${social.href}`;
   if (has("contact", "email", "call", "reach", "book", "message", "talk to")) return `Book a 15-minute call at ${site.bookingUrl}, email ${site.email}, or say hi on X or LinkedIn. He’s @${site.handle} on both.`;
   if (has("fast", "prototype", "poc", "how long")) return "Usually 2–3 days for a working prototype, and a week at most for harder ones. Then he takes it to production.";
-  return "Anuj builds real-world AI apps anyone can use in daily life. You can ask about a project, a tool he has used, or how to reach him.";
+  return `${site.about} Ask about a project, a tool or how to hire him.`;
 }
 
 export const POST: APIRoute = async ({ request }) => {
