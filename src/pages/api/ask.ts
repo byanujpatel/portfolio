@@ -93,10 +93,29 @@ const platform = (lang: Lang) => {
   return lang === "en" ? "At Tech Bharat AI he worked on a document translation platform used by 10+ Andhra Pradesh government departments, with 10K+ documents a week and 200+ daily users." : bare(`${name}: ${text}`);
 };
 
-// Used when the model can't be reached. Answers come from the same data as the pages, and only in English.
+// Match document questions to the public service example, including during model outages.
+const aboutRetrieval = (q: string) => exact(q, "rag") || names(q, "retrieval", "private documents");
+function retrievalAnswer(lang: Lang) {
+  const url = page(pagePath(lang, "automation") + "#rag");
+  if (lang === "en") return `Yes, Anuj takes on private RAG projects. At Infolanze, he built a knowledge assistant that cites its sources. See examples of a cited answer, missing evidence and a restricted document. ${url}`;
+  return bare(`${words[lang].hire.offers[2][1]} ${words[lang].hire.jobs[1][1]} ${url}`);
+}
+
+// Keep client work attributed even when a generated answer drops the employer.
+function checkAttribution(answer: string, question: string, lang: Lang) {
+  const mentionsClient = /translation platform|andhra pradesh|10[,. ]?0{3}\+? (?:documents|docs)|10k\+? (?:documents|docs)|200\+? daily users/i.test(answer);
+  if (!mentionsClient) return answer;
+  if (aboutRetrieval(question.toLowerCase()) && !names(question.toLowerCase(), "translat", "tech bharat", "government")) return retrievalAnswer(lang);
+  if (!/tech bharat ai/i.test(answer) || /(?:he built|his|he created) (?:a |the )?(?:document )?translation platform/i.test(answer)) {
+    return `${platform(lang)} ${page(pagePath(lang, "hire") + "#work")}`;
+  }
+  return answer;
+}
+
+// Used when the model cannot be reached.
 function fallbackAnswer(question: string, lang: Lang) {
-  if (lang !== "en") return words[lang].ui.askFailed;
   const q = question.toLowerCase();
+  if (lang !== "en") return aboutRetrieval(q) ? retrievalAnswer(lang) : words[lang].ui.askFailed;
   const has = (...words: string[]) => names(q, ...words);
   const list = (items: string[]) => new Intl.ListFormat("en").format(items);
   const { named, tools, dailyYou: daily } = asked(q);
@@ -118,7 +137,7 @@ function fallbackAnswer(question: string, lang: Lang) {
   if (has("upwork", "fiverr", "toptal")) return `He takes work directly. Book a free 15-minute call: ${site.bookingUrl}`;
   if (has("hackathon", "award", "prize")) return `Smriti took him to the finals of the Best Possible AI Hackathon in Dharamshala: ${page(projectPath("smriti"))}`;
   if (has("residency", "zugrama", "zu grama", "field station", "logos")) return `He was chosen for Field Station, the builder residency by ZuGrama and Logos, and built Awaaz there: ${page(projectPath("awaaz"))}`;
-  if (exact(q, "rag") || has("retrieval", "private documents")) return `He builds RAG systems that cite their sources. See a worked example and how he handles missing answers and access limits. ${page("/ai-automation/#rag")}`;
+  if (aboutRetrieval(q)) return retrievalAnswer(lang);
   if (has("on prem", "on device", "local llm", "offline ai", "private ai")) return `He offers private deployment on your hardware and on-device inference. Awaaz runs its models on a local Mac hub with Android clients. ${page("/ai-automation/#private-ai")}`;
   if (has("fine tun", "finetun", "lora")) return `He takes on LLM fine-tuning and can compare it with retrieval on a held-out test set. ${page("/ai-automation/#fine-tuning")}`;
   if (has("website", "web development", "web design")) return `He builds multilingual websites and AI web apps. This site runs on Astro and supports ten languages. ${page("/ai-mvp-development/#websites")}`;
@@ -211,6 +230,7 @@ Rules:
 - Asked about a job, answer from EXPERIENCE. Infolanze and 10x Impact Labs were full time. Tech Bharat AI was remote and fellowship-style, so it was not full time.
 - His projects have their code on GitHub. Don't call them open source. Only mention a demo for projects that have one, and never call a demo live.
 - Asked if they can hire him, if he is free, or if he does a kind of work listed under HIRING HIM: start with yes, he takes freelance and contract work now, with teams anywhere in the world. Then the one project or job that fits best, then the hiring page.
+- For a RAG or private document hiring question, cite the knowledge assistant he built at Infolanze. Link the local #rag section. Omit translation statistics.
 - Asked why to hire him, give three separate facts: a working prototype in 2–3 days that he takes to production; then the translation platform and its numbers; then that anyone can read the code of his own projects on GitHub. Then the hiring page.
 - Asked about hackathons or awards, say he was a finalist and stop there. Don't say whether he won.
 - Pick the proof that fits. Voice: Vani, his voice tutor, built with LiveKit. Documents, chatbots or RAG: the company knowledge assistant at Infolanze, which cites its sources. Accuracy: the healthcare data at 10x Impact Labs. Mention the translation platform only when asked about clients, experience, scale, translation or why to hire him.
@@ -241,7 +261,7 @@ ${knowledge(trimmed, lang)}`,
     const data = await res.json();
     const answer = data?.choices?.[0]?.message?.content?.trim();
     return Response.json({
-      answer: answer || fallbackAnswer(trimmed, lang),
+      answer: answer ? checkAttribution(answer, trimmed, lang) : fallbackAnswer(trimmed, lang),
       mode: answer ? "live" : "fallback",
     });
   } catch {
