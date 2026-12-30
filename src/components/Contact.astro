@@ -19,7 +19,7 @@ const out = { target: "_blank", rel: "noopener" };
       <p class="mail"><a href={"mailto:" + site.email}>{site.email}</a><button type="button" data-copy={site.email}>Copy</button></p>
     </div>
     <nav class="roles" aria-label="Roles I’m looking for">
-      <p>Open to consulting and remote roles</p>
+      <p>Open to contract work, consulting and remote roles</p>
       <ul>{applications.map((a) => <li><a href={rolePath(a.slug)}>{a.title}</a></li>)}</ul>
     </nav>
     <div class="far">
