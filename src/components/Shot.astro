@@ -3,15 +3,15 @@
 import { minutes, type Demo, type Picture } from "../data/projects";
 import { go } from "../data/site";
 import Icon from "./Icon.astro";
-interface Props { slug: string; picture: Picture; demo?: Demo; link?: boolean }
-const { slug, picture: pic, demo, link = false } = Astro.props;
+interface Props { slug: string; picture: Picture; demo?: Demo; link?: boolean; watch?: string }
+const { slug, picture: pic, demo, link = false, watch = "Watch the demo" } = Astro.props;
 ---
 <figure class="shot" id={demo && !link ? "demo" : undefined}>
   <div class="frame"><img src={pic.src} width={pic.width} height={pic.height} alt={pic.alt} fetchpriority="high" /></div>
   {(pic.caption || link) && (
     <figcaption>
       {pic.caption && <span>{pic.caption}</span>}
-      {demo && link && <span class="lk"><a href={go(slug + "-demo")} data-play={slug} target="_blank" rel="noopener"><Icon name="play" />Watch the demo</a><small>{minutes(demo.length)}</small></span>}
+      {demo && link && <span class="lk"><a href={go(slug + "-demo")} data-play={slug} target="_blank" rel="noopener"><Icon name="play" />{watch}</a><small>{minutes(demo.length)}</small></span>}
     </figcaption>
   )}
 </figure>

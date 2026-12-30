@@ -1,0 +1,97 @@
+---
+// The home page in the other nine languages: the English one in short, without the parts that exist only in English.
+import Base from "../layouts/Base.astro";
+import Icon from "./Icon.astro";
+import { parts } from "../data/parts";
+import { personId } from "../data/portfolio";
+import { findProject, projectPath } from "../data/projects";
+import { daily, go, site } from "../data/site";
+import { about, headline, locals, pagePath, type LocalLang } from "../i18n";
+
+interface Props { lang: LocalLang }
+const { lang } = Astro.props;
+const { ui, home, hire, voice, automation, apps } = locals[lang];
+const path = pagePath(lang, "home");
+const url = site.url + path;
+const out = { target: "_blank", rel: "noopener" };
+const services = [
+  { name: hire.name, text: home.line, href: pagePath(lang, "hire") },
+  { name: voice.name, text: hire.offers[0][1], href: pagePath(lang, "voice") },
+  { name: automation.name, text: hire.offers[1][1], href: pagePath(lang, "automation") },
+  { name: apps.name, text: hire.offers[3][1], href: pagePath(lang, "apps") },
+];
+const schema = {
+  "@graph": [
+    { "@type": "ProfilePage", "@id": `${url}#webpage`, url, name: home.title, description: home.description, inLanguage: about[lang].html, isPartOf: { "@id": `${site.url}/#website` }, mainEntity: personId },
+    {
+      "@type": "ItemList",
+      name: home.services,
+      itemListElement: services.map((s, i) => ({ "@type": "ListItem", position: i + 1, name: s.name, description: s.text, url: site.url + s.href })),
+    },
+  ],
+};
+---
+<Base title={home.title} description={home.description} {path} {schema} {lang} page="home" end={{ heading: home.end[0], text: home.end[1] }}>
+  <section class="hero w">
+    <h1 set:html={headline(home.h1)} />
+    <div class="lead">
+      <p>{home.intro}</p>
+      <div>
+        <p class="open-to"><a class="t" href={pagePath(lang, "hire")}>{ui.open}</a></p>
+        <div class="act">
+          <a class="btn sig" href={go("call")} {...out}>{ui.book}</a>
+          <a class="btn ghost" href={pagePath(lang, "hire") + "#work"}>{ui.see}</a>
+        </div>
+        <p class="hi">{ui.hi} <a href={go("x")} {...out}>X</a> <a href={go("linkedin")} {...out}>LinkedIn</a></p>
+      </div>
+    </div>
+    <ol class="chain">
+      {parts.map((p, i) => (
+        <li style={`--dx:${p.shift};--i:${i}`}>
+          <a href={"/projects/vani/#" + p.id} hreflang="en">
+            <img src={`/art/part${i}.webp`} width="512" height="418" alt="" decoding="async" />
+            <b class="mono">{i ? p.name : home.micro}</b><span>{home.parts[i]}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+    <div class="cap">
+      <b>{home.cap}</b>
+      <div class="lk">
+        <a href={go("vani-demo")} data-play="vani" {...out}><Icon name="play" />Demo</a>
+        <a href={go("vani-code")} {...out}><Icon name="code" />{home.code}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec w two" id="services">
+    <h2>{home.services}</h2>
+    <div class="offer-list">{services.map((s) => <div><h3><a class="t" href={s.href}>{s.name}</a></h3><p>{s.text}</p></div>)}</div>
+  </section>
+
+  <section class="sec w two" id="client">
+    <h2>{home.client}</h2>
+    <div>
+      <p class="claim" set:html={home.clientHtml} />
+      <p class="priv"><Icon name="lock" />{home.clientNote}</p>
+    </div>
+  </section>
+
+  <section class="sec w two" id="daily">
+    <h2 id="projects">{home.daily}</h2>
+    <ul class="jobs">
+      {daily.map((d, i) => <li><a href={projectPath(d.slug)} hreflang="en"><span>{home.jobs[i]}</span> <b lang="en">{findProject(d.slug).name}</b></a></li>)}
+    </ul>
+  </section>
+
+  <section class="sec w two" id="why">
+    <h2 id="experience">{home.why}</h2>
+    <div class="why">
+      <div class="frame">
+        <img src="/shots/awaaz-talk.webp" width="724" height="430" alt={ui.mine.replace("{name}", "Awaaz")} loading="lazy" decoding="async" />
+        <a class="play" href={go("awaaz-demo")} data-play="awaaz" {...out}><Icon name="play" />{ui.watch}</a>
+      </div>
+      <div>{home.reasons.map(([name, text]) => <div><h3>{name}</h3><p>{text}</p></div>)}</div>
+    </div>
+  </section>
+</Base>

@@ -1,6 +1,7 @@
 ---
-// Targets: "ai automation for small businesses", "ai automation services", "ai automation consultant",
-// "ai agents for business", "ai agents vs automation". Claims must match ../../../AGENT-CONTEXT.md §3.
+// Targets: "ai automation for small businesses", "ai automation services", "ai automation freelancer", "hire n8n developer",
+// "rag pipeline", "ai agents vs automation". Claims must match ../../../AGENT-CONTEXT.md §3.
+// n8n and Make are tools he offers to work with, not past projects.
 import ServicePage, { type Block, type Faq } from "../components/ServicePage.astro";
 
 const blocks: Block[] = [
@@ -9,10 +10,11 @@ const blocks: Block[] = [
     lede: "Work with a lot of reading, writing or talking, where mistakes are easy to check.",
     cards: [
       { title: "Documents in, clean data out", html: "Fields pulled out of scanned, messy documents. My healthcare pipeline reached 95%+ accuracy." },
+      { title: "n8n and Make workflows", html: "Data moves between your tools on its own, and you approve what matters." },
+      { title: "Answers from your documents", html: "A RAG pipeline that shows the source for every answer." },
       { title: "Translation at scale", html: "At a startup, I worked on a platform used by 10+ Andhra Pradesh government departments, with 10K+ documents a week." },
-      { title: "Answers from your documents", html: "An assistant that shows the source for every answer." },
-      { title: "Work with many steps", html: "An agent that calls your APIs and waits for a person’s approval when it matters." },
     ],
+    tools: ["n8n", "Make", "Python", "LangChain", "pgvector", "OCR"],
   },
   {
     heading: "How a project works",
@@ -25,6 +27,14 @@ const blocks: Block[] = [
 ];
 
 const faqs: Faq[] = [
+  {
+    q: "Can I hire you for n8n or Make?",
+    html: "Yes. I take on n8n and Make workflows as a freelancer. When a workflow needs more than the tool can do, I write that part in Python. Tell me which task repeats the most, and we start there.",
+  },
+  {
+    q: "How do you build a RAG pipeline?",
+    html: "I clean your documents, split them into parts and store them so they can be searched, for example in pgvector. The AI then answers from what the search finds and shows the source. Tests on your real questions show how often it’s right.",
+  },
   {
     q: "How do you stop AI automation from making mistakes?",
     html: `By not trusting the model alone. The model is usually the easy part, and the work is everything around it.
@@ -44,6 +54,10 @@ const faqs: Faq[] = [
     html: "Automation follows steps you define, with AI handling the fuzzy parts such as reading a document. An agent decides some of the steps itself, for example which tool to call next. Most business workflows need automation first, and agents only where the path really varies. I build agents in LangGraph or Agno.",
   },
   {
+    q: "Do you offer AI consulting for small businesses?",
+    html: "Yes. If you don’t know where to start, we go through a normal week of work and pick the first task worth automating. If AI isn’t the right tool for it, I’ll tell you. The first 15-minute call is free.",
+  },
+  {
     q: "How fast can you build an AI automation prototype?",
     html: "Usually 2–3 days for a working prototype on your real data, and a week at most for complex workflows. <a href=\"/ai-mvp-development/\">How that works</a>",
   },
@@ -55,18 +69,19 @@ const faqs: Faq[] = [
 ---
 
 <ServicePage
-  slug="ai-automation"
-  title="AI Automation and AI Agents for Business | Anuj Patel"
-  description="AI automation that holds up in production: document processing, assistants that cite sources, voice agents and agent workflows, with human review built in."
-  heading="AI automation with human review"
-  lede="I build agents that read documents, find answers and flag uncertain results for someone on your team to check."
+  page="automation"
+  title="AI Automation for Small Businesses: n8n, RAG | Anuj Patel"
+  description="Freelance AI automation with n8n, Make and Python: document processing, RAG pipelines and workflows, with a person checking what matters."
+  heading="AI automation for small businesses"
+  lede="I build workflows that read documents, find answers and take over repetitive work. When a result is uncertain, someone on your team checks it."
   serviceName="AI automation and AI agents"
-  serviceType="AI automation consulting and development"
+  serviceType="AI automation and workflow development"
   blocks={blocks}
   faqs={faqs}
   related={[
+    { label: "Freelance AI engineer", href: "/freelance-ai-engineer/" },
     { label: "Voice AI agents", href: "/voice-ai-agents/" },
-    { label: "AI MVP development", href: "/ai-mvp-development/" },
+    { label: "AI agents, SaaS and MVPs", href: "/ai-mvp-development/" },
     { label: "Guides", href: "/guides/" },
   ]}
   cta={{ heading: "Which workflow should go first?", text: "Book 15 minutes and walk me through it. I’ll tell you honestly whether AI will help, and what you could be using in 2–3 days." }}

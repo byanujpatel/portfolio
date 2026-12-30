@@ -8,7 +8,7 @@ export const site = {
   name: "Anuj Patel",
   handle: "byanujpatel",
   role: "AI Engineer & Developer Advocate",
-  availability: "Open to contract work, consulting and remote roles worldwide",
+  availability: "Open to freelance, contract and remote work worldwide",
   intro:
     "I’m Anuj Patel, an AI engineer and developer advocate. I build voice agents, AI agents and RAG systems. You get a working prototype in 2–3 days, then I take it to production.",
   // Who he is in one sentence, for search and AI tools. Use the same sentence on every profile.
@@ -21,9 +21,9 @@ export const site = {
   bookingUrl: "https://cal.com/anuj-patel-xhrcwq/intro-call",
   coffeeUrl: "https://buymeacoffee.com/byanujpatel",
   repos: "https://github.com/byanujpatel?tab=repositories",
-  title: "Anuj Patel | AI Engineer & Developer Advocate, Voice AI",
+  title: "Anuj Patel | Freelance AI Engineer: Voice AI & Automation",
   description:
-    "Anuj Patel builds real-world AI apps anyone can use in daily life: voice agents, AI agents and RAG systems. Watch the demos and read the code.",
+    "Anuj Patel is a freelance AI engineer. He builds voice agents, AI automation, RAG pipelines and AI apps for daily life. Watch the demos and read the code.",
 } as const;
 
 export const socials = [
@@ -101,16 +101,16 @@ export const services = [
   {
     slug: "voice-ai-agents",
     name: "Voice AI agents",
-    text: "Real-time voice agents for support, booking and tutoring, in English, Hindi and other Indian languages.",
+    text: "AI receptionists and voice agents that answer, book and hand over to a person, in your customers’ language.",
   },
   {
     slug: "ai-automation",
     name: "AI automation",
-    text: "Document processing, assistants that cite their sources, and agent workflows a person can check.",
+    text: "Workflows in n8n, Make or Python, RAG pipelines and document processing a person can check.",
   },
   {
     slug: "ai-mvp-development",
-    name: "AI MVP development",
+    name: "AI agents, SaaS and MVPs",
     text: "From an idea to an AI app people use. A working version in 2–3 days, then production.",
   },
 ] as const;
@@ -158,7 +158,7 @@ export const roles = ["Founding AI Engineer", "Forward-Deployed Engineer", "Deve
 export const faqs = [
   {
     q: "Who is Anuj Patel?",
-    a: "Anuj Patel is a self-taught AI engineer and developer advocate. He builds real-world AI apps anyone can use in daily life, like Vani, Awaaz and Smriti. He also consults for teams and makes content about what he builds. Online he is @byanujpatel.",
+    a: "Anuj Patel is a self-taught AI engineer and developer advocate. He builds real-world AI apps anyone can use in daily life, like Vani, Awaaz and Smriti. He freelances for teams anywhere and makes content about what he builds. Online he is @byanujpatel.",
   },
   {
     q: "What does Anuj build?",
@@ -177,8 +177,8 @@ export const faqs = [
     a: "He worked with SBI Foundation and led 200+ volunteers across 10+ villages. Together they brought 50+ mountain springs back to life, and spring flow rose 35–40% in a year.",
   },
   {
-    q: "Is Anuj open to a job or consulting?",
-    a: "Yes, to both. He is looking for a remote role as a Founding AI Engineer, Forward-Deployed Engineer or Developer Advocate, and he consults on AI projects. He works with teams anywhere, with overlap hours and async updates.",
+    q: "Is Anuj available for freelance work or a job?",
+    a: "Yes, to both. He freelances and takes contract work: voice agents, AI automation, RAG pipelines, AI agents and SaaS builds. He is also looking for a remote role as a Founding AI Engineer, Forward-Deployed Engineer or Developer Advocate. He works with teams anywhere, with overlap hours and async updates.",
   },
   {
     q: "How fast can Anuj build an AI app?",
@@ -197,16 +197,16 @@ export const journey = [
   { when: "2022–23", text: "Got curious about AI and hooked on coding." },
   { when: "2023–24", text: "Moved to the Himalayas and helped bring 50+ springs back to life." },
   { when: "2025", text: "Started working with startups." },
-  { when: "Now", text: "I build AI apps, consult and share what I make." },
+  { when: "Now", text: "I build AI apps, freelance and share what I make." },
 ] as const;
 
 // For the site chat and /llms-full.txt. The pages end the timeline with "Now" instead.
 export const now = {
-  updated: "2026-12-29",
+  updated: "2026-12-30",
   items: [
     "Building AI apps for daily life, and posting about them on LinkedIn and X.",
-    "Consulting for teams that want AI in their product or their daily work.",
-    "Looking for a remote role as a Founding AI Engineer, Forward-Deployed Engineer or Developer Advocate.",
+    "Taking on freelance and contract work: voice agents, AI automation, RAG pipelines, AI agents and SaaS builds.",
+    "Also looking for a remote role as a Founding AI Engineer, Forward-Deployed Engineer or Developer Advocate.",
   ],
 } as const;
 

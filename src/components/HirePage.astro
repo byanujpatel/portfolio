@@ -1,0 +1,117 @@
+---
+// The hiring page, in every language: what he does, what he worked on, why hire him, how it goes.
+// The words are in ../i18n, the tools, links and years in ../data/hire.ts. English lives at /freelance-ai-engineer/.
+import Base from "../layouts/Base.astro";
+import Icon from "./Icon.astro";
+import { offers, proof, quote, work } from "../data/hire";
+import { faqSchema, personId, plain, trail } from "../data/portfolio";
+import { projectPath } from "../data/projects";
+import { go, site } from "../data/site";
+import { about, headline, pagePath, words, type Lang } from "../i18n";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { ui, hire } = words[lang];
+const path = pagePath(lang, "hire");
+const url = site.url + path;
+const out = { target: "_blank", rel: "noopener" };
+const jobs = hire.jobs.map(([name, text], i) => ({ name, text, ...work[i], href: work[i].slug && projectPath(work[i].slug) }));
+// The proof behind a reason. `play` opens the video on the page.
+const links = [undefined, undefined, { href: proof.residency, text: hire.video, play: "field-station" }, { href: proof.hackathon, text: hire.post, play: undefined }];
+const schema = {
+  "@graph": [
+    { "@type": "ProfilePage", "@id": `${url}#webpage`, url, name: hire.title, description: hire.description, inLanguage: about[lang].html, isPartOf: { "@id": `${site.url}/#website` }, mainEntity: personId },
+    {
+      "@type": "Service",
+      "@id": `${url}#service`,
+      name: hire.name,
+      serviceType: "AI engineering",
+      description: hire.description,
+      url,
+      provider: personId,
+      areaServed: "Worldwide",
+      availableChannel: { "@type": "ServiceChannel", serviceUrl: site.bookingUrl, name: "15-minute intro call", availableLanguage: "en" },
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: hire.does,
+        itemListElement: hire.offers.map(([name, text], i) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name, description: `${text} (${offers[i].tools.join(", ")})` } })),
+      },
+    },
+    {
+      "@type": "ItemList",
+      name: hire.work,
+      itemListElement: jobs.map((j, i) => ({ "@type": "ListItem", position: i + 1, name: j.name, description: j.text, ...(j.href && { url: site.url + j.href }) })),
+    },
+    faqSchema(hire.faqs.map(([q, html]) => ({ q, a: plain(html) }))),
+    trail([[ui.home, pagePath(lang, "home")], [hire.name, path]]),
+  ],
+};
+---
+<Base title={hire.title} description={hire.description} {path} {schema} {lang} page="hire" end={{ heading: hire.end[0], text: hire.end[1] }}>
+  <article>
+    <div class="w head long split">
+      <div>
+        <h1 set:html={headline(hire.h1)} />
+        <p class="say">{hire.lede}</p>
+        <div class="act">
+          <a class="btn sig" href={go("call")} {...out}>{ui.book}</a>
+          <a class="btn ghost" href="#work">{ui.see}</a>
+        </div>
+        <p class="now">{ui.open}</p>
+      </div>
+      <figure class="shot">
+        <div class="frame">
+          <img src="/shots/awaaz-talk.webp" width="724" height="430" alt={lang === "en" ? "Anuj presenting Awaaz live with two phones." : ui.mine.replace("{name}", "Awaaz")} fetchpriority="high" />
+          <a class="play" href={go("awaaz-demo")} data-play="awaaz" {...out}><Icon name="play" />{lang === "en" ? "Watch me demo Awaaz" : ui.watch + ": Awaaz"}</a>
+        </div>
+      </figure>
+    </div>
+
+    <section class="sec w two" id="offers">
+      <h2>{hire.does}</h2>
+      <div class="cards">
+        {hire.offers.map(([name, text], i) => {
+          const { page, tools } = offers[i];
+          return (
+            <div>
+              <h3>{page ? <a class="t" href={pagePath(lang, page)}>{name}</a> : name}</h3>
+              <p>{text}</p>
+              <div class="chips">{tools.map((t) => <span class="chip">{t}</span>)}</div>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+
+    <section class="sec w two" id="work">
+      <h2>{hire.work}</h2>
+      <div>{jobs.map((j) => <div class="x brief"><div><h3>{j.href ? <a class="t" href={j.href} hreflang={lang === "en" ? undefined : "en"}>{j.name}</a> : j.name}</h3><p>{j.text}</p></div><time>{j.when}</time></div>)}</div>
+    </section>
+
+    <section class="sec w two" id="why">
+      <h2>{hire.why}</h2>
+      <div>
+        <div class="reasons">
+          {hire.reasons.map(([name, text], i) => {
+            const link = links[i];
+            return <div><h3>{name}</h3><p>{text}{link && <> <a class:list={["t", { nb: !link.play }]} href={link.href} data-play={link.play} {...out}>{link.text}</a></>}</p></div>;
+          })}
+        </div>
+        <figure class="quote">
+          <blockquote lang="en" cite={proof.foundation}>“{quote}”</blockquote>
+          <figcaption>{hire.said} <a class="t nb" href={proof.foundation} {...out}>{hire.post}</a></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="sec w two" id="how">
+      <h2>{ui.how}</h2>
+      <ol class="setup">{ui.steps.map(([name, text]) => <li><strong>{name}</strong> {text}</li>)}</ol>
+    </section>
+
+    <section class="sec w two" id="faq">
+      <h2>{ui.questions}</h2>
+      <div class="faq">{hire.faqs.map(([q, html]) => <details><summary>{q}</summary><div set:html={html} /></details>)}</div>
+    </section>
+  </article>
+</Base>

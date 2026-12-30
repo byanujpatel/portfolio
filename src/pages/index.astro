@@ -11,6 +11,7 @@ import { findProject, projectPath, stamp } from "../data/projects";
 import { site, go, projects, daily, dailyYou, reach } from "../data/site";
 import { latestPosts } from "../data/posts";
 import { personId } from "../data/portfolio";
+import { pagePath } from "../i18n";
 import changed from "../data/changed.json";
 const out = { target: "_blank", rel: "noopener" };
 const posts = await latestPosts();
@@ -25,13 +26,13 @@ const schema = {
   ],
 };
 ---
-<Base title={site.title} description={site.description} path="/" {schema}>
+<Base title={site.title} description={site.description} path="/" {schema} page="home">
   <section class="hero w">
     <h1>I build <span class="nb">real-world</span> AI apps anyone can use in <span class="nb">daily life.</span></h1>
     <div class="lead">
       <p>{site.intro}</p>
       <div>
-        <p class="open-to">{site.availability}</p>
+        <p class="open-to"><a class="t" href={pagePath("en", "hire")}>{site.availability}</a></p>
         <div class="act">
           <a class="btn sig" href={go("call")} {...out}>Book a 15-minute call</a>
           <a class="btn ghost" href="#projects">See my projects</a>
@@ -78,6 +79,7 @@ const schema = {
         <div><h3>Quick</h3><p>A working prototype in <span class="nb">2–3 days.</span></p></div>
         <div><h3>Reliable</h3><p>95%+ accuracy on healthcare data.</p></div>
         <div><h3>Visible</h3><p>{reach} impressions on my own and clients’ accounts.</p></div>
+        <a class="t onward" href={pagePath("en", "hire") + "#why"}>More reasons to hire me →</a>
       </div>
     </div>
   </section>

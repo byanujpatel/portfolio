@@ -92,15 +92,16 @@ export const applications: Role[] = [
 export const rolePath = (slug: string) => "/roles/" + slug + "/";
 
 export const personId = { "@id": site.url + "/#person" };
-export const crumbs = (...items: string[][]) => ({
+export const trail = (items: string[][]) => ({
   "@type": "BreadcrumbList",
-  itemListElement: [["Home", "/"], ...items].map(([name, path], i) => ({
+  itemListElement: items.map(([name, path], i) => ({
     "@type": "ListItem",
     position: i + 1,
     name,
     item: site.url + path,
   })),
 });
+export const crumbs = (...items: string[][]) => trail([["Home", "/"], ...items]);
 export const collection = (name: string, path: string, items: string[][]) => ({
   "@context": "https://schema.org",
   "@graph": [
@@ -130,3 +131,10 @@ export const faqSchema = (faqs: readonly { q: string; a: string }[]) => ({
     acceptedAnswer: { "@type": "Answer", text: f.a },
   })),
 });
+// An answer without its tags, for the FAQ data and the text files AI tools read.
+export const plain = (html: string) =>
+  html
+    .replace(/<\/?(a|b|strong)\b[^>]*>/g, "")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/[ \n\t]+/g, " ")
+    .trim();

@@ -1,10 +1,17 @@
 ---
-// Ends every page: how to reach Anuj, the roles he wants, and the smaller links.
+// Ends every page: how to reach Anuj, the work he wants, the smaller links and the languages.
 import { site, socials, go, services, dailyYou } from "../data/site";
 import { applications, rolePath } from "../data/portfolio";
-interface Props { end?: { heading: string; text: string } }
-const { end = { heading: "Tell me what you’re building.", text: "Book 15 minutes to see if I can help. Nothing to build yet? Say hi anyway." } } = Astro.props;
+import { about, langs, locals, pagePath, words, type Lang, type PageKey } from "../i18n";
+interface Props { end?: { heading: string; text: string }; lang: Lang; page?: PageKey }
+const { end = { heading: "Tell me what you’re building.", text: "Book 15 minutes to see if I can help. Nothing to build yet? Say hi anyway." }, lang, page } = Astro.props;
+const { ui, hire } = words[lang];
 const out = { target: "_blank", rel: "noopener" };
+// Pages that exist only in English say so when the link is on a page in another language.
+const english = lang === "en" ? {} : { hreflang: "en" };
+const note = lang === "en" ? "" : " (EN)";
+const local = lang === "en" ? [] : (["voice", "automation", "apps"] as const).map((key) => [locals[lang][key].name, pagePath(lang, key)]);
+const roles = [[hire.name, pagePath(lang, "hire")], ...(lang === "en" ? applications.map((a) => [a.title, rolePath(a.slug)]) : local)];
 ---
 <footer class="end" id="contact">
   <div class="w">
@@ -12,26 +19,34 @@ const out = { target: "_blank", rel: "noopener" };
       <h2>{end.heading}</h2>
       <p class="s">{end.text}</p>
       <div class="act">
-        <a class="btn sig" href={go("call")} {...out}>Book a 15-minute call</a>
-        <a class="btn ghost" href={go("x")} {...out}>Say hi on X</a>
-        <a class="btn ghost" href={go("linkedin")} {...out}>Connect on LinkedIn</a>
+        <a class="btn sig" href={go("call")} {...out}>{ui.book}</a>
+        <a class="btn ghost" href={go("x")} {...out}>{ui.x}</a>
+        <a class="btn ghost" href={go("linkedin")} {...out}>{ui.linkedin}</a>
       </div>
-      <p class="mail"><a href={"mailto:" + site.email}>{site.email}</a><button type="button" data-copy={site.email}>Copy</button></p>
+      <p class="mail"><a href={"mailto:" + site.email}>{site.email}</a><button type="button" data-copy={site.email}>{ui.copy}</button></p>
     </div>
-    <nav class="roles" aria-label="Roles I’m looking for">
-      <p>Open to contract work, consulting and remote roles</p>
-      <ul>{applications.map((a) => <li><a href={rolePath(a.slug)}>{a.title}</a></li>)}</ul>
+    <nav class="roles" aria-labelledby="open-to">
+      <p id="open-to">{ui.open}</p>
+      <ul>{roles.map(([label, href]) => <li><a href={href}>{label}</a></li>)}</ul>
     </nav>
     <div class="far">
-      <nav aria-label="Social profiles"><ul>{socials.map((s) => <li><a href={go(s.key)} {...out}>{s.label}</a></li>)}</ul></nav>
-      <nav aria-label="More pages">
+      <nav aria-label={ui.social}><ul>{socials.map((s) => <li><a href={go(s.key)} {...out}>{s.label}</a></li>)}</ul></nav>
+      <nav aria-label={ui.more}>
         <ul>
-          <li><a href="/my-story/">My story</a></li>
-          {services.map((s) => <li><a href={`/${s.slug}/`}>{s.name}</a></li>)}
-          <li><a href={dailyYou.url}>The Daily You</a></li>
-          <li><a href={"mailto:" + site.email} data-ask>Ask the site</a></li>
-          <li id="coffee"><a href={go("coffee")} {...out}>Buy me a coffee</a></li>
+          <li><a href="/my-story/" {...english}>{ui.story}{note}</a></li>
+          {lang === "en" ? services.map((s) => <li><a href={`/${s.slug}/`}>{s.name}</a></li>) : (
+            <>
+              <li><a href="/projects/" {...english}>{ui.projects}{note}</a></li>
+              <li><a href="/guides/" {...english}>{ui.guides}{note}</a></li>
+            </>
+          )}
+          <li><a href={dailyYou.url} {...english}>The Daily You{note}</a></li>
+          <li><a href={"mailto:" + site.email} data-ask>{ui.askLink}</a></li>
+          <li id="coffee"><a href={go("coffee")} {...out}>{ui.coffee}</a></li>
         </ul>
+      </nav>
+      <nav aria-label={ui.language}>
+        <ul>{langs.map((l) => <li><a href={pagePath(l, page ?? "home")} lang={about[l].html} hreflang={l} data-lang={l} aria-current={l === lang ? "true" : undefined}>{about[l].name}</a></li>)}</ul>
       </nav>
     </div>
   </div>

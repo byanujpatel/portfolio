@@ -2,8 +2,10 @@
 import "../styles/site.css";
 import Analytics from "@vercel/analytics/astro";
 import { site, socials, go } from "../data/site";
+import { about, bare, langs, locals, pagePath, shareName, words, type Lang, type PageKey } from "../i18n";
 import Contact from "../components/Contact.astro";
 import Dialogs from "../components/Dialogs.astro";
+import Icon from "../components/Icon.astro";
 
 interface Props {
   title: string;
@@ -14,12 +16,34 @@ interface Props {
   published?: string;
   modified?: string;
   end?: { heading: string; text: string }; // the ask in the footer
+  lang?: Lang;
+  page?: PageKey; // set it when this page exists in every language
 }
-const { title, description, path = "/", schema, ogType = "website", published, modified, end } = Astro.props;
+const { path = "/", schema, ogType = "website", published, modified, end, lang = "en", page } = Astro.props;
+const title = bare(Astro.props.title);
+const description = bare(Astro.props.description);
+const { ui } = words[lang];
+// The same page in another language, or that language’s home page when there isn’t one.
+const versions = langs.map((l) => ({ lang: l, ...about[l], href: pagePath(l, page ?? "home") }));
+const nav =
+  lang === "en"
+    ? [
+        ["Hire me", pagePath("en", "hire")],
+        ["Projects", "/projects/"],
+        ["Experience", "/#experience"],
+        ["Writing", "/guides/"],
+      ]
+    : (["hire", "voice", "automation", "apps"] as const).map((key, i) => [locals[lang].nav[i], pagePath(lang, key)]);
+// Words the scripts need, and the offer to switch for people whose browser is set to another language.
+const says = {
+  lang,
+  ...Object.fromEntries((["copy", "copied", "noCopy", "reading", "askFailed"] as const).map((key) => [key, ui[key]])),
+  offers: Object.fromEntries(versions.filter((v) => v.lang !== lang).map((v) => [v.lang, { text: words[v.lang].ui.offer, close: words[v.lang].ui.close, html: v.html, href: v.href }])),
+};
 const canonical = new URL(path, site.url).href;
 const lost = path === "/404/"; // page not found: stays out of search and borrows the home share picture
-const image = site.url + "/social/" + ((!lost && path.split("/").filter(Boolean).at(-1)) || "home") + ".png";
-const here = (section: string) => (path.startsWith(section) ? "page" : undefined);
+const picture = page ? shareName(lang, page) : (!lost && path.split("/").filter(Boolean).at(-1)) || "home";
+const image = site.url + "/social/" + picture + ".png";
 const person = {
   "@type": "Person",
   "@id": site.url + "/#person",
@@ -34,7 +58,9 @@ const person = {
   image: site.url + site.photo,
   jobTitle: site.role,
   sameAs: socials.map((s) => s.href),
-  knowsAbout: ["AI engineering", "Voice AI", "AI agents", "Retrieval augmented generation", "AI automation", "AI app development", "Developer relations"],
+  hasOccupation: { "@type": "Occupation", name: "Freelance AI engineer", skills: "Voice AI agents, AI automation, RAG pipelines, AI agents, multi-agent systems, SaaS and MVP development" },
+  knowsAbout: ["AI engineering", "Voice AI", "AI agents", "Multi-agent systems", "Retrieval augmented generation", "AI automation", "AI app development", "LiveKit", "LangGraph", "Developer relations"],
+  award: "Finalist, Best Possible AI Hackathon, August 2026",
   alumniOf: { "@type": "CollegeOrUniversity", name: "University of Göttingen" },
 };
 const graph = {
@@ -48,7 +74,7 @@ const graph = {
       alternateName: [site.handle, "byanujpatel.online"],
       url: site.url + "/",
       description: site.about,
-      inLanguage: "en",
+      inLanguage: versions.map((v) => v.html),
       author: { "@id": person["@id"] },
       publisher: { "@id": person["@id"] },
     },
@@ -57,7 +83,7 @@ const graph = {
 };
 ---
 <!doctype html>
-<html lang="en">
+<html lang={about[lang].html}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -65,10 +91,13 @@ const graph = {
     <script is:inline>document.documentElement.classList.add("js")</script>
     <title>{title}</title>
     <link rel="canonical" href={canonical} />
+    {page && versions.map((v) => <link rel="alternate" hreflang={v.lang} href={site.url + v.href} />)}
+    {page && <link rel="alternate" hreflang="x-default" href={site.url + versions[0].href} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="description" content={description} />
     <meta name="author" content={site.name} />
+    <meta http-equiv="content-language" content={about[lang].html} />
     <meta name="robots" content={lost ? "noindex, follow" : "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"} />
     <meta name="google-site-verification" content="l4kqyExiNKJyqOllK04zRTyC_zlqxPWtiZ96hEyyD9Q" />
     <link rel="preload" href="/type/geist.woff2" as="font" type="font/woff2" crossorigin />
@@ -77,7 +106,7 @@ const graph = {
     {path === "/" && socials.map((s) => <link rel="me" href={s.href} />)}
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={site.name} />
-    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale" content={about[lang].og} />
     <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -94,30 +123,32 @@ const graph = {
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={image} />
     <meta name="twitter:image:alt" content={title} />
-    <script type="application/ld+json" is:inline set:html={JSON.stringify(graph).replaceAll("<", "\\u003c")} />
+    <script type="application/ld+json" is:inline set:html={bare(JSON.stringify(graph)).replaceAll("<", "\\u003c")} />
     {import.meta.env.PROD && <Analytics />}
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#main">{ui.skip}</a>
     <header class="mast">
       <div class="w">
-        <a href="/" class="brand" aria-label="Anuj Patel, home">
+        <a href={pagePath(lang, "home")} class="brand" aria-label={`Anuj Patel, ${ui.home}`}>
           <svg class="wave" viewBox="0 0 105 40" aria-hidden="true"><path d="M2 32 28 12 39 21 57 3 73 24 78 19 80 29 83 9 86 36 90 2 93 31 98 15 101 22 104 20" /></svg>Anuj Patel
         </a>
-        <button type="button" class="btn ghost menu" aria-expanded="false" aria-controls="nav">Menu</button>
-        <nav class="nav" id="nav" aria-label="Main">
-          <a href="/#client">Client work</a>
-          <a href="/projects/" aria-current={here("/projects/")}>Projects</a>
-          <a href="/#experience">Experience</a>
-          <a href="/guides/" aria-current={here("/guides/")}>Writing</a>
-          <a href={go("github")} target="_blank" rel="noopener">GitHub ↗</a>
+        <button type="button" class="btn ghost menu" aria-label={ui.menu} aria-expanded="false" aria-controls="nav"><span>{ui.menu}</span><Icon name="x" /></button>
+        <nav class="nav" id="nav" aria-label={ui.menu}>
+          {nav.map(([label, href]) => <a href={href} aria-current={!href.includes("#") && path.startsWith(href) ? "page" : undefined}>{label}</a>)}
+          <a class="git" href={go("github")} target="_blank" rel="noopener">GitHub ↗</a>
+          <details class="langs">
+            <summary aria-label={`${ui.language}: ${about[lang].name}`}><Icon name="globe" /><span class="short">{lang.toUpperCase()}</span><span class="full">{about[lang].name}</span></summary>
+            <ul>{versions.map((v) => <li><a href={v.href} lang={v.html} hreflang={v.lang} data-lang={v.lang} aria-current={v.lang === lang ? "true" : undefined}>{v.name}</a></li>)}</ul>
+          </details>
         </nav>
-        <a class="btn dark call" href={go("call")} target="_blank" rel="noopener">Book a call</a>
+        <a class="btn dark call" href={go("call")} target="_blank" rel="noopener">{ui.call}</a>
       </div>
     </header>
     <main id="main"><slot /></main>
-    <Contact {end} />
-    <Dialogs />
+    <Contact {end} {lang} {page} />
+    <Dialogs {lang} />
+    <script type="application/json" id="says" is:inline set:html={JSON.stringify(says).replaceAll("<", "\\u003c")} />
     <script>import "../scripts/ui";</script>
   </body>
 </html>

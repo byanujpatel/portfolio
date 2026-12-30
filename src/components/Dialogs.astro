@@ -1,33 +1,39 @@
 ---
+// The demo player and "Ask the site". ../scripts/ui.ts runs both.
 import { media } from "../data/media";
+import { words, type Lang } from "../i18n";
 import Icon from "./Icon.astro";
-const tries = ["Why should I hire Anuj?", "Which projects use Groq?", "How does Vani work?"];
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { ui } = words[lang];
+// The notes under each video are in English, so pages in other languages leave them out.
+const clips = lang === "en" ? media : media.map((m) => ({ ...m, summary: "" }));
 ---
 <dialog id="cinema" aria-labelledby="clip-title">
   <div class="dhead">
     <h2 id="clip-title">Demo</h2>
-    <form method="dialog"><button class="close" aria-label="Close video"><Icon name="x" /></button></form>
+    <form method="dialog"><button class="close" aria-label={ui.close}><Icon name="x" /></button></form>
   </div>
   <div id="screen"></div>
   <div class="dfoot">
     <p id="clip-summary"></p>
     <div class="lk">
-      <button type="button" id="from-start" hidden>Play from the start</button>
-      <a id="clip-source" target="_blank" rel="noopener">Open the original ↗</a>
-      <a id="clip-page">Project page →</a>
+      <button type="button" id="from-start" hidden>{ui.fromStart}</button>
+      <a id="clip-source" target="_blank" rel="noopener">{ui.original} ↗</a>
+      <a id="clip-page">{ui.projectPage} →</a>
     </div>
   </div>
 </dialog>
 <dialog id="ask-box" aria-labelledby="ask-title">
   <div class="dhead">
-    <h2 id="ask-title">Ask about my work</h2>
-    <form method="dialog"><button class="close" aria-label="Close"><Icon name="x" /></button></form>
+    <h2 id="ask-title">{ui.askTitle}</h2>
+    <form method="dialog"><button class="close" aria-label={ui.close}><Icon name="x" /></button></form>
   </div>
   <form id="ask-form">
-    <label for="question" class="muted">An AI answers from what’s on this site.</label>
-    <div><input id="question" name="question" maxlength="600" autocomplete="off" placeholder="Your question" required /><button class="btn sig">Ask</button></div>
+    <label for="question" class="muted">{ui.askLabel}</label>
+    <div><input id="question" name="question" maxlength="600" autocomplete="off" placeholder={ui.askHint} required /><button class="btn sig">{ui.askSend}</button></div>
   </form>
-  <div class="tries">{tries.map((q) => <button type="button" data-try={q}>{q}</button>)}</div>
+  <div class="tries">{ui.tries.map((q) => <button type="button" data-try={q}>{q}</button>)}</div>
   <p id="answer" aria-live="polite"></p>
 </dialog>
-<script type="application/json" id="clips" set:html={JSON.stringify(media).replaceAll("<", "\\u003c")} />
+<script type="application/json" id="clips" set:html={JSON.stringify(clips).replaceAll("<", "\\u003c")} />

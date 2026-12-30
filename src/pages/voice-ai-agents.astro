@@ -1,6 +1,7 @@
 ---
-// Targets: "voice ai agent development", "voice ai development services", "ai voice agent for business",
-// "voice ai agents for indian languages", "how to build a voice ai agent". Claims must match ../../../AGENT-CONTEXT.md §3.
+// Targets: "voice ai agent development", "voice ai developer", "ai receptionist for small business", "vapi ai developer",
+// "retell ai developer", "livekit developer", "voice ai agents for indian languages". Claims must match ../../../AGENT-CONTEXT.md §3.
+// Vapi, Retell AI, Twilio and ElevenLabs are tools he offers to work with, not past projects.
 import ServicePage, { type Block, type Faq } from "../components/ServicePage.astro";
 import { findProject, projectPath } from "../data/projects";
 
@@ -8,11 +9,12 @@ const blocks: Block[] = [
   {
     heading: "What I can build for you",
     cards: [
+      { title: "Answer the phone", html: "An AI receptionist for a small business or a busy team. It picks up when nobody is free, and passes the hard calls to a person." },
+      { title: "Take bookings", html: "It asks for the details, books the slot and hands over when it should." },
       { title: "Answer questions", html: "From your own documents, with the source behind each answer." },
-      { title: "Take bookings", html: "It collects the details and hands over to a person when it should." },
-      { title: "Speak your customers’ language", html: "English, Hindi and other Indian languages, even mixed in one sentence." },
-      { title: "Help people practise", html: "Tutors and practice partners, like <a href=\"/projects/vani/\">Vani</a>." },
+      { title: "Speak your customers’ language", html: "Multilingual, from English and Hindi, even mixed in one sentence, to German, Spanish and Japanese." },
     ],
+    tools: ["LiveKit", "Vapi", "Retell AI", "Twilio", "ElevenLabs", "Sarvam AI"],
   },
   {
     heading: "Voice projects I’ve built",
@@ -31,11 +33,19 @@ const blocks: Block[] = [
 const faqs: Faq[] = [
   {
     q: "Can I hire you to build a voice AI agent?",
-    html: "Yes. I’m Anuj Patel, an AI engineer, and I’m available for contract work and consulting. We start with a 15-minute call. You usually get a working prototype in 2–3 days, then I can take it to production. You can see my own voice projects first: <a href=\"/projects/vani/\">Vani</a>, <a href=\"/projects/awaaz/\">Awaaz</a> and <a href=\"/projects/smriti/\">Smriti</a>.",
+    html: "Yes. I’m Anuj Patel, a freelance AI engineer, and I’m taking on voice agents now. We start with a free 15-minute call. You usually get a working prototype in 2–3 days, then I can take it to production. You can see my own voice projects first: <a href=\"/projects/vani/\">Vani</a>, <a href=\"/projects/awaaz/\">Awaaz</a> and <a href=\"/projects/smriti/\">Smriti</a>.",
+  },
+  {
+    q: "What does an AI receptionist cost?",
+    html: "There are two parts: my work, and what the voice platform charges, usually by the minute. Both depend on how many calls you get and what the agent has to do. We go through it on the free call.",
   },
   {
     q: "How long does it take to build a voice AI agent?",
     html: "A working prototype usually takes 2–3 days, and a week at most for complex ones. Production adds evals, guardrails, monitoring and human review, and depends on what the prototype shows.",
+  },
+  {
+    q: "Is an AI receptionist the same as an AI answering service?",
+    html: "Not quite. An answering service usually takes a message. An AI receptionist can also answer questions, book the appointment and pass the call to a person, in more than one language. For a small business, I’d start with the kind of call you get most.",
   },
   {
     q: "How do you build a voice agent?",
@@ -55,11 +65,11 @@ const faqs: Faq[] = [
   },
   {
     q: "Where can people talk to the agent?",
-    html: "In the browser or an app over WebRTC, or on a phone number through a telephony provider.",
+    html: "On a phone number through a provider like Twilio, or in the browser or an app over WebRTC.",
   },
   {
-    q: "What do you build voice agents with?",
-    html: "Usually LiveKit Agents for real-time audio, Sarvam AI for Indian-language speech, an LLM such as Gemini, an OpenAI model or Sarvam’s own, and Python with FastAPI around it. I pick models per project based on language, speed and cost.",
+    q: "Do you build with LiveKit, Vapi, Retell AI or Twilio?",
+    html: "Yes. My own voice projects use LiveKit Agents for real-time audio, Sarvam AI for Indian-language speech and Python around it, and you can read the code. I also take on projects with Vapi, Retell AI, Twilio for the phone number and ElevenLabs for the voice. If you already have a platform, we start from it.",
   },
   {
     q: "Why do voice agents interrupt people or pause too long?",
@@ -69,20 +79,21 @@ const faqs: Faq[] = [
 ---
 
 <ServicePage
-  slug="voice-ai-agents"
-  title="Voice AI Agent Developer for Hire | Anuj Patel"
-  description="Available for contract work. I build voice AI agents for support, booking and tutoring in English, Hindi and other Indian languages. Prototype in 2–3 days."
-  heading="Voice AI agents for real conversations"
-  lede="I build agents that listen and speak in real time, in English, Hindi and other Indian languages. I’m available for contract work, with teams anywhere in the world."
+  page="voice"
+  title="Voice AI Agent Developer for Hire: LiveKit, Vapi | Anuj Patel"
+  description="Freelance voice AI developer. I build AI receptionists and phone agents with LiveKit, Vapi, Retell AI and Twilio, in your customers’ language."
+  heading="Voice AI agents and AI receptionists"
+  lede="I build agents that pick up, listen and answer in real time, in the language your customers speak. You can talk to the first prototype in 2–3 days."
   serviceName="Voice AI agent development"
   serviceType="Voice AI agent development"
   blocks={blocks}
   faqs={faqs}
   related={[
+    { label: "Freelance AI engineer", href: "/freelance-ai-engineer/" },
     { label: "AI automation", href: "/ai-automation/" },
-    { label: "AI MVP development", href: "/ai-mvp-development/" },
+    { label: "AI agents, SaaS and MVPs", href: "/ai-mvp-development/" },
     { label: "Turn detection guide", href: "/guides/voice-agent-turn-detection/" },
     { label: "Indian languages guide", href: "/guides/voice-ai-agents-indian-languages/" },
   ]}
-  cta={{ heading: "Want a voice agent you can talk to this week?", text: "I’m taking on contract work. Book 15 minutes and tell me what the agent should do and who it’s for. I’ll tell you what you could be talking to in 2–3 days." }}
+  cta={{ heading: "Want a voice agent you can talk to this week?", text: "I’m taking on freelance and contract work. Book 15 minutes and tell me what the agent should do and who it’s for. I’ll tell you what you could be talking to in 2–3 days." }}
 />

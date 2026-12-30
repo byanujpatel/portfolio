@@ -1,6 +1,69 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
+    {
+      "source": "/",
+      "has": [{ "type": "header", "key": "accept-language", "value": "de(?:[-,;].*)?" }],
+      "missing": [{ "type": "cookie", "key": "lang" }],
+      "destination": "/de/",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [{ "type": "header", "key": "accept-language", "value": "fr(?:[-,;].*)?" }],
+      "missing": [{ "type": "cookie", "key": "lang" }],
+      "destination": "/fr/",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [{ "type": "header", "key": "accept-language", "value": "es(?:[-,;].*)?" }],
+      "missing": [{ "type": "cookie", "key": "lang" }],
+      "destination": "/es/",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [{ "type": "header", "key": "accept-language", "value": "it(?:[-,;].*)?" }],
+      "missing": [{ "type": "cookie", "key": "lang" }],
+      "destination": "/it/",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [{ "type": "header", "key": "accept-language", "value": "nl(?:[-,;].*)?" }],
+      "missing": [{ "type": "cookie", "key": "lang" }],
+      "destination": "/nl/",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [{ "type": "header", "key": "accept-language", "value": "pt(?:[-,;].*)?" }],
+      "missing": [{ "type": "cookie", "key": "lang" }],
+      "destination": "/pt/",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [{ "type": "header", "key": "accept-language", "value": "ja(?:[-,;].*)?" }],
+      "missing": [{ "type": "cookie", "key": "lang" }],
+      "destination": "/ja/",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [{ "type": "header", "key": "accept-language", "value": "ko(?:[-,;].*)?" }],
+      "missing": [{ "type": "cookie", "key": "lang" }],
+      "destination": "/ko/",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [{ "type": "header", "key": "accept-language", "value": "id(?:[-,;].*)?" }],
+      "missing": [{ "type": "cookie", "key": "lang" }],
+      "destination": "/id/",
+      "permanent": false
+    },
     { "source": "/about(/?)", "destination": "/my-story/", "permanent": true },
     { "source": "/(blog|writing)(/?)", "destination": "/guides/", "permanent": true },
     { "source": "/contact(/?)", "destination": "/#contact", "permanent": true },
