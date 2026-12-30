@@ -17,6 +17,8 @@ npm run art:share                             # redraw share images and icons (n
 
 - `src/data/projects.ts`: every project. One entry feeds the home page, `/projects/`, its own page, the chat and the llms files.
 - `src/data/site.ts`: experience, services, guides, questions and links.
+- `src/i18n/`: the words of the five main pages in ten languages. Change a page in every language.
+- `src/data/hire.ts`: the offers, tools and proof on the hiring page.
 - `src/data/notes.ts`: build stories on `/guides/`.
 - `src/styles/site.css`: the whole design.
 - `public/shots/`: project screenshots.

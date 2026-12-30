@@ -1,6 +1,6 @@
 ---
-// Targets: "ai mvp development services", "ai mvp development", "ai app development", "ai prototype",
-// "ai poc vs mvp". Claims must match ../../../AGENT-CONTEXT.md §3.
+// Targets: "ai mvp development services", "saas mvp development", "hire ai agent developers", "multi agent systems",
+// "langgraph developer", "ai app development", "ai poc vs mvp". Claims must match ../../../AGENT-CONTEXT.md §3.
 import ServicePage, { type Block, type Faq } from "../components/ServicePage.astro";
 
 const blocks: Block[] = [
@@ -11,6 +11,7 @@ const blocks: Block[] = [
       { title: "An honest write-up", html: "What worked, what didn’t and what production needs." },
       { title: "A clear next step", html: "Ship it, change it, or stop before the big spend." },
     ],
+    tools: ["LangGraph", "Agno", "MCP", "React", "FastAPI", "Supabase"],
   },
   {
     heading: "From call to working app",
@@ -45,10 +46,18 @@ const faqs: Faq[] = [
     html: `These four, or a mix of them:
       <ul>
         <li><strong>Voice agents.</strong> Real-time agents that listen and talk, in English, Hindi and other Indian languages. <a href="/voice-ai-agents/">Voice AI agents</a></li>
-        <li><strong>Assistants that cite sources.</strong> Answers from your private documents, with the source for each answer (RAG).</li>
+        <li><strong>RAG chatbots and assistants.</strong> Answers from your private documents, with the source for each one.</li>
         <li><strong>Document AI.</strong> OCR + LLM extraction from scanned and messy documents, and translation.</li>
         <li><strong>AI automation and agents.</strong> Workflows and agents that use your tools and APIs. <a href="/ai-automation/">AI automation</a></li>
       </ul>`,
+  },
+  {
+    q: "Do you build custom AI agents and multi-agent systems?",
+    html: "Yes. Several agents share the work, and one checks the result before it goes out. I use LangGraph, Agno and MCP. <a href=\"/projects/alphaaudit/\">AlphaAudit</a> is an agent whose code you can read.",
+  },
+  {
+    q: "Can you build a SaaS product with AI in it?",
+    html: "Yes. We start with the one job the product has to do well, usually with React, FastAPI and Supabase. Accounts, monitoring and the rest come once people are using it.",
   },
   {
     q: "What is the difference between an AI POC, a prototype and an MVP?",
@@ -62,16 +71,17 @@ const faqs: Faq[] = [
 ---
 
 <ServicePage
-  slug="ai-mvp-development"
-  title="AI MVP Development: Idea to Working App | Anuj Patel"
-  description="Turn your AI idea into an app people use. A working version in 2–3 days, then production: voice agents, RAG assistants, document AI and AI agents."
+  page="apps"
+  title="AI MVP and SaaS Development, Multi-Agent Apps | Anuj Patel"
+  description="Freelance AI engineer for AI agents, multi-agent systems, RAG apps and SaaS MVPs. Bring one real problem, get a working version in 2–3 days."
   heading="From an idea to an AI app people use"
   lede="Bring one real problem and a few real examples. You get a working version in 2–3 days, a week at most for harder ones. Then I take it to production."
-  serviceName="AI MVP development"
+  serviceName="AI agents, SaaS and MVP development"
   serviceType="AI MVP and app development"
   blocks={blocks}
   faqs={faqs}
   related={[
+    { label: "Freelance AI engineer", href: "/freelance-ai-engineer/" },
     { label: "Voice AI agents", href: "/voice-ai-agents/" },
     { label: "AI automation", href: "/ai-automation/" },
     { label: "Guides", href: "/guides/" },

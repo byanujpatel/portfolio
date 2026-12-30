@@ -1,4 +1,5 @@
 // Draws the 1200 × 630 link previews and the browser icons: npm run art:share
+// To redraw a few, name them or a part of their name: npm run art:share -- vani de-
 // Uses an installed Chrome, Brave, Edge or Chromium, so the text is set in the site's own font.
 import sharp from "sharp";
 import { spawn } from "node:child_process";
@@ -6,6 +7,7 @@ import { existsSync } from "node:fs";
 import { mkdir, mkdtemp, readFile, rm, writeFile, copyFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+import { about, bare, localLangs, locals, shareName } from "../src/i18n/index.ts";
 
 const browser = [
   process.env.BROWSER_PATH,
@@ -43,11 +45,28 @@ const cards = {
   "voice-ai-agents-indian-languages": ["Building a Hindi voice agent", "With LiveKit and Sarvam AI.", part(3)],
   "voice-ai-agents": ["Voice AI agents", "Talk to a first version in 2–3 days.", part(5)],
   "ai-automation": ["AI automation", "Work that reads, writes or talks.", part(4)],
-  "ai-mvp-development": ["AI MVP development", "From an idea to an app people use.", part(1)],
+  "ai-mvp-development": ["AI agents, SaaS and MVPs", "From an idea to an app people use.", part(1)],
+  "freelance-ai-engineer": ["Freelance AI engineer for hire", "Voice agents, automation, RAG and AI agents.", { photo: "/shots/awaaz-talk.webp", at: "56% 0" }],
   "founding-ai-engineer": ["Founding AI Engineer", "Open to remote roles worldwide.", part(4)],
   "forward-deployed-engineer": ["Forward-Deployed Engineer", "Open to remote roles worldwide.", part(1)],
   "developer-advocate": ["Developer Advocate", "Open to remote roles worldwide.", part(5)],
 };
+// The five pages in every other language, with the words from src/i18n. "|" marks where a Japanese line may break,
+// and a word with a hyphen stays whole.
+const whole = (t) => t.replaceAll("|", "<wbr>").replace(/\S+-\S+/g, '<span class="nb">$&</span>');
+for (const lang of localLangs) {
+  const { ui, home, hire, voice, automation, apps } = locals[lang];
+  const quick = home.reasons[0][1]; // "A working prototype in 2–3 days."
+  const add = (key, ...card) => (cards[shareName(lang, key)] = [...card, about[lang].html]);
+  add("home", whole(home.h1), "", { row: true });
+  add("hire", whole(hire.h1), ui.open, { photo: "/shots/awaaz-talk.webp", at: "56% 0" });
+  add("voice", whole(voice.h1), quick, part(5));
+  add("automation", whole(automation.h1), quick, part(4));
+  add("apps", whole(apps.h1), quick, part(1));
+}
+
+const names = process.argv.slice(2);
+const chosen = Object.entries(cards).filter(([key]) => !names.length || names.some((n) => key.includes(n)));
 
 const text = (s) => s.replaceAll("&", "&amp;").replaceAll("<", "&lt;");
 const picture = async (p) => {
@@ -58,11 +77,19 @@ const picture = async (p) => {
   return `<div class="shot"><img src="${pub}${photo}" style="object-position:${at}"></div>`;
 };
 const size = (t) => (t.length > 22 ? 76 : t.length > 12 ? 84 : Math.max(...t.split(" ").map((w) => w.length)) > 9 ? 92 : 104);
-const html = async ([title, line, pic]) => `<meta charset="utf-8"><style>
+const html = async ([title, line, pic, lang = "en"]) => `<meta charset="utf-8"><style>
 @font-face{font-family:"Geist Mono";src:url("${pub}/type/geist-mono.woff2");font-weight:100 900}
 @font-face{font-family:Geist;src:url("${pub}/type/geist.woff2");font-weight:100 900}
 *{box-sizing:border-box;margin:0}
 body{width:1200px;height:630px;overflow:hidden;position:relative;background:#edf1f5;color:#151d31;font:400 34px/1.32 Geist}
+:lang(ja) body{font-family:Geist,"Hiragino Sans","Noto Sans JP",sans-serif}
+:lang(ko) body{font-family:Geist,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+:is(:lang(ja),:lang(ko)) h1{letter-spacing:-.02em;line-height:1.16}
+:is(:lang(ja),:lang(ko)) :is(h1,p){word-break:keep-all}
+:is(:lang(ja),:lang(ko)) p{overflow-wrap:anywhere}
+.nb{white-space:nowrap}
+html:not(:lang(en)) :is(h1,p){text-wrap:balance}
+html:not(:lang(en)) .wide{top:132px;height:210px;display:flex;align-items:center}
 header{position:absolute;left:64px;top:52px;display:flex;align-items:center;gap:20px;font-size:34px;font-weight:600;letter-spacing:-.02em}
 svg{width:98px;fill:none;stroke:#d8370e;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
 h1{font-weight:600;letter-spacing:-.05em;line-height:1}
@@ -74,7 +101,8 @@ p{color:#535d76;letter-spacing:-.01em}
 .shot img{height:100%;width:100%;object-fit:cover}
 pre{padding:34px 36px;font:500 21px/1.62 "Geist Mono";letter-spacing:-.02em;color:#151d31}
 .wide{position:absolute;left:64px;right:0;top:142px}
-.wide h1{font-size:${title.includes("<br>") ? 80 : 118}px;line-height:1.04;margin-left:-5px;white-space:nowrap}
+.wide h1{font-size:${title.includes("<br>") || lang !== "en" ? 80 : 118}px;margin-left:-5px;margin-right:64px}
+:lang(en) .wide h1{line-height:1.04;white-space:nowrap}
 .wide p{margin-top:18px}
 .row{position:absolute;left:44px;top:352px;display:flex}
 .row img{width:206px;margin-right:-20px;filter:drop-shadow(0 16px 13px #1b254026)}
@@ -117,9 +145,9 @@ try {
     if (exceptionDetails) throw new Error(exceptionDetails.exception?.description ?? exceptionDetails.text);
     return result.value;
   };
-  for (const [key, card] of Object.entries(cards)) {
+  for (const [key, card] of chosen) {
     const file = join(work, key + ".html");
-    await writeFile(file, `<!doctype html><title>${key}</title>` + (await html(card)));
+    await writeFile(file, `<!doctype html><html lang="${card[3] ?? "en"}"><title>${key}</title>` + bare(await html(card)));
     await send("Page.navigate", { url: "file://" + file }, sessionId);
     for (let tries = 0; !(await evaluate(`document.title === ${JSON.stringify(key)} && document.readyState === "complete"`).catch(() => false)); tries++) {
       if (tries > 300) throw new Error(key + " did not load.");
@@ -127,6 +155,12 @@ try {
     }
     const fonts = await evaluate(`Promise.all([document.fonts.load("600 40px Geist"), document.fonts.load("500 21px 'Geist Mono'"), ...[...document.images].map((i) => i.decode())]).then(() => document.fonts.check("600 40px Geist"))`);
     if (!fonts) throw new Error(key + ": the font did not load.");
+    // A long title gets smaller until it fits: beside the picture, or in two lines above the row of parts.
+    await evaluate(`(() => {
+      const h1 = document.querySelector("h1"), box = h1.parentElement;
+      const most = box.className === "wide" ? 196 : 500;
+      for (let px = parseFloat(getComputedStyle(h1).fontSize); px > 40 && (h1.scrollWidth > h1.clientWidth + 1 || [...box.children].reduce((all, el) => all + el.offsetHeight, 0) > most); px -= 2) h1.style.fontSize = px - 2 + "px";
+    })()`);
     const { data } = await send("Page.captureScreenshot", { format: "png" }, sessionId);
     await sharp(Buffer.from(data, "base64")).png({ palette: true, quality: 92 }).toFile(`public/social/${key}.png`);
   }
@@ -152,4 +186,4 @@ header.writeUInt16LE(32, 12);
 header.writeUInt32LE(icon.length, 14);
 header.writeUInt32LE(22, 18);
 await writeFile("public/favicon.ico", Buffer.concat([header, icon]));
-console.log(Object.keys(cards).length + " link previews and the icons are drawn.");
+console.log(chosen.length + " link previews and the icons are drawn.");

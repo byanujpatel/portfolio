@@ -1,0 +1,37 @@
+---
+// The hiring page and the three service pages in the other nine languages. The words are in ../../i18n/<lang>.ts.
+import HirePage from "../../components/HirePage.astro";
+import ServicePage from "../../components/ServicePage.astro";
+import { offers } from "../../data/hire";
+import { localLangs, locals, pageKeys, pagePath, slugOf, type LocalLang, type PageKey } from "../../i18n";
+
+type Key = Exclude<PageKey, "home">;
+export const getStaticPaths = () =>
+  localLangs.flatMap((lang) =>
+    pageKeys.filter((key) => key !== "home").map((key) => ({ params: { lang, page: slugOf(lang, key) }, props: { lang, key } })),
+  );
+const { lang, key } = Astro.props as { lang: LocalLang; key: Key };
+const { ui, hire, ...pages } = locals[lang];
+const service = key === "hire" ? undefined : pages[key];
+const others = (["hire", "voice", "automation", "apps"] as const).filter((k) => k !== key);
+---
+
+{key === "hire" || !service ? <HirePage {lang} /> : (
+  <ServicePage
+    {lang}
+    page={key}
+    title={service.title}
+    description={service.description}
+    heading={service.h1}
+    lede={service.lede}
+    serviceName={service.name}
+    serviceType={service.name}
+    blocks={[
+      { heading: ui.can, cards: service.cards.map(([title, html]) => ({ title, html })), tools: [...new Set(offers.flatMap((o) => (o.page === key ? o.tools : [])))] },
+      { heading: ui.how, steps: ui.steps.map(([title, text]) => `<strong>${title}</strong> ${text}`) },
+    ]}
+    faqs={service.faqs.map(([q, html]) => ({ q, html }))}
+    related={others.map((k) => ({ label: k === "hire" ? hire.name : pages[k].name, href: pagePath(lang, k) }))}
+    cta={{ heading: service.end[0], text: service.end[1] }}
+  />
+)}

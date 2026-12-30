@@ -1,11 +1,15 @@
 // Everything on the site as plain text, for AI search and assistants. Built from the same data as the pages.
 import type { APIRoute } from "astro";
 import { site, socials, client, daily, experience, faqs, journey, now, offClock, reach, services, guides, dailyYou } from "../data/site";
+import { offers, proof, quote, work } from "../data/hire";
 import { plain, projects, projectPath, toolIndex } from "../data/projects";
-import { applications, rolePath } from "../data/portfolio";
+import { applications, plain as noLinks, rolePath } from "../data/portfolio";
+import { about, bare, localLangs, locals, pageKeys, pagePath, words } from "../i18n";
 
 export const prerender = true;
 const page = (path: string) => site.url + path;
+const { hire } = words.en;
+const links: Record<string, string> = { Picked: ` Video: ${proof.residency}`, Finalist: ` Post: ${proof.hackathon}` };
 
 export const GET: APIRoute = () => {
   const body = `# ${site.name}: ${site.role}
@@ -13,6 +17,23 @@ export const GET: APIRoute = () => {
 ${site.about} He builds voice agents, AI agents and RAG systems: a working prototype in 2–3 days, then production. ${site.availability}.
 
 Several people share this name. He is ${site.which.replace(/^The/, "the")}
+
+## Hire him
+Freelance, contract or remote, worldwide. Hiring page: ${page(pagePath("en", "hire"))}
+
+What he can be hired for, and tools he can work with:
+${hire.offers.map(([name, text], i) => `- ${name}: ${text} Tools: ${offers[i].tools.join(", ")}.`).join("\n")}
+
+Projects he has worked on, in one line each:
+${hire.jobs.map(([name, text], i) => `- ${name} (${work[i].when}): ${text}`).join("\n")}
+
+Why hire him, in his words:
+${hire.reasons.map(([name, text]) => `- ${name}: ${text}${links[name] ?? ""}`).join("\n")}
+- Yeh Ek Soch Foundation, on LinkedIn, after three months with two AI Changemakers (he was one of them): “${quote}” ${proof.foundation}
+
+Questions people ask before hiring him, answered in his words:
+
+${hire.faqs.map(([q, a]) => `Q: ${q}\nA: ${noLinks(a)}`).join("\n\n")}
 
 ## AI for daily life
 ${daily.map((d) => `- ${d.job}: ${d.how}. ${page(projectPath(d.slug))}`).join("\n")}
@@ -75,11 +96,19 @@ ${offClock.map((o) => `- ${o.title}: ${o.text}`).join("\n")}
 ## FAQ
 ${faqs.map((f) => `Q: ${f.q}\nA: ${f.a}`).join("\n\n")}
 
+## In other languages
+${localLangs
+  .map((lang) => {
+    const { home, ...rest } = locals[lang];
+    return `### ${about[lang].name}\n${pageKeys.map((key) => `- ${key === "home" ? home.title : rest[key].title}: ${key === "home" ? home.description : rest[key].description} ${page(pagePath(lang, key))}`).join("\n")}`;
+  })
+  .join("\n\n")}
+
 ## Contact
 - Book a 15-minute call: ${site.bookingUrl}
 - Email: ${site.email}
 ${socials.map((s) => `- ${s.label}: ${s.href}`).join("\n")}
 - Buy him a coffee: ${site.coffeeUrl}
 `;
-  return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+  return new Response(bare(body), { headers: { "Content-Type": "text/plain; charset=utf-8" } });
 };

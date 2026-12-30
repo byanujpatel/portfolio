@@ -12,6 +12,8 @@
     "src/pages/**/*.astro",
     "src/pages/**/*.ts",
     "src/data/**/*.ts",
+    "src/i18n/**/*.ts",
+    "src/scripts/**/*.ts",
     "astro.config.mjs"
   ],
   "exclude": [

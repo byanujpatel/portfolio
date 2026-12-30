@@ -1,6 +1,9 @@
-// Menu, demo player, "Ask the site" and copy-email. Every page loads this.
+// Menu, languages, demo player, "Ask the site" and copy-email. Every page loads this.
 import type { Clip } from "../data/media";
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+// The page’s own words, from ../layouts/Base.astro
+type Offer = { text: string; close: string; html: string; href: string };
+const says: Record<"lang" | "copy" | "copied" | "noCopy" | "reading" | "askFailed", string> & { offers: Record<string, Offer> } = JSON.parse($("says").textContent!);
 
 // Header
 const mast = document.querySelector<HTMLElement>(".mast")!;
@@ -13,16 +16,47 @@ const nav = $("nav");
 function openMenu(open: boolean) {
   nav.classList.toggle("on", open);
   menu.setAttribute("aria-expanded", String(open));
-  menu.textContent = open ? "Close" : "Menu";
 }
 menu.onclick = () => openMenu(!nav.classList.contains("on"));
 nav.addEventListener("click", (e) => (e.target as Element).closest("a") && openMenu(false));
+const langs = document.querySelector<HTMLDetailsElement>(".langs")!;
+document.addEventListener("click", (e) => !langs.contains(e.target as Node) && (langs.open = false));
 addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && nav.classList.contains("on")) {
+  if (e.key !== "Escape") return;
+  if (langs.open) {
+    langs.open = false;
+    langs.querySelector("summary")!.focus();
+  } else if (nav.classList.contains("on")) {
     openMenu(false);
     menu.focus();
   }
 });
+
+// Languages. Picking one is remembered, and vercel.json stops choosing for that person.
+const remember = (lang: string) => (document.cookie = `lang=${lang}; path=/; max-age=31536000; samesite=lax`);
+document.querySelectorAll<HTMLElement>("[data-lang]").forEach((a) => a.addEventListener("click", () => remember(a.dataset.lang!)));
+// Someone whose browser is set to another of our languages gets one quiet line at the bottom.
+const theirs = (navigator.languages ?? [navigator.language]).map((l) => l.slice(0, 2).toLowerCase()).find((l) => l === says.lang || l in says.offers);
+if (theirs && theirs !== says.lang && !/(^|; )lang=/.test(document.cookie)) {
+  const offer = says.offers[theirs];
+  const bar = document.createElement("aside");
+  bar.className = "offer";
+  bar.lang = offer.html;
+  const go = document.createElement("a");
+  go.href = offer.href;
+  go.textContent = offer.text;
+  go.onclick = () => remember(theirs);
+  const shut = document.createElement("button");
+  shut.type = "button";
+  shut.setAttribute("aria-label", offer.close);
+  shut.append(document.querySelector("dialog .close svg")!.cloneNode(true));
+  shut.onclick = () => {
+    remember(says.lang);
+    bar.remove();
+  };
+  bar.append(go, shut);
+  document.body.append(bar);
+}
 
 // Demo player
 const clips: Clip[] = JSON.parse($("clips").textContent!);
@@ -61,6 +95,7 @@ function play(id: string, fromStart = false) {
   } else screen.replaceChildren(frame);
   $("clip-title").textContent = clip.title;
   $("clip-summary").textContent = clip.summary;
+  $("clip-summary").hidden = !clip.summary;
   $("from-start").hidden = !later || fromStart;
   $<HTMLAnchorElement>("clip-source").href = clip.source;
   const page = $<HTMLAnchorElement>("clip-page");
@@ -94,18 +129,18 @@ form.onsubmit = async (e) => {
   const send = form.querySelector("button")!;
   if (!text || send.disabled) return;
   send.disabled = true;
-  answer.textContent = "Reading the site…";
+  answer.textContent = says.reading;
   try {
     const res = await fetch("/api/ask", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ question: text }),
+      body: JSON.stringify({ question: text, lang: says.lang }),
       signal: AbortSignal.timeout(17000),
     });
     if (!res.ok) throw Error();
     show(String((await res.json()).answer));
   } catch {
-    answer.textContent = "That didn’t work. Try again, or email me at byanujpatel@gmail.com.";
+    answer.textContent = says.askFailed;
   } finally {
     send.disabled = false;
   }
@@ -150,11 +185,11 @@ document.addEventListener("click", (e) => {
 async function copy(button: HTMLElement, text: string) {
   try {
     await navigator.clipboard.writeText(text);
-    button.textContent = "Copied";
+    button.textContent = says.copied;
   } catch {
-    button.textContent = "Couldn’t copy";
+    button.textContent = says.noCopy;
   }
-  setTimeout(() => (button.textContent = "Copy"), 2200);
+  setTimeout(() => (button.textContent = says.copy), 2200);
 }
 
 // Addresses people may have saved from the old site

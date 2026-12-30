@@ -1,0 +1,8 @@
+---
+// /de/, /fr/ and the other home pages. The words are in ../../i18n/<lang>.ts.
+import LocalHome from "../../components/LocalHome.astro";
+import { localLangs, type LocalLang } from "../../i18n";
+export const getStaticPaths = () => localLangs.map((lang) => ({ params: { lang } }));
+---
+
+<LocalHome lang={Astro.params.lang as LocalLang} />
