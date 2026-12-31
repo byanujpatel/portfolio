@@ -62,7 +62,7 @@ export const nl: RagWords = {
     caption: "Dezelfde {24} vragen, op drie manieren doorzocht",
     way: "Zoeken",
     right: "Goede antwoorden",
-    cameUp: "Iets afgeschermds dook op",
+    slip: "Iets afgeschermds dook op",
     ways: { plain: "Eén index voor alles", filtered: "Eén index met toegangsrechten", routed: "Bronnen gekozen per vraag" },
   },
   steps: [

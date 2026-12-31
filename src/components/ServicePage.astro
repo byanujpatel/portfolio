@@ -10,6 +10,7 @@ import { readings } from "../data/articles";
 import { sectionIds, sections, statusOf } from "../data/hire";
 import { dailyYou, findProject, projectPath } from "../data/projects";
 import { about, headline, pagePath, to, whole, words, type Lang } from "../i18n";
+import { familyWords } from "../i18n/families";
 
 export type Card = { title: string; href?: string; html: string };
 export type Faq = { q: string; html: string };
@@ -29,7 +30,9 @@ interface Props {
   related?: { label: string; href: string }[];
   cta: { heading: string; text: string };
 }
-const { lang = "en", page, title, description, heading, lede, serviceName, serviceType, blocks, faqs, related = [], cta } = Astro.props;
+const { lang = "en", page, title, description, heading, lede, serviceName, serviceType, blocks, faqs, cta } = Astro.props;
+// Someone who wants a phone agent often asks next whether it remembers the last call.
+const related = [...(Astro.props.related ?? []), ...(page === "voice" ? [{ label: familyWords("memory", lang).parts.voice.title, href: to(lang, "voice-memory") }] : [])];
 const { ui, hire, examples, retrieval, sampleAnswers, status, voiceExample } = words[lang];
 const note = lang === "en" ? "" : " (EN)";
 const path = pagePath(lang, page);

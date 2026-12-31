@@ -3,7 +3,7 @@ import { site, socials, client, experience, faqs, journey, offClock, now, guides
 import { checkedAnswer, languageOf, serviceAnswer } from "@/data/answers";
 import { offerIds, offers, sectionIds, sections } from "@/data/hire";
 import { plain, projects, projectPath, toolId, toolIndex } from "@/data/projects";
-import { applications, rolePath } from "@/data/portfolio";
+import { applications, plain as noLinks, rolePath } from "@/data/portfolio";
 import { about, bare, langs, pagePath, to, words, type Lang } from "@/i18n";
 
 export const prerender = false;
@@ -71,7 +71,7 @@ CONTACT
     ...named.slice(0, 2).map((p) => `MORE ON ${p.name.toUpperCase()} (${p.kind}, ${p.made})
 - ${p.what}
 - How it works: ${p.steps.map(plain).join(" ")}
-- Limits: ${p.limits.join(" ")}`),
+- Limits: ${p.limits.join(" ")}${p.closer ? `\n- ${p.closer.title}: ${p.closer.points.map(([name, html]) => `${name}. ${noLinks(html)}`).join(" ")} ${page(projectPath(p.slug) + "#" + p.closer.id)}` : ""}`),
     ...tools.slice(0, 3).map((t) => `${t.tool.toUpperCase()} is used in: ${t.projects.map((p) => p.name).join(", ")}. List: ${page("/projects/#" + toolId(t.tool))}`),
   ];
   if (names(q, "stud", "degree", "educat", "universit", "background", "before", "story", "career", "journey", "agricultur", "himalaya", "spring", "mountain", "sbi", "foundation", "volunteer", "social impact", "learn", "self", "hobb", "outside", "personal", "fun"))

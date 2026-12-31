@@ -94,7 +94,7 @@ ${p.line} ${p.what}
 - Tools: ${p.tools.join(", ")}
 - How it works:
 ${p.steps.map((s, i) => `  ${i + 1}. ${plain(s)}`).join("\n")}
-- Good to know: ${p.limits.join(" ")}
+- Good to know: ${p.limits.join(" ")}${p.closer ? `\n- ${p.closer.title}. ${p.closer.intro}\n${p.closer.points.map(([name, html]) => `  - ${name}: ${noLinks(html)}`).join("\n")}` : ""}
 - Page: ${page(projectPath(p.slug))}${p.demo ? `\n- Demo: ${p.demo.source}` : ""}
 - Code: ${p.code}`,
   )

@@ -62,7 +62,7 @@ export const it: RagWords = {
     caption: "Le stesse {24} domande, cercate in tre modi",
     way: "Ricerca",
     right: "Risposte giuste",
-    cameUp: "Documento riservato comparso",
+    slip: "Documento riservato comparso",
     ways: { plain: "Un indice per tutto", filtered: "Un indice con i permessi", routed: "Fonti scelte per ogni domanda" },
   },
   steps: [

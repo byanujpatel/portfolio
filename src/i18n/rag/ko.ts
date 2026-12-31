@@ -62,7 +62,7 @@ export const ko: RagWords = {
     caption: "같은 질문 {24}개를 세 가지 방법으로 검색",
     way: "검색 방법",
     right: "맞은 답",
-    cameUp: "권한 없는 기록이 나온 질문",
+    slip: "권한 없는 기록이 나온 질문",
     ways: { plain: "모든 자료를 색인 하나에", filtered: "색인 하나와 접근 권한", routed: "질문마다 출처 선택" },
   },
   steps: [

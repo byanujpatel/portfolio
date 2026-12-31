@@ -176,6 +176,10 @@ for (const lang of order) {
   needs(automation, "/projects/awaaz/#android");
   // The pages about one service: the work behind them, the example to run again and the guide
   if (page("rag", lang)) for (const href of ["/projects/smriti/", "/projects/alphaaudit/", "/guides/rag-evidence-and-retries/", "/examples/rag/results.txt", graph, memory, own, automation, apps]) needs(page("rag", lang), href);
+  if (page("memory", lang)) {
+    for (const href of ["/projects/smriti/", "/projects/vani/", "/examples/memory/results.txt", rag, voice, own, automation]) needs(page("memory", lang), href);
+    needs(voice, page("memory", lang) + "#voice");
+  }
   needs(voice, "/projects/vani/");
   needs(voice, "https://github.com/byanujpatel/Sarvam-AI/tree/main/VANI-Project");
   needs(apps, "/projects/alphaaudit/");
@@ -184,7 +188,7 @@ for (const path of outgoing.keys()) if (/^\/projects\/[^/]+\/$/.test(path)) need
 const en = (...where) => topic("en", ...where);
 for (const [slug, ...hrefs] of [
   ["vani", "/voice-ai-agents/", "/guides/voice-ai-agents-indian-languages/"],
-  ["smriti", en("memory", "", "automation", "memory"), en("rag", "", "automation", "rag")],
+  ["smriti", en("memory", "", "automation", "memory"), en("rag", "", "automation", "rag"), "https://byanujpatel.substack.com/p/how-the-pieces-app-became-my-second"],
   ["awaaz", en("private", "", "automation", "private-ai")],
   ["alphaaudit", "/ai-mvp-development/#agents"],
   ["the-daily-you", "/ai-mvp-development/#websites"],

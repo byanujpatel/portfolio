@@ -76,6 +76,18 @@
 /ko/rag-development/
 /id/pengembangan-rag/
 
+[memory] #conversation #customer #company #voice #supermemory #example
+/ai-memory/
+/de/ki-gedaechtnis/
+/fr/memoire-ia/
+/es/memoria-ia/
+/it/memoria-ia/
+/nl/ai-geheugen/
+/pt/memoria-ia/
+/ja/ai-memory/
+/ko/ai-memory/
+/id/memori-ai/
+
 [only in English]
 /my-story/
 /guides/ #articles
@@ -86,7 +98,7 @@
 /projects/vani/ #how
 /projects/awaaz/ #how #android
 /projects/alphaaudit/ #how
-/projects/smriti/ #how
+/projects/smriti/ #how #memory
 /projects/content-repurposing-engine/ #how
 /projects/avsar/ #how
 /projects/healthlabel/ #how

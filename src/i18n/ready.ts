@@ -1,10 +1,10 @@
 // Small repairs every text gets before it goes on a page.
 import type { Lang } from "./routes.ts";
 
-// Keeps "95 %", "10 000", "2–3", "2 à 3" and the space before French punctuation on one line.
+// Keeps "95 %", "10 000", "2–3", "2 à 3", "e-mail", "veut-il" and the space before French punctuation on one line.
 export function ready<T>(value: T): T {
   if (typeof value === "string")
-    return value.replace(/ (?=[%:;!?»])|(?<=«) |(?<=\d) (?=\d{3})|(?<=\d) (?=[àao] \d)|(?<=\d [àao]) (?=\d)/g, "\u00a0").replace(/(?<=\d[–〜~])(?=\d)/g, "\u2060") as T;
+    return value.replace(/ (?=[%:;!?»])|(?<=«) |(?<=\d) (?=\d{3})|(?<=\d) (?=[àao] \d)|(?<=\d [àao]) (?=\d)/g, "\u00a0").replace(/(?<=\d[–〜~])(?=\d)|(?<=\b[Ee]-)(?=[Mm]ail)|(?<=\p{L}-)(?=(?:t-)?(?:ils?|elles?|on|ce|je|tu|nous|vous|moi|toi|lui|les?|la)(?!\p{L}))/gu, "\u2060") as T;
   return each(value, ready);
 }
 function each<T>(value: T, change: <V>(v: V) => V): T {

@@ -5,7 +5,11 @@
   },
   "/ai-automation/": {
     "on": "2026-12-31",
-    "print": "f96bc94b6a35"
+    "print": "18a3e25a3423"
+  },
+  "/ai-memory/": {
+    "on": "2026-12-31",
+    "print": "fb3e8c5653b2"
   },
   "/ai-mvp-development/": {
     "on": "2026-12-31",
@@ -17,23 +21,27 @@
   },
   "/de/ki-agenten-und-apps/": {
     "on": "2026-12-31",
-    "print": "dffaab6eb079"
+    "print": "b7c42ed897cb"
   },
   "/de/ki-automatisierung/": {
     "on": "2026-12-31",
-    "print": "f7cc5eef1d0f"
+    "print": "8d952232df57"
   },
   "/de/ki-freelancer/": {
     "on": "2026-12-31",
     "print": "a816f268e39c"
   },
+  "/de/ki-gedaechtnis/": {
+    "on": "2026-12-31",
+    "print": "33bf6e866e13"
+  },
   "/de/ki-telefonassistent/": {
     "on": "2026-12-31",
-    "print": "d40018b29c6c"
+    "print": "dcdf534d3f7d"
   },
   "/de/rag-entwicklung/": {
     "on": "2026-12-31",
-    "print": "038218df2cc0"
+    "print": "3d3bcb063e8b"
   },
   "/es/": {
     "on": "2026-12-31",
@@ -41,7 +49,7 @@
   },
   "/es/agente-de-voz-ia/": {
     "on": "2026-12-31",
-    "print": "deae4305bca3"
+    "print": "80ba04b879c0"
   },
   "/es/agentes-y-apps-de-ia/": {
     "on": "2026-12-31",
@@ -49,7 +57,7 @@
   },
   "/es/automatizacion-con-ia/": {
     "on": "2026-12-31",
-    "print": "075ca4690da6"
+    "print": "51621f9e8bcc"
   },
   "/es/desarrollador-ia-freelance/": {
     "on": "2026-12-31",
@@ -57,31 +65,39 @@
   },
   "/es/desarrollo-rag/": {
     "on": "2026-12-31",
-    "print": "c98a9b09093c"
+    "print": "59e13de716ab"
+  },
+  "/es/memoria-ia/": {
+    "on": "2026-12-31",
+    "print": "8df94c294975"
   },
   "/fr/": {
     "on": "2026-12-31",
-    "print": "3baee153d5bc"
+    "print": "1a1cdcd29bcb"
   },
   "/fr/agent-vocal-ia/": {
     "on": "2026-12-31",
-    "print": "fde2e02d9123"
+    "print": "c912a6c3c457"
   },
   "/fr/agents-et-applications-ia/": {
     "on": "2026-12-31",
-    "print": "1c8f8f3fecef"
+    "print": "6f380710eaa1"
   },
   "/fr/automatisation-ia/": {
     "on": "2026-12-31",
-    "print": "671a61b52307"
+    "print": "a79ae93d4335"
   },
   "/fr/developpement-rag/": {
     "on": "2026-12-31",
-    "print": "4a40c61c1a26"
+    "print": "1f7b0b4af16b"
   },
   "/fr/ingenieur-ia-freelance/": {
     "on": "2026-12-31",
-    "print": "f08315699bde"
+    "print": "789fd7dac0b0"
+  },
+  "/fr/memoire-ia/": {
+    "on": "2026-12-31",
+    "print": "80af7adfb5d0"
   },
   "/freelance-ai-engineer/": {
     "on": "2026-12-31",
@@ -109,7 +125,7 @@
   },
   "/id/ai-voice-agent/": {
     "on": "2026-12-31",
-    "print": "1f06e13f62cc"
+    "print": "53f9f4ee3a37"
   },
   "/id/freelance-ai-engineer/": {
     "on": "2026-12-31",
@@ -119,13 +135,17 @@
     "on": "2026-12-31",
     "print": "3afa8e2176c9"
   },
+  "/id/memori-ai/": {
+    "on": "2026-12-31",
+    "print": "90bf7f68720f"
+  },
   "/id/otomatisasi-ai/": {
     "on": "2026-12-31",
-    "print": "dc77def08976"
+    "print": "6fdea76721a1"
   },
   "/id/pengembangan-rag/": {
     "on": "2026-12-31",
-    "print": "0fd7abd50a31"
+    "print": "e8ba99b1eae1"
   },
   "/it/": {
     "on": "2026-12-31",
@@ -133,11 +153,11 @@
   },
   "/it/agenti-e-app-ai/": {
     "on": "2026-12-31",
-    "print": "f0a9df49eafc"
+    "print": "be351dd841d3"
   },
   "/it/agenti-vocali-ai/": {
     "on": "2026-12-31",
-    "print": "deb008c50402"
+    "print": "57deaa2f0345"
   },
   "/it/ai-engineer-freelance/": {
     "on": "2026-12-31",
@@ -145,11 +165,15 @@
   },
   "/it/automazione-ai/": {
     "on": "2026-12-31",
-    "print": "5df204777790"
+    "print": "ab23057689b5"
+  },
+  "/it/memoria-ia/": {
+    "on": "2026-12-31",
+    "print": "48c014ea7042"
   },
   "/it/sviluppo-rag/": {
     "on": "2026-12-31",
-    "print": "74cc561fd157"
+    "print": "6f476050b8c8"
   },
   "/ja/": {
     "on": "2026-12-31",
@@ -161,11 +185,15 @@
   },
   "/ja/ai-automation/": {
     "on": "2026-12-31",
-    "print": "a347462e03ec"
+    "print": "cdb503da9544"
+  },
+  "/ja/ai-memory/": {
+    "on": "2026-12-31",
+    "print": "18e9f443e943"
   },
   "/ja/ai-phone-agent/": {
     "on": "2026-12-31",
-    "print": "c669037317c0"
+    "print": "aefe96d574f0"
   },
   "/ja/freelance-ai-engineer/": {
     "on": "2026-12-31",
@@ -173,7 +201,7 @@
   },
   "/ja/rag-development/": {
     "on": "2026-12-31",
-    "print": "0658c3d7d641"
+    "print": "2d83959332de"
   },
   "/ko/": {
     "on": "2026-12-31",
@@ -185,11 +213,15 @@
   },
   "/ko/ai-automation/": {
     "on": "2026-12-31",
-    "print": "1c338a2d4b4b"
+    "print": "41b2c15fff8a"
+  },
+  "/ko/ai-memory/": {
+    "on": "2026-12-31",
+    "print": "0fa92f3399a0"
   },
   "/ko/ai-phone-agent/": {
     "on": "2026-12-31",
-    "print": "abd90a4ead9a"
+    "print": "f47878064afe"
   },
   "/ko/freelance-ai-engineer/": {
     "on": "2026-12-31",
@@ -197,7 +229,7 @@
   },
   "/ko/rag-development/": {
     "on": "2026-12-31",
-    "print": "60363e291034"
+    "print": "d2a323a61000"
   },
   "/my-story/": {
     "on": "2026-12-31",
@@ -209,15 +241,19 @@
   },
   "/nl/ai-agents-en-apps/": {
     "on": "2026-12-31",
-    "print": "2e40a3883cdf"
+    "print": "64d5e6e88362"
   },
   "/nl/ai-automatisering/": {
     "on": "2026-12-31",
-    "print": "6ec162ec9e56"
+    "print": "e38a22ff85e7"
+  },
+  "/nl/ai-geheugen/": {
+    "on": "2026-12-31",
+    "print": "ac7641720da4"
   },
   "/nl/ai-telefoonassistent/": {
     "on": "2026-12-31",
-    "print": "4efd57b5f134"
+    "print": "5fbafea53b88"
   },
   "/nl/freelance-ai-engineer/": {
     "on": "2026-12-31",
@@ -225,7 +261,7 @@
   },
   "/nl/rag-ontwikkeling/": {
     "on": "2026-12-31",
-    "print": "b56825cd1e4f"
+    "print": "539350e48fbe"
   },
   "/projects/": {
     "on": "2026-12-30",
@@ -261,7 +297,7 @@
   },
   "/projects/smriti/": {
     "on": "2026-12-31",
-    "print": "7a8fc50c4a52"
+    "print": "f9536a3c934e"
   },
   "/projects/the-daily-you/": {
     "on": "2026-12-30",
@@ -281,27 +317,31 @@
   },
   "/pt/agentes-e-apps-de-ia/": {
     "on": "2026-12-31",
-    "print": "3e5b3232a7f1"
+    "print": "895ebeabbb7b"
   },
   "/pt/atendimento-com-ia/": {
     "on": "2026-12-31",
-    "print": "3407f91d30c0"
+    "print": "6dc1183a7e01"
   },
   "/pt/automacao-com-ia/": {
     "on": "2026-12-31",
-    "print": "9a2d19773360"
+    "print": "6de2c48a66f8"
   },
   "/pt/desenvolvimento-rag/": {
     "on": "2026-12-31",
-    "print": "839bb3ed8563"
+    "print": "961bac6563bb"
   },
   "/pt/engenheiro-de-ia-freelancer/": {
     "on": "2026-12-31",
     "print": "774a0ebcea6a"
   },
+  "/pt/memoria-ia/": {
+    "on": "2026-12-31",
+    "print": "f533ed3899b3"
+  },
   "/rag-development/": {
     "on": "2026-12-31",
-    "print": "81805c3b87f4"
+    "print": "408890353b0a"
   },
   "/roles/developer-advocate/": {
     "on": "2026-12-31",
@@ -317,6 +357,6 @@
   },
   "/voice-ai-agents/": {
     "on": "2026-12-31",
-    "print": "ce8cb313277a"
+    "print": "ccdb56e5bf9d"
   }
 }

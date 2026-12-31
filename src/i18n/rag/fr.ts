@@ -62,7 +62,7 @@ export const fr: RagWords = {
     caption: "Les mêmes {24} questions, cherchées de trois façons",
     way: "Recherche",
     right: "Réponses justes",
-    cameUp: "Document réservé apparu",
+    slip: "Document réservé apparu",
     ways: { plain: "Un seul index pour tout", filtered: "Un seul index avec droits d’accès", routed: "Sources choisies pour chaque question" },
   },
   steps: [

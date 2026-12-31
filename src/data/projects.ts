@@ -19,6 +19,9 @@ export const uploaded = (d: Demo) => {
 export type Picture = { src: string; width: number; height: number; alt: string; caption?: string };
 export type Excerpt = { file: string; lang: "python" | "ts"; path: string; lines: string; note: string };
 
+// A closer look at one thing a project does. The first point starts open. `html` may hold links.
+export type Closer = { id: string; title: string; intro: string; points: [name: string, html: string][]; read?: string }; // `read` is an article in articles.ts
+
 export type Project = {
   slug: string;
   name: string;
@@ -39,6 +42,7 @@ export type Project = {
   code?: string;
   apk?: string; // direct link to the Android file, once it is public
   excerpt?: Excerpt;
+  closer?: Closer;
 };
 
 const gh = "https://github.com/byanujpatel/";
@@ -224,6 +228,19 @@ export const projects: Project[] = [
       path: "Smriti-Health-Companion/blob/main/smriti/clients/llm.py",
       lines: "L107-L112",
       note: "The rule every answer has to follow: cite the date, or say there’s no record.",
+    },
+    closer: {
+      id: "memory",
+      title: "How it remembers",
+      intro: "Smriti no longer runs as a live app. The demo and the code still show how it kept a note and found it again.",
+      points: [
+        ["What it saved", `One fact per note, with its date, the person it’s about and the original words. You confirmed every note first, and exact repeats were skipped. <a href="${gh}Smriti-Health-Companion/blob/main/smriti/clients/memory.py#L49-L84">Storage code</a>`],
+        ["How it found a note again", `It added related Hindi and English words to the question, searched, and put the latest notes next to the results. Only close matches went to the language model. <a href="${gh}Smriti-Health-Companion/blob/main/smriti/services/retrieval_service.py#L10-L60">Search code</a>`],
+        ["Where the dates came from", `The instructions to the model: put the note’s date on every fact, prefer the later note when two disagree, and say “I don’t have a record of that” when the notes don’t answer the question. <a href="${gh}Smriti-Health-Companion/blob/main/smriti/clients/llm.py#L107-L112">Instructions</a>`],
+        ["What Supermemory did", "It stored the notes and searched them, in its cloud or on a local server. Smriti’s own code and prompts split a note into facts, set the date and kept people apart."],
+        ["What it couldn’t do", 'There was no login. You could delete a note on the screen, but changing one only worked through the API. An assistant for customers needs sign-in, a separate space for each customer and a deletion that reaches every copy. <a href="/ai-memory/#example">See that in an example</a>'],
+      ],
+      read: "S02",
     },
   },
   {

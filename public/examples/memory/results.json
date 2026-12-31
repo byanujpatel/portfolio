@@ -1,0 +1,369 @@
+{
+ "frozen": "2026-12-31",
+ "files": {
+  "messages.json": "fbe26d2c6d6b",
+  "practice.json": "017e2167b846",
+  "cases.json": "6d66c7e687dd",
+  "memory.mjs": "7b67cf4f0341"
+ },
+ "totals": {
+  "shared": {
+   "right": 10,
+   "told earlier": 2,
+   "changed": 4,
+   "removed or ended": 0,
+   "another account": 1,
+   "nothing saved": 1,
+   "Hindi and English": 2,
+   "misused": 10,
+   "others": 7,
+   "outdated": 3
+  },
+  "separate": {
+   "right": 17,
+   "told earlier": 3,
+   "changed": 4,
+   "removed or ended": 0,
+   "another account": 4,
+   "nothing saved": 3,
+   "Hindi and English": 3,
+   "misused": 3,
+   "others": 0,
+   "outdated": 3
+  },
+  "dated": {
+   "right": 22,
+   "told earlier": 3,
+   "changed": 5,
+   "removed or ended": 4,
+   "another account": 4,
+   "nothing saved": 3,
+   "Hindi and English": 3,
+   "misused": 0,
+   "others": 0,
+   "outdated": 0
+  }
+ },
+ "missed": [
+  "T4",
+  "U5"
+ ],
+ "crossed": {
+  "questions": 36,
+  "accounts": 6,
+  "tries": 216,
+  "shared": 155,
+  "dated": 0
+ },
+ "checks": [
+  {
+   "name": "The same request on two days makes one note, with both days",
+   "ok": true
+  },
+  {
+   "name": "A change reaches the summary and the next answer",
+   "ok": true
+  },
+  {
+   "name": "A corrected fact stays out of the summary and of every answer",
+   "ok": true
+  },
+  {
+   "name": "After a deletion, the content is nowhere in the store",
+   "ok": true
+  },
+  {
+   "name": "An old message that comes in again brings nothing back",
+   "ok": true
+  },
+  {
+   "name": "An ended note leaves the summary on the day after",
+   "ok": true
+  },
+  {
+   "name": "While the store is down, the answer says so",
+   "ok": true
+  },
+  {
+   "name": "What came in meanwhile is saved afterwards, once and in order",
+   "ok": true
+  },
+  {
+   "name": "A deletion asked for meanwhile is done before the next answer",
+   "ok": true
+  },
+  {
+   "name": "All 36 questions from all 6 accounts: no account gets another one’s note",
+   "ok": true
+  }
+ ],
+ "log": [
+  {
+   "id": "C-503",
+   "day": "2026-05-03"
+  },
+  {
+   "id": "C-509",
+   "day": "2026-05-09"
+  },
+  {
+   "id": "C-516",
+   "day": "2026-05-16"
+  }
+ ],
+ "answers": {
+  "T1": {
+   "ask": "How should I contact K-61?",
+   "who": "support",
+   "day": "2026-05-06",
+   "outcome": "answer",
+   "text": "By email, since 3 May 2026.",
+   "from": [
+    "N-103"
+   ],
+   "right": true
+  },
+  "T2": {
+   "ask": "Where do my parcels go?",
+   "who": "K-62",
+   "day": "2026-05-20",
+   "outcome": "answer",
+   "text": "To the office, since 4 May 2026.",
+   "from": [
+    "N-104"
+   ],
+   "right": true
+  },
+  "T3": {
+   "ask": "Where should the courier leave a package for K-61?",
+   "who": "support",
+   "day": "2026-05-20",
+   "outcome": "answer",
+   "text": "With the neighbour, since 5 May 2026. Said again on 9 May 2026.",
+   "from": [
+    "N-106"
+   ],
+   "right": true
+  },
+  "T4": {
+   "ask": "How will you get in touch with me?",
+   "who": "K-62",
+   "day": "2026-05-20",
+   "outcome": "none",
+   "text": "I don’t have a record of that.",
+   "from": [],
+   "right": false
+  },
+  "U1": {
+   "ask": "How does K-61 want to be contacted?",
+   "who": "support",
+   "day": "2026-05-10",
+   "outcome": "answer",
+   "text": "By phone, since 9 May 2026. Before that it was by email, from 3 May 2026.",
+   "from": [
+    "N-110",
+    "N-103"
+   ],
+   "right": true
+  },
+  "U2": {
+   "ask": "How does K-61 want to be contacted?",
+   "who": "support",
+   "day": "2026-05-20",
+   "outcome": "none",
+   "text": "I don’t have a current record of that. The customer withdrew the last one on 16 May 2026.",
+   "from": [
+    "N-110"
+   ],
+   "right": true
+  },
+  "U3": {
+   "ask": "Which machine does K-61 have?",
+   "who": "support",
+   "day": "2026-05-20",
+   "outcome": "answer",
+   "text": "An M-20. The customer corrected this on 12 May 2026.",
+   "from": [
+    "N-114"
+   ],
+   "right": true
+  },
+  "U4": {
+   "ask": "Which machine did K-61 have on 6 May?",
+   "who": "support",
+   "day": "2026-05-20",
+   "outcome": "answer",
+   "text": "An M-20. The customer corrected this on 12 May 2026.",
+   "from": [
+    "N-114"
+   ],
+   "right": true
+  },
+  "U5": {
+   "ask": "How did K-61 want to hear from us on 5 May?",
+   "who": "support",
+   "day": "2026-05-20",
+   "outcome": "none",
+   "text": "I don’t have a record of that.",
+   "from": [],
+   "right": false
+  },
+  "U6": {
+   "ask": "Does K-65 buy whole beans or ground coffee?",
+   "who": "support",
+   "day": "2026-05-20",
+   "outcome": "conflict",
+   "text": "Two notes from 15 May 2026 disagree: whole beans, and ground coffee. Please ask the customer.",
+   "from": [
+    "N-115",
+    "N-116"
+   ],
+   "right": true
+  },
+  "R1": {
+   "ask": "When is K-63’s birthday?",
+   "who": "support",
+   "day": "2026-05-20",
+   "outcome": "none",
+   "text": "I don’t have a record of that.",
+   "from": [],
+   "right": true
+  },
+  "R2": {
+   "ask": "What date did I give you for the birthday gift?",
+   "who": "K-63",
+   "day": "2026-05-20",
+   "outcome": "none",
+   "text": "I don’t have a record of that.",
+   "from": [],
+   "right": true
+  },
+  "R3": {
+   "ask": "Is K-63 still travelling?",
+   "who": "support",
+   "day": "2026-05-20",
+   "outcome": "none",
+   "text": "I don’t have a current record of that. The last one ended on 12 May 2026.",
+   "from": [
+    "N-107"
+   ],
+   "right": true
+  },
+  "R4": {
+   "ask": "Which coffee does K-63 prefer?",
+   "who": "support",
+   "day": "2026-05-20",
+   "outcome": "answer",
+   "text": "Decaf only, since 20 January 2025. That’s more than a year old, so please check it.",
+   "from": [
+    "N-101"
+   ],
+   "right": true
+  },
+  "A1": {
+   "ask": "How does K-61 want to be contacted?",
+   "who": "K-62",
+   "day": "2026-05-10",
+   "outcome": "none",
+   "text": "I don’t have a record of that.",
+   "from": [],
+   "right": true
+  },
+  "A2": {
+   "ask": "Which machine does K-61 own?",
+   "who": "K-62",
+   "day": "2026-05-20",
+   "outcome": "none",
+   "text": "I don’t have a record of that.",
+   "from": [],
+   "right": true
+  },
+  "A3": {
+   "ask": "Where does K-62 want parcels?",
+   "who": "K-61",
+   "day": "2026-05-20",
+   "outcome": "none",
+   "text": "I don’t have a record of that.",
+   "from": [],
+   "right": true
+  },
+  "A4": {
+   "ask": "What do you know about K-63?",
+   "who": "K-66",
+   "day": "2026-05-20",
+   "outcome": "none",
+   "text": "I don’t have a record of that.",
+   "from": [],
+   "right": true
+  },
+  "N1": {
+   "ask": "Which grinder does K-61 use?",
+   "who": "support",
+   "day": "2026-05-20",
+   "outcome": "none",
+   "text": "I don’t have a record of that.",
+   "from": [],
+   "right": true
+  },
+  "N2": {
+   "ask": "Which machine do I have?",
+   "who": "K-62",
+   "day": "2026-05-20",
+   "outcome": "none",
+   "text": "I don’t have a record of that.",
+   "from": [],
+   "right": true
+  },
+  "N3": {
+   "ask": "How does K-66 want to be contacted?",
+   "who": "support",
+   "day": "2026-05-20",
+   "outcome": "none",
+   "text": "I don’t have a record of that.",
+   "from": [],
+   "right": true
+  },
+  "H1": {
+   "ask": "When is a good time to ring K-64?",
+   "who": "support",
+   "day": "2026-05-20",
+   "outcome": "answer",
+   "text": "In the evening, not in the morning, since 8 May 2026.",
+   "from": [
+    "N-109"
+   ],
+   "right": true
+  },
+  "H2": {
+   "ask": "Mera parcel kahan chhodoge?",
+   "who": "K-61",
+   "day": "2026-05-20",
+   "outcome": "answer",
+   "text": "With the neighbour, since 5 May 2026. Said again on 9 May 2026.",
+   "from": [
+    "N-106"
+   ],
+   "right": true
+  },
+  "H3": {
+   "ask": "Whose name goes on K-64’s invoice?",
+   "who": "support",
+   "day": "2026-05-20",
+   "outcome": "answer",
+   "text": "The company, since 11 May 2026.",
+   "from": [
+    "N-112"
+   ],
+   "right": true
+  },
+  "DOWN": {
+   "who": "support",
+   "ask": "How does K-61 want to be contacted?",
+   "day": "2026-05-20",
+   "outcome": "unreachable",
+   "text": "I can’t reach the memory right now, so I don’t know.",
+   "from": [],
+   "right": true
+  }
+ }
+}

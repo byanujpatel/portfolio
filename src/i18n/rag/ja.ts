@@ -62,7 +62,7 @@ export const ja: RagWords = {
     caption: "同じ{24}問を3つの方法で検索",
     way: "検索方法",
     right: "正しい回答",
-    cameUp: "権限外の記録が出た質問",
+    slip: "権限外の記録が出た質問",
     ways: { plain: "すべてを1つの索引に入れる", filtered: "1つの索引と閲覧権限", routed: "質問ごとに情報源を選ぶ" },
   },
   steps: [

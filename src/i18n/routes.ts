@@ -11,7 +11,7 @@ export type PageKey = "home" | "hire" | "voice" | "automation" | "apps" | Family
 
 // A family gets its page once its words, example and share pictures are ready in all ten languages.
 // Until then nothing can link to it: its topics lead to the section that covers them.
-export const published: Record<Family, boolean> = { rag: true, memory: false, graph: false, private: false };
+export const published: Record<Family, boolean> = { rag: true, memory: true, graph: false, private: false };
 const isLive = (key: PageKey) => published[key as Family] ?? true;
 const allKeys: PageKey[] = ["home", "hire", "voice", "automation", "apps", "rag", "memory", "graph", "private"];
 export const pageKeys = allKeys.filter(isLive);
@@ -52,6 +52,7 @@ const places = {
   "multi-agent": [{ page: "rag", id: "multi-agent" }, { page: "apps", id: "agents" }],
   memory: [{ page: "memory" }, { page: "automation", id: "memory" }],
   supermemory: [{ page: "memory", id: "supermemory" }, { page: "automation", id: "memory" }],
+  "voice-memory": [{ page: "memory", id: "voice" }, { page: "automation", id: "memory" }],
   graph: [{ page: "graph" }, { page: "automation", id: "graph" }],
   neo4j: [{ page: "graph", id: "neo4j" }, { page: "automation", id: "graph" }],
   graphrag: [{ page: "graph", id: "graphrag" }, { page: "automation", id: "graph" }],

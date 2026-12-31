@@ -62,7 +62,7 @@ export const en: RagWords = {
     caption: "The same {24} questions, searched in three ways",
     way: "Search",
     right: "Right answers",
-    cameUp: "A restricted record came up",
+    slip: "A restricted record came up",
     ways: { plain: "One index for everything", filtered: "One index with access rules", routed: "Sources chosen for each question" },
   },
   steps: [

@@ -1,0 +1,100 @@
+import type { MemoryWords } from "../family.ts";
+
+export const en: MemoryWords = {
+  name: "AI memory",
+  title: "AI Agent Memory: Supermemory Integration | Anuj Patel",
+  description: "I build AI agents that remember what customers told them, show the date and let them correct or delete it. With Supermemory or your own database.",
+  h1: "AI agents that remember what your customers told you",
+  lede: "I build assistants that remember what a customer has already told you, show when it was recorded and let them correct it.",
+  kinds: "What should it remember?",
+  ask: "Can our assistant remember what a customer told us weeks ago, show when they said it and forget it when they ask?",
+  reply: "Yes. Each memory is a short note with the customer’s own words, the day and the account it belongs to. A newer note replaces an older one, and a deleted note is gone from every answer.",
+  parts: {
+    conversation: {
+      title: "The current chat",
+      ask: "What did I say a minute ago?",
+      text: "The assistant reads the messages of this chat. When the chat ends, they’re gone, unless something from it is saved.",
+      limit: "Long chats get shortened along the way. What matters later belongs in a note.",
+    },
+    customer: {
+      title: "Memory of one customer",
+      ask: "What did this customer tell us last month?",
+      text: "One note holds one fact, the customer’s words, the day and the account. You decide what may be saved, who may see it and when it ends.",
+      limit: "Smriti kept personal health notes, without customer accounts. The example below adds the rules a support team needs.",
+    },
+    company: {
+      title: "Company knowledge",
+      ask: "What’s our returns policy?",
+      text: "Everyone with access reads the same documents, and no chat changes them. That’s a job for RAG.",
+      limit: "Support often needs both: the policy from a document, and what this customer was promised from memory.",
+    },
+    voice: {
+      title: "Memory for voice agents",
+      ask: "Can the phone agent remember the last call?",
+      text: "After a call, a few facts are saved with the date. On the next call, the agent reads them before it answers.",
+      limit: "Tell callers what you save. Vani, my voice tutor, shows notes during a lesson and keeps none of them afterwards, so this would be new work.",
+    },
+    supermemory: {
+      title: "Supermemory or your own database",
+      ask: "Where are the notes kept?",
+      text: "Supermemory stores and searches them, in its cloud or on your own server. A database such as Postgres works too. Then the search is built with your app.",
+      limit: "In Smriti, Supermemory stored and searched the notes. Picking out the facts and checking the dates was Smriti’s own code.",
+    },
+  },
+  example: {
+    title: "What changed, and when",
+    intro: "An invented shop remembers what its customers say. Each answer shows the day, and people only reach their own notes. A short script gives the answers, without a language model and without Supermemory, so you can run it and get the same result.",
+    cases: {
+      changed: { who: "Support asks on {2026-05-10}", ask: "How does K-61 want to be contacted?", answer: "By phone, since {2026-05-09}. Before that it was by email, from {2026-05-03}." },
+      withdrawn: { title: "The customer takes it back", who: "Support asks on {2026-05-20}", ask: "How does K-61 want to be contacted?", answer: "I don’t have a current record of that. The customer withdrew the last one on {2026-05-16}." },
+      corrected: { title: "The customer corrects a mistake", who: "Support asks on {2026-05-20}", ask: "Which machine does K-61 have?", answer: "An M-20. The customer corrected this on {2026-05-12}.", note: "No answer uses the wrong machine any more, even for the days before the correction." },
+      deleted: { title: "The customer wants it deleted", who: "Support asks on {2026-05-20}", ask: "When is K-63’s birthday?", answer: "I don’t have a record of that.", note: "K-63 had it deleted on {2026-05-14}. Notes, summary and saved answers no longer have it." },
+      other: { title: "Another customer asks", who: "K-62 asks on {2026-05-10}", ask: "How does K-61 want to be contacted?", answer: "I don’t have a record of that.", note: "Everyone only reaches their own notes. The reply sounds the same as when nothing is saved." },
+      missing: { title: "Nobody ever said", who: "Support asks on {2026-05-20}", ask: "Which grinder does K-61 use?", answer: "I don’t have a record of that.", note: "There’s no note about a grinder, so there’s no guess." },
+      down: { title: "The memory can’t be reached", who: "Support asks on {2026-05-20}", ask: "How does K-61 want to be contacted?", answer: "I can’t reach the memory right now, so I don’t know.", note: "A failure never sounds like “no record”. What customers say meanwhile is saved afterwards." },
+    },
+    sources: {
+      "N-103": "“Please email me about my orders.” Said on {2026-05-03}",
+      "N-110": "“Call me instead, I rarely read email.” Said on {2026-05-09}",
+      "N-114": "“My machine is the M-20.” Said on {2026-05-12}",
+    },
+    after: "The questions were fixed before the first run. A fact it shouldn’t give is someone else’s, a deleted one or one that no longer holds. The third way missed {2} questions, because they used other words than the notes. All {36} questions, practice included, were also asked from {6} accounts: with the third way, nobody got someone else’s note.",
+  },
+  log: {
+    caption: "How K-61 wants to be contacted",
+    lines: {
+      "C-503": ["Please email me about my orders.", "Saved: by email"],
+      "C-509": ["Call me instead, I rarely read email.", "Replaced: by phone"],
+      "C-516": ["It doesn’t matter how you reach me. Please drop that preference.", "Withdrawn: no preference"],
+    },
+  },
+  table: {
+    caption: "The same {24} questions, with three kinds of memory",
+    way: "Memory",
+    right: "Right answers",
+    slip: "Gave a fact it shouldn’t",
+    ways: { shared: "One list for everyone", separate: "A list for each customer", dated: "Notes with a day and a status" },
+  },
+  steps: [
+    ["A 15-minute call.", "What should it remember, about whom, and what must it never keep?"],
+    ["Days 1–3.", "A working prototype with made-up customers, so no personal data is needed."],
+    ["Then production.", "Your sign-in, a separate space for each customer, correction and deletion, and tests with two accounts."],
+  ],
+  scope: {
+    prototype: "One kind of note, a few test accounts, and a screen where you see, correct and delete what it saved.",
+    production: "Your sign-in, consent, an end date for notes, deletion that reaches every copy, and a plan for when the memory is down.",
+    cost: "How many customers and channels there are, what it has to remember, where that is stored, and which privacy rules apply. Storage and model fees are separate.",
+  },
+  faqs: [
+    ["Can you add memory to our chatbot or AI agent?", "Yes. I’m Anuj Patel, a freelance AI engineer. I add memory to the assistant, chatbot or phone agent you already have, or build a new one with it. The first 15-minute call is free. You usually get a working prototype in 2–3 days."],
+    ["What is AI memory?", "It’s what an assistant keeps about one person between conversations: a preference, a promise, a problem from last month. Before it answers, it looks up the notes that fit, so customers don’t have to repeat themselves."],
+    ["What’s the difference between AI memory and RAG?", "RAG searches documents that many people share, such as policies and manuals. Memory belongs to one person and changes when they say something new. A support assistant often uses both."],
+    ["Have you worked with Supermemory?", "Yes, in Smriti, an app for personal health notes. Supermemory stored and searched the notes, in its cloud or on a local server. The code is on GitHub. The app itself is retired, and a video shows how it worked."],
+    ["Can a customer have their notes deleted?", 'Yes, and the deletion has to reach every copy: notes, search, summaries and saved answers. Backups need an end date of their own. In Supermemory, “forget” hides a fact from search and keeps its history. To remove it for good, you delete the document or the customer’s whole space, as <a href="https://supermemory.ai/docs/overview/security" target="_blank" rel="noopener">its documentation</a> explains.'],
+    ["Can one customer see what another one said?", "They must not. Each customer gets a separate space, and the account comes from the sign-in, never from the text of a question. We test that with several accounts before launch."],
+    ["Supermemory or our own database?", "Supermemory is quicker to start with and brings its own search. Your own database takes more building and gives you full control over every copy. We decide by where your data may be stored and what you already run."],
+    ["Does it work when customers mix languages?", "Yes, when the search knows both. Smriti searches Hindi and English words together, and {3} of the {24} example questions mix them. We test yours with the way your customers really talk."],
+    ["What should it never remember?", "Passwords, card numbers and anything it doesn’t need. For health data and other sensitive facts, check first which rules apply to you. Customers should know what is saved and be able to say no."],
+  ],
+  end: ["What do your customers keep repeating?", "Book 15 minutes and tell me. I’ll tell you honestly whether memory would help, and what you could be using in 2–3 days."],
+};

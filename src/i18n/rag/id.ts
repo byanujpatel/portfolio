@@ -62,7 +62,7 @@ export const id: RagWords = {
     caption: "{24} pertanyaan yang sama, dicari dengan tiga cara",
     way: "Pencarian",
     right: "Jawaban benar",
-    cameUp: "Catatan terbatas ikut muncul",
+    slip: "Catatan terbatas ikut muncul",
     ways: { plain: "Satu indeks untuk semua", filtered: "Satu indeks dengan hak akses", routed: "Sumber dipilih per pertanyaan" },
   },
   steps: [
