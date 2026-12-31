@@ -3,6 +3,7 @@
 // scripts/check-chat.mjs asks all of them in every language, both ways.
 import { langs, pagePath, published, to, words, type Family, type Lang, type Topic } from "../i18n/index.ts";
 import type { SectionId } from "../i18n/words.ts";
+import { graph } from "../i18n/graph/index.ts";
 import { sections } from "./hire.ts";
 import { site } from "./site.ts";
 
@@ -255,9 +256,14 @@ const full = (lang: Lang, text: string) => (/[.。!?]$/.test(text) ? text : text
 // The checked answer in the language of the question, with one address that works. Undefined when it is about something else.
 export function checkedAnswer(question: string, page: Lang) {
   const intent = intentOf(question);
-  if (!intent) return;
   const lang = languageOf(question, page);
   const say = answers[lang];
+  if (!intent) {
+    if (!published.graph || !/neo4j|graph[ -]?rag/i.test(question)) return;
+    const url = site.url + to(lang, "graph");
+    const text = join(lang, say.graph, say.example, graph[lang].parts.neo4j.ask);
+    return { intent: "graph" as const, lang, url, answer: text + " " + url };
+  }
   // Asked for a client's code without a word about graphs, the list of his work is the better address.
   const graphs = intent !== "private" || says.graph.test(question);
   const { topic, id, example } = graphs ? target[intent] : target.infolanze;

@@ -79,6 +79,14 @@ for (const mode of ["normal", "fallback"]) {
       checks++;
     }
   }
+  for (const lang of Object.keys(questions)) for (const q of ["Neo4j?", "GraphRAG", "Graph RAG"]) {
+    const reply = await ask(q, lang);
+    assert.equal(reply.mode, "checked");
+    assert.match(reply.answer, /S-12/);
+    const url = reply.answer.split(" ").at(-1);
+    assert(live(url));
+    assert.equal(new URL(url).pathname, (lang === "en" ? "/" : "/" + lang + "/") + "graphrag-neo4j/");
+  }
   assert.equal(calls, 0, "the model was asked something it shouldn’t answer");
 }
 for (const [intent, langs] of Object.entries(others)) for (const [lang, list] of Object.entries(langs)) for (const q of list) assert.equal(intentOf(q), intent, `${lang}: ${q}`);
@@ -104,7 +112,7 @@ for (const [how, fail] of Object.entries({
   "no network": () => { throw new TypeError("fetch failed"); },
 })) {
   model = fail;
-  for (const [question, lang, path] of [["Do you know Neo4j?", "en", "graph"], ["Können Sie KI auf eigenen Servern betreiben?", "de", "on-premises"], ["Vous faites du RAG sur nos documents ?", "fr", "rag"], ["¿Haces agentes de voz?", "es", "voz"], ["Lavori con Supermemory?", "it", "memor"], ["Doe je fine-tuning?", "nl", "tuning"], ["Você cria sites?", "pt", "websites|agentes-e-apps"], ["業務の自動化を頼めますか？", "ja", "automation"], ["Neo4j도 다루시나요?", "ko", "graph"], ["Bisa membuat situs web?", "id", "websites"]]) {
+  for (const [question, lang, path] of [["What about private AI?", "en", "private"], ["Können Sie KI auf eigenen Servern betreiben?", "de", "on-premises"], ["Vous faites du RAG sur nos documents ?", "fr", "rag"], ["¿Haces agentes de voz?", "es", "voz"], ["Lavori con Supermemory?", "it", "memor"], ["Doe je fine-tuning?", "nl", "tuning"], ["Você cria sites?", "pt", "websites|agentes-e-apps"], ["業務の自動化を頼めますか？", "ja", "automation"], ["음성 AI", "ko", "phone"], ["Bisa membuat situs web?", "id", "websites"]]) {
     const { answer, mode } = await ask(question, lang);
     assert.equal(mode, "fallback", how);
     const url = answer.match(/https?:\/\/\S+/)?.[0];
@@ -118,4 +126,4 @@ assert.equal((await ask("", "en", "{")).status, 400);
 assert.equal((await ask("  ", "en")).status, 400);
 assert.equal((await ask(5, "en")).status, 400);
 assert.equal((await ask("a".repeat(601), "en")).status, 413);
-console.log(`${checks} checks: ${intents.length} questions in ${Object.keys(questions).length} languages, with the model working and with it down. No real model was asked.`);
+console.log(`60 additional graph checks passed. ${checks} checks: ${intents.length} questions in ${Object.keys(questions).length} languages, with the model working and with it down. No real model was asked.`);
