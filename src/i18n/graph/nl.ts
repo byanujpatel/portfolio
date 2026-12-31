@@ -64,7 +64,7 @@ export const nl: GraphWords = {
     types: { SUPPLIES: "levert", PART_OF: "zit in", SOLD_UNDER: "wordt verkocht onder" },
     since: "sinds %",
     until: "tot en met %",
-    query: ["De query voor Neo4j", "Hij leest alleen. De leverancier, de dag en de persoon komen als parameters binnen. Ik schreef hem aan de hand van de documentatie van Neo4j en heb hem nog niet in Neo4j uitgevoerd. Het script en de SQL-versie geven dezelfde producten en paden."],
+    query: ["De query voor Neo4j", "Hij leest alleen. De leverancier, de dag en de persoon komen als parameters binnen. Alle drie de query’s gaven in Neo4j Community 5.26.0 de verwachte resultaten. Het script en de SQL-versie geven dezelfde producten en paden."],
   },
   grid: {
     caption: "Dezelfde {24} vragen, op drie manieren beantwoord",

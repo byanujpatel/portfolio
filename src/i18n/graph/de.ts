@@ -64,7 +64,7 @@ export const de: GraphWords = {
     types: { SUPPLIES: "liefert", PART_OF: "steckt in", SOLD_UNDER: "wird verkauft unter" },
     since: "seit %",
     until: "bis %",
-    query: ["Die Abfrage für Neo4j", "Sie liest nur. Lieferant, Tag und Person kommen als Parameter dazu. Ich habe sie nach der Dokumentation von Neo4j geschrieben und noch nicht in Neo4j ausgeführt. Das Skript und die SQL-Version liefern dieselben Produkte und Wege."],
+    query: ["Die Abfrage für Neo4j", "Sie liest nur. Lieferant, Tag und Person kommen als Parameter dazu. Alle drei Abfragen lieferten in Neo4j Community 5.26.0 die erwarteten Ergebnisse. Das Skript und die SQL-Version liefern dieselben Produkte und Wege."],
   },
   grid: {
     caption: "Dieselben {24} Fragen, auf drei Arten beantwortet",

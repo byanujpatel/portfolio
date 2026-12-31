@@ -64,7 +64,7 @@ export const id: GraphWords = {
     types: { SUPPLIES: "memasok", PART_OF: "bagian dari", SOLD_UNDER: "dijual dengan" },
     since: "sejak %",
     until: "sampai %",
-    query: ["Kueri untuk Neo4j", "Kueri ini hanya membaca. Pemasok, tanggal, dan orangnya masuk sebagai parameter. Saya menulisnya dari dokumentasi Neo4j dan belum menjalankannya di Neo4j. Skrip dan versi SQL memberi produk dan jalur yang sama."],
+    query: ["Kueri untuk Neo4j", "Kueri ini hanya membaca. Pemasok, tanggal, dan orangnya masuk sebagai parameter. Ketiga kueri memberikan hasil yang diharapkan di Neo4j Community 5.26.0. Skrip dan versi SQL memberi produk dan jalur yang sama."],
   },
   grid: {
     caption: "{24} pertanyaan yang sama, dijawab dengan tiga cara",

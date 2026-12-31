@@ -44,7 +44,7 @@ ONE QUESTION, STEP BY STEP: Which products depend on supplier S-12?  (asked by p
 
 Answer: M-20, M-30 and M-60. I can’t rule out M-50 and M-80, because I find no supplier for P-36 and P-39 in the records you can open.
 graph.sql asks the same in SQL. SQLite 3.54 gave these three products and paths too.
-graph.cypher has the rows and the questions for Neo4j. It’s written from Neo4j’s documentation and hasn’t been run there yet.
+graph.cypher has the rows and the questions for Neo4j. All three queries returned the expected results in Neo4j Community 5.26.0.
 
 
 THE NEXT QUESTION NEEDS THE CLAUSES TOO
