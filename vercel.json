@@ -1,9 +1,16 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "byanujpatel.vercel.app" }],
+      "destination": "https://www.byanujpatel.online/$1",
+      "permanent": true
+    },
     { "source": "/about(/?)", "destination": "/my-story/", "permanent": true },
     { "source": "/(blog|writing)(/?)", "destination": "/guides/", "permanent": true },
     { "source": "/contact(/?)", "destination": "/#contact", "permanent": true },
+    { "source": "/(100|100-days)(/.*)?", "destination": "/my-story/", "permanent": true },
     { "source": "/sitemap.xml", "destination": "/sitemap-index.xml", "permanent": true }
   ],
   "headers": [

@@ -315,6 +315,7 @@ html:not(.js) #show-all { display: none; }
 .example > p { max-width: 39em; margin: 7px 0; color: var(--muted); font-size: 18px; line-height: 1.5; }
 .example:target h3 { text-decoration: underline; text-decoration-color: var(--signal); text-underline-offset: 5px; }
 .proof-link { display: inline-block; padding: 6px 0; }
+.proof-link + .proof-link { margin-left: 20px; }
 .sample h4 { margin-bottom: 10px; }
 .build-next { margin: 30px 0; padding: 18px 0; border-block: 1px solid var(--rule); }
 .build-next .seealso { margin-top: 4px; }
@@ -717,7 +718,7 @@ dialog::backdrop { background: #0e1528c7; }
   html:is(:lang(ja), :lang(ko)) .say { font-size: 20px; }
   html:lang(ja) .x.brief h3 { font-size: 18px; }
   html:is(:lang(ja), :lang(ko)) .lead p:first-child { font-size: 18.5px; }
-  html:is(:lang(ja), :lang(ko)) .claim { font-size: 23px; }
+  html:is(:lang(ja), :lang(ko)) .claim { font-size: 24px; }
   .intro { font-size: 19px; }
   .prose { font-size: 18px; }
   .posts > li { grid-template-columns: 1fr; }

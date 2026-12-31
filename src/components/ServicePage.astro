@@ -7,7 +7,7 @@ import Shot from "./Shot.astro";
 import { site, go } from "../data/site";
 import { faqSchema, personId, plain, trail } from "../data/portfolio";
 import { specialtyTargets } from "../data/hire";
-import { findProject, projectPath } from "../data/projects";
+import { dailyYou, findProject, projectPath } from "../data/projects";
 import { about, headline, pagePath, words, type Lang, type PageKey } from "../i18n";
 
 export type Card = { title: string; href?: string; html: string };
@@ -94,7 +94,7 @@ const schema = {
               <h3>{title}</h3>
               <p>{text}</p>
               {project && <a class="t proof-link" href={projectPath(project)} hreflang="en">{findProject(project).name}{note} →</a>}
-              {id === "websites" && <a class="t proof-link" href={pagePath(lang, "home")}>{ui.home} →</a>}
+              {id === "websites" && <><a class="t proof-link" href={pagePath(lang, "home")}>{ui.home} →</a> <a class="t proof-link" href={projectPath(dailyYou.slug)} hreflang="en">{dailyYou.name}{note} →</a></>}
               {id === "fine-tuning" && <a class="t proof-link" href={pagePath(lang, "hire")}>{hire.name} →</a>}
               {id === "rag" && (
                 <div class="faq sample">
