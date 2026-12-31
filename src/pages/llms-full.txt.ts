@@ -1,5 +1,6 @@
 // Everything on the site as plain text, for AI search and assistants. Built from the same data as the pages.
 import type { APIRoute } from "astro";
+import { missed } from "../../public/examples/invoices/results.json" with { type: "json" };
 import { articles } from "../data/articles";
 import { site, socials, client, daily, experience, faqs, journey, now, offClock, services, guides, dailyYou } from "../data/site";
 import { offerIds, offers, progress, proof, quote, sectionIds, sections, statusOf, work, workIds, workStatus } from "../data/hire";
@@ -8,6 +9,7 @@ import { applications, plain as noLinks, rolePath } from "../data/portfolio";
 import { families } from "../data/families";
 import { about, bare, localLangs, locals, pageKeys, pagePath, to, words, type LocalLang, type PageKey } from "../i18n";
 import { familyWords, liveFamilies, type FamilyWords } from "../i18n/families";
+import { proofWords } from "../i18n/proof";
 
 export const prerender = true;
 const page = (path: string) => site.url + path;
@@ -17,6 +19,7 @@ const links: Record<string, string> = { picked: ` Video: ${proof.residency}`, fi
 const shows = (item: Parameters<typeof statusOf>[0]) =>
   item.project ? `Shown by ${item.project === dailyYou.slug ? dailyYou.name : findProject(item.project).name} (${status[progress[item.project]]}): ${page(projectPath(item.project))}` : `${status[statusOf(item)]}.`;
 
+const { invoice, website } = proofWords("en");
 const wordsOf = (lang: LocalLang, key: PageKey) => {
   const family = liveFamilies.find((name) => name === key);
   return family ? familyWords(family, lang) : locals[lang][key as "home"];
@@ -111,6 +114,16 @@ ${toolIndex.map((t) => `- ${t.tool}: ${t.projects.map((p) => p.name).join(", ")}
 
 ## Services
 ${services.map((s) => `- ${s.name}: ${s.text} ${page(`/${s.slug}/`)}`).join("\n")}
+
+### ${invoice.title}
+${invoice.intro} ${status.example}.
+${Object.values(invoice.steps).map(([name, text], i) => `${i + 1}. ${name}. ${text}`).join("\n")}
+${Object.entries(invoice.checklist.rows).map(([id, [situation, out]]) => `- ${situation}: ${missed.includes(id) ? invoice.miss + " " : ""}${out}.`).join("\n")}
+${invoice.after}
+Page: ${page(pagePath("en", "automation") + "#invoice")} All results: ${page("/examples/invoices/results.txt")}
+
+### ${website.title}
+${Object.values(website.parts).map(([name, text]) => `- ${name}: ${text}`).join("\n")}
 
 ${sectionIds
   .map((id) => {

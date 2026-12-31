@@ -324,6 +324,9 @@ html:not(.js) #show-all { display: none; }
 .scope { margin-top: 22px; border-top: 1px solid var(--rule); }
 .faq.scope details:first-child summary { padding-top: 17px; }
 .sample h4 { margin-bottom: 10px; }
+.phones { max-width: 520px; margin-bottom: 26px; }
+.phones img { display: block; width: 100%; height: auto; }
+.phones figcaption { margin-top: 10px; color: var(--muted); font-size: 16px; }
 .build-next { margin: 30px 0; padding: 18px 0; border-block: 1px solid var(--rule); }
 .build-next .seealso { margin-top: 4px; }
 .seealso { display: flex; flex-wrap: wrap; gap: 8px 28px; }
@@ -346,6 +349,12 @@ html:not(.js) #show-all { display: none; }
 .log .path > li { padding-bottom: 20px; }
 .log .path p { max-width: 30em; }
 .then { color: var(--muted); }
+/* A setup that exists: which step runs on the phone and which on the Mac */
+.where > li { padding-bottom: 20px; }
+.path.where p { max-width: 34em; font-size: 18.5px; font-weight: 400; line-height: 1.5; letter-spacing: 0; text-wrap: pretty; }
+.path.where .when { font-size: 16px; }
+.where .mac::before { background: var(--ink); }
+.told td b { color: var(--ink); font-weight: 600; }
 .cases .from li, .cases .from li:last-child { padding: 0; }
 .cases .from li::before { content: none; }
 .cases .note { margin-top: 12px; }
@@ -356,6 +365,8 @@ html:not(.js) #show-all { display: none; }
 .counts thead th { color: var(--muted); font-size: 16px; font-weight: 400; vertical-align: bottom; }
 .counts td { font: 500 18px var(--code); }
 .counts th:not(:first-child) { width: 29%; }
+.counts.told th:not(:first-child) { width: 44%; }
+.counts.told td { font: inherit; color: var(--muted); }
 .counts.grid thead th:not(:first-child) { width: 20%; }
 .counts.grid .sum > * { font-weight: 600; }
 .way { font: 500 0.93em/1.5 var(--code); letter-spacing: -0.03em; color: var(--ink); }

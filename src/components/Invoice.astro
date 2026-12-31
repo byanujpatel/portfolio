@@ -1,0 +1,34 @@
+---
+// An invoice on its way to accounting, on the automation page. The words are in ../i18n/proof/, and what happened to each
+// invoice comes from the example, so a mistake it makes is marked here without anyone having to remember it.
+import { totals, missed } from "../../public/examples/invoices/results.json" with { type: "json" };
+import { whole, words, type Lang } from "../i18n";
+import { proofWords } from "../i18n/proof";
+
+const { lang } = Astro.props as { lang: Lang };
+const { title, intro, steps, checklist, miss, table, after } = proofWords(lang).invoice;
+const { family: labels, status } = words[lang];
+const folder = "/examples/invoices/", note = lang === "en" ? "" : " (EN)";
+---
+<section class="sec w two" id="invoice">
+  <h2>{title}</h2>
+  <div>
+    <p class="intro">{intro}</p>
+    <ol class="path where">{Object.values(steps).map(([name, text]) => <li><b class="when">{name}</b><p>{text}</p></li>)}</ol>
+    <table class="counts told">
+      <caption>{checklist.caption}</caption>
+      <thead><tr><th scope="col">{checklist.situation}</th><th scope="col">{checklist.out}</th></tr></thead>
+      <tbody>{Object.entries(checklist.rows).map(([id, [situation, out]]) => <tr><th scope="row">{situation}</th><td>{missed.includes(id) && <b>{miss}</b>} {whole(out)}</td></tr>)}</tbody>
+    </table>
+    <table class="counts">
+      <caption>{table.caption}</caption>
+      <thead><tr><th scope="col">{table.way}</th><th scope="col">{table.right}</th><th scope="col">{table.slip}</th></tr></thead>
+      <tbody>{(["plain", "checked", "safe"] as const).map((way) => <tr><th scope="row">{table.ways[way]}</th><td>{totals[way].right}</td><td>{totals[way].wrong}</td></tr>)}</tbody>
+    </table>
+    <p class="after">{after}</p>
+    <div class="seealso shown">
+      {([["results.txt", "results"], ["invoices.json", "data"], ["workflow.mjs", "code"]] as const).map(([file, label]) => <a class="t" href={folder + file} hreflang="en">{labels[label]}{note}</a>)}
+      <span>{status.example}</span>
+    </div>
+  </div>
+</section>

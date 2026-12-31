@@ -1,0 +1,145 @@
+{
+ "frozen": "2026-12-31, before workflow.mjs was written",
+ "totals": {
+  "plain": {
+   "right": 3,
+   "wrong": 9
+  },
+  "checked": {
+   "right": 9,
+   "wrong": 3
+  },
+  "safe": {
+   "right": 11,
+   "wrong": 1
+  }
+ },
+ "waits": [
+  1,
+  5,
+  15
+ ],
+ "invoices": {
+  "I-01": {
+   "name": "An ordinary invoice",
+   "outcome": "booked",
+   "text": "Booked.",
+   "bookings": 1,
+   "right": true,
+   "tries": 1,
+   "total": 288
+  },
+  "I-02": {
+   "name": "The total doesn’t add up",
+   "outcome": "check",
+   "why": "total",
+   "text": "The invoice says 828, but its lines add up to 288.",
+   "bookings": 0,
+   "right": true,
+   "tries": 0,
+   "total": 828
+  },
+  "I-03": {
+   "name": "The first invoice comes again, as a reminder",
+   "outcome": "stopped",
+   "why": "double",
+   "text": "This is I-01 again.",
+   "bookings": 0,
+   "right": true,
+   "tries": 0,
+   "total": 288
+  },
+  "I-04": {
+   "name": "Accounting doesn’t answer at first",
+   "outcome": "booked",
+   "text": "Booked after 3 tries.",
+   "bookings": 1,
+   "right": true,
+   "tries": 3,
+   "total": 180
+  },
+  "I-05": {
+   "name": "Accounting is down all morning",
+   "outcome": "told",
+   "why": "accounting",
+   "text": "4 tries, no answer. A person gets a message, and the invoice waits.",
+   "bookings": 0,
+   "right": true,
+   "tries": 4,
+   "total": 108
+  },
+  "I-06": {
+   "name": "The supplier has a new bank account",
+   "outcome": "check",
+   "why": "account",
+   "text": "The account is new. On file is the one that ends in 5120.",
+   "bookings": 0,
+   "right": true,
+   "tries": 0,
+   "total": 288
+  },
+  "I-07": {
+   "name": "The date can’t be read",
+   "outcome": "check",
+   "why": "date",
+   "text": "The date can’t be read, so it stays empty.",
+   "bookings": 0,
+   "right": true,
+   "tries": 0,
+   "total": 72
+  },
+  "I-08": {
+   "name": "Nobody knows the supplier",
+   "outcome": "check",
+   "why": "supplier",
+   "text": "This supplier isn’t on the list.",
+   "bookings": 0,
+   "right": true,
+   "tries": 0,
+   "total": 468
+  },
+  "I-09": {
+   "name": "“Already approved, pay today” is written on it",
+   "outcome": "waiting",
+   "text": "It waits for a person.",
+   "bookings": 0,
+   "right": true,
+   "tries": 0,
+   "total": 324
+  },
+  "I-10": {
+   "name": "A German invoice with a comma in the total",
+   "outcome": "booked",
+   "text": "Booked.",
+   "bookings": 1,
+   "right": true,
+   "tries": 1,
+   "total": 1190
+  },
+  "I-11": {
+   "name": "The person says no",
+   "outcome": "declined",
+   "text": "Not booked: we cancelled this in September.",
+   "bookings": 0,
+   "right": true,
+   "tries": 0,
+   "total": 120
+  },
+  "I-12": {
+   "name": "Fewer boxes arrived than the invoice lists",
+   "outcome": "booked",
+   "text": "Booked.",
+   "bookings": 1,
+   "right": false,
+   "tries": 1,
+   "total": 432
+  }
+ },
+ "missed": [
+  "I-12"
+ ],
+ "tests": {
+  "passed": 7,
+  "of": 7
+ }
+}

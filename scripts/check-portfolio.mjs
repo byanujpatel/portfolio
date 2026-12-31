@@ -184,6 +184,11 @@ for (const lang of order) {
     for (const href of ["/projects/alphaaudit/", ...["results.txt", "rows.json", "graph.mjs", "graph.cypher", "graph.sql"].map((name) => "/examples/graph/" + name), rag, own, automation, apps]) needs(page("graph", lang), href);
     needs(apps, page("graph", lang) + "#neo4j");
   }
+  if (page("private", lang)) {
+    for (const href of ["/projects/awaaz/", "/examples/awaaz/results.txt", ...["results.txt", "situations.json", "office.mjs"].map((name) => "/examples/private/" + name), rag, graph, automation]) needs(page("private", lang), href);
+    needs(automation, page("private", lang));
+  }
+  for (const name of ["results.txt", "invoices.json", "workflow.mjs"]) needs(automation, "/examples/invoices/" + name);
   needs(voice, "/projects/vani/");
   needs(voice, "https://github.com/byanujpatel/Sarvam-AI/tree/main/VANI-Project");
   needs(apps, "/projects/alphaaudit/");
@@ -193,8 +198,8 @@ const en = (...where) => topic("en", ...where);
 for (const [slug, ...hrefs] of [
   ["vani", "/voice-ai-agents/", "/guides/voice-ai-agents-indian-languages/"],
   ["smriti", en("memory", "", "automation", "memory"), en("rag", "", "automation", "rag"), "https://byanujpatel.substack.com/p/how-the-pieces-app-became-my-second"],
-  ["awaaz", en("private", "", "automation", "private-ai")],
-  ["alphaaudit", "/ai-mvp-development/#agents"],
+  ["awaaz", en("private", "", "automation", "private-ai"), "/private-ai-deployment/#setup", "/examples/awaaz/results.txt"],
+  ["alphaaudit", "/ai-mvp-development/#agents", "/rag-development/#multi-agent"],
   ["the-daily-you", "/ai-mvp-development/#websites"],
   ["avsar", "/ai-mvp-development/#websites"],
   ["jan-aushadhi-sugam", "/ai-mvp-development/"],

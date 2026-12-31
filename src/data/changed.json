@@ -1,11 +1,11 @@
 {
   "/": {
     "on": "2026-12-31",
-    "print": "33372b6a2961"
+    "print": "8a0d3c763b5e"
   },
   "/ai-automation/": {
     "on": "2026-12-31",
-    "print": "6b337ad523da"
+    "print": "297396374de7"
   },
   "/ai-memory/": {
     "on": "2026-12-31",
@@ -13,7 +13,7 @@
   },
   "/ai-mvp-development/": {
     "on": "2026-12-31",
-    "print": "622403d119bc"
+    "print": "a0851b251bba"
   },
   "/de/": {
     "on": "2026-12-31",
@@ -25,11 +25,11 @@
   },
   "/de/ki-agenten-und-apps/": {
     "on": "2026-12-31",
-    "print": "d0070408bf02"
+    "print": "2a60c032bcad"
   },
   "/de/ki-automatisierung/": {
     "on": "2026-12-31",
-    "print": "63b025495f16"
+    "print": "e2af8021f118"
   },
   "/de/ki-freelancer/": {
     "on": "2026-12-31",
@@ -38,6 +38,10 @@
   "/de/ki-gedaechtnis/": {
     "on": "2026-12-31",
     "print": "2a722657027a"
+  },
+  "/de/ki-on-premises/": {
+    "on": "2026-12-31",
+    "print": "a70be8d35ddf"
   },
   "/de/ki-telefonassistent/": {
     "on": "2026-12-31",
@@ -57,11 +61,11 @@
   },
   "/es/agentes-y-apps-de-ia/": {
     "on": "2026-12-31",
-    "print": "f1280263c588"
+    "print": "502f53f9fbe7"
   },
   "/es/automatizacion-con-ia/": {
     "on": "2026-12-31",
-    "print": "de79ad1339ba"
+    "print": "e0046e355dfb"
   },
   "/es/desarrollador-ia-freelance/": {
     "on": "2026-12-31",
@@ -74,6 +78,10 @@
   "/es/graphrag-neo4j/": {
     "on": "2026-12-31",
     "print": "31e674ce1a33"
+  },
+  "/es/ia-en-servidores-propios/": {
+    "on": "2026-12-31",
+    "print": "2a0b88914dd0"
   },
   "/es/memoria-ia/": {
     "on": "2026-12-31",
@@ -89,11 +97,11 @@
   },
   "/fr/agents-et-applications-ia/": {
     "on": "2026-12-31",
-    "print": "26d8bc92d1df"
+    "print": "6a475e507557"
   },
   "/fr/automatisation-ia/": {
     "on": "2026-12-31",
-    "print": "75b98d0d75ce"
+    "print": "ebaa5e3a59ae"
   },
   "/fr/developpement-rag/": {
     "on": "2026-12-31",
@@ -102,6 +110,10 @@
   "/fr/graphrag-neo4j/": {
     "on": "2026-12-31",
     "print": "9fa3a4a39a6c"
+  },
+  "/fr/ia-sur-site/": {
+    "on": "2026-12-31",
+    "print": "d6dc0c0be8d6"
   },
   "/fr/ingenieur-ia-freelance/": {
     "on": "2026-12-31",
@@ -139,6 +151,10 @@
     "on": "2026-12-31",
     "print": "7957476dfcbd"
   },
+  "/id/ai-di-server-sendiri/": {
+    "on": "2026-12-31",
+    "print": "08faef7c7212"
+  },
   "/id/ai-voice-agent/": {
     "on": "2026-12-31",
     "print": "53f9f4ee3a37"
@@ -153,7 +169,7 @@
   },
   "/id/jasa-ai-agent/": {
     "on": "2026-12-31",
-    "print": "60f2cfceb5b5"
+    "print": "27e69bc4b8ae"
   },
   "/id/memori-ai/": {
     "on": "2026-12-31",
@@ -161,7 +177,7 @@
   },
   "/id/otomatisasi-ai/": {
     "on": "2026-12-31",
-    "print": "a66b77711721"
+    "print": "d50920d5bf73"
   },
   "/id/pengembangan-rag/": {
     "on": "2026-12-31",
@@ -173,7 +189,7 @@
   },
   "/it/agenti-e-app-ai/": {
     "on": "2026-12-31",
-    "print": "b472196473f3"
+    "print": "132705839fb3"
   },
   "/it/agenti-vocali-ai/": {
     "on": "2026-12-31",
@@ -185,11 +201,15 @@
   },
   "/it/automazione-ai/": {
     "on": "2026-12-31",
-    "print": "c5ec99206a8e"
+    "print": "a46805e9ac7f"
   },
   "/it/graphrag-neo4j/": {
     "on": "2026-12-31",
     "print": "c978aec8acf7"
+  },
+  "/it/ia-su-server-privati/": {
+    "on": "2026-12-31",
+    "print": "cb432ce9f89e"
   },
   "/it/memoria-ia/": {
     "on": "2026-12-31",
@@ -205,11 +225,11 @@
   },
   "/ja/ai-agents-and-apps/": {
     "on": "2026-12-31",
-    "print": "e0726d679943"
+    "print": "f4722b49e54d"
   },
   "/ja/ai-automation/": {
     "on": "2026-12-31",
-    "print": "3d51cd43054e"
+    "print": "d206cd759438"
   },
   "/ja/ai-memory/": {
     "on": "2026-12-31",
@@ -227,6 +247,10 @@
     "on": "2026-12-31",
     "print": "e0d85a1d1a36"
   },
+  "/ja/on-premise-ai/": {
+    "on": "2026-12-31",
+    "print": "a48fa8e8f9bd"
+  },
   "/ja/rag-development/": {
     "on": "2026-12-31",
     "print": "2d83959332de"
@@ -237,11 +261,11 @@
   },
   "/ko/ai-agents-and-apps/": {
     "on": "2026-12-31",
-    "print": "84ab38ce4ddd"
+    "print": "e2750f2ed60e"
   },
   "/ko/ai-automation/": {
     "on": "2026-12-31",
-    "print": "d27a8d17f70a"
+    "print": "7eea05858d92"
   },
   "/ko/ai-memory/": {
     "on": "2026-12-31",
@@ -259,6 +283,10 @@
     "on": "2026-12-31",
     "print": "0ed84a05f393"
   },
+  "/ko/on-premise-ai/": {
+    "on": "2026-12-31",
+    "print": "792e27800ae3"
+  },
   "/ko/rag-development/": {
     "on": "2026-12-31",
     "print": "d2a323a61000"
@@ -273,15 +301,19 @@
   },
   "/nl/ai-agents-en-apps/": {
     "on": "2026-12-31",
-    "print": "18669ce16937"
+    "print": "ff7761701bd5"
   },
   "/nl/ai-automatisering/": {
     "on": "2026-12-31",
-    "print": "0d88d9e5a66a"
+    "print": "c9f5c3fbcd12"
   },
   "/nl/ai-geheugen/": {
     "on": "2026-12-31",
     "print": "8b659d214bb2"
+  },
+  "/nl/ai-op-eigen-servers/": {
+    "on": "2026-12-31",
+    "print": "35577a65a047"
   },
   "/nl/ai-telefoonassistent/": {
     "on": "2026-12-31",
@@ -299,21 +331,25 @@
     "on": "2026-12-31",
     "print": "539350e48fbe"
   },
+  "/private-ai-deployment/": {
+    "on": "2026-12-31",
+    "print": "6442bf814a90"
+  },
   "/projects/": {
-    "on": "2026-12-30",
-    "print": "a4e97b4d6885"
+    "on": "2026-12-31",
+    "print": "5db0c48684b3"
   },
   "/projects/alphaaudit/": {
-    "on": "2026-12-30",
-    "print": "ee5aca625f67"
+    "on": "2026-12-31",
+    "print": "bf70ce947211"
   },
   "/projects/avsar/": {
     "on": "2026-12-30",
     "print": "bdd6de2857a8"
   },
   "/projects/awaaz/": {
-    "on": "2026-12-30",
-    "print": "60f72d4dcda0"
+    "on": "2026-12-31",
+    "print": "b747fdd31d59"
   },
   "/projects/content-repurposing-engine/": {
     "on": "2026-12-30",
@@ -344,8 +380,8 @@
     "print": "c52ebcc00fb1"
   },
   "/projects/vani/": {
-    "on": "2026-12-30",
-    "print": "a8404ca2b56e"
+    "on": "2026-12-31",
+    "print": "2fc8bfc6f86c"
   },
   "/pt/": {
     "on": "2026-12-31",
@@ -353,7 +389,7 @@
   },
   "/pt/agentes-e-apps-de-ia/": {
     "on": "2026-12-31",
-    "print": "64ce822f1148"
+    "print": "2d448bc4e9ea"
   },
   "/pt/atendimento-com-ia/": {
     "on": "2026-12-31",
@@ -361,7 +397,7 @@
   },
   "/pt/automacao-com-ia/": {
     "on": "2026-12-31",
-    "print": "f37226df271f"
+    "print": "e21e347576b6"
   },
   "/pt/desenvolvimento-rag/": {
     "on": "2026-12-31",
@@ -374,6 +410,10 @@
   "/pt/graphrag-neo4j/": {
     "on": "2026-12-31",
     "print": "c3ce36ac10eb"
+  },
+  "/pt/ia-em-servidores-proprios/": {
+    "on": "2026-12-31",
+    "print": "e02cf5c8a278"
   },
   "/pt/memoria-ia/": {
     "on": "2026-12-31",

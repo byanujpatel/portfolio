@@ -104,7 +104,7 @@ for (const [how, fail] of Object.entries({
   "no network": () => { throw new TypeError("fetch failed"); },
 })) {
   model = fail;
-  for (const [question, lang, path] of [["Do you know Neo4j?", "en", "graph"], ["Können Sie KI auf eigenen Servern betreiben?", "de", "private"], ["Vous faites du RAG sur nos documents ?", "fr", "rag"], ["¿Haces agentes de voz?", "es", "voz"], ["Lavori con Supermemory?", "it", "memor"], ["Doe je fine-tuning?", "nl", "tuning"], ["Você cria sites?", "pt", "websites|agentes-e-apps"], ["業務の自動化を頼めますか？", "ja", "automation"], ["Neo4j도 다루시나요?", "ko", "graph"], ["Bisa membuat situs web?", "id", "websites"]]) {
+  for (const [question, lang, path] of [["Do you know Neo4j?", "en", "graph"], ["Können Sie KI auf eigenen Servern betreiben?", "de", "on-premises"], ["Vous faites du RAG sur nos documents ?", "fr", "rag"], ["¿Haces agentes de voz?", "es", "voz"], ["Lavori con Supermemory?", "it", "memor"], ["Doe je fine-tuning?", "nl", "tuning"], ["Você cria sites?", "pt", "websites|agentes-e-apps"], ["業務の自動化を頼めますか？", "ja", "automation"], ["Neo4j도 다루시나요?", "ko", "graph"], ["Bisa membuat situs web?", "id", "websites"]]) {
     const { answer, mode } = await ask(question, lang);
     assert.equal(mode, "fallback", how);
     const url = answer.match(/https?:\/\/\S+/)?.[0];

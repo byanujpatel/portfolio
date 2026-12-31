@@ -76,7 +76,8 @@ export async function launch() {
         seen.failed = [];
         const loaded = new Promise((ok) => (seen.loaded = ok));
         await run("Page.navigate", { url });
-        await Promise.race([loaded, new Promise((_, no) => setTimeout(() => no(new Error(url + " did not load")), 20000))]);
+        let late; // cleared, or the script would wait for it at the end
+        await Promise.race([loaded, new Promise((_, no) => (late = setTimeout(() => no(new Error(url + " did not load")), 20000)))]).finally(() => clearTimeout(late));
       },
       async key(key, code = key, windowsVirtualKeyCode = { Tab: 9, Enter: 13, Escape: 27, " ": 32 }[key], modifiers = 0) {
         await run("Input.dispatchKeyEvent", { type: key.length === 1 || key === "Enter" ? "keyDown" : "rawKeyDown", key, code, windowsVirtualKeyCode, modifiers, ...(key === "Enter" && { text: "\r" }), ...(key === " " && { text: " " }) });

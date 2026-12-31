@@ -2,13 +2,14 @@
 // The words are in ../i18n/<family>/, under the same names. The numbers come from the example’s own results.
 import graphResults from "../../public/examples/graph/results.json" with { type: "json" };
 import memoryResults from "../../public/examples/memory/results.json" with { type: "json" };
+import localResults from "../../public/examples/private/results.json" with { type: "json" };
 import ragResults from "../../public/examples/rag/results.json" with { type: "json" };
 import type { Topic } from "../i18n/routes.ts";
 import type { Status, WorkId } from "../i18n/words.ts";
 
 // `topic` leads to the page about it, `project` or `job` to work that shows it. `status` is for a part without either.
 export type Part = { topic?: Topic; project?: string; job?: WorkId; status?: Status };
-type Result = { ask: string; who: string; day?: string; outcome: string; text: string; from: string[]; paths?: Record<string, string[] | undefined>; right: boolean };
+type Result = { ask: string; who: string; day?: string; outcome: string; text: string; from: string[]; paths?: Record<string, string[] | undefined>; right: boolean; miss?: boolean };
 // One link between two records. `entered` is another ID the same company had in one of the lists.
 export type Link = { id: string; from: string; type: string; to: string; since: string; until?: string; entered?: string };
 export type Data = {
@@ -20,12 +21,14 @@ export type Data = {
   grid?: { kind: string; right: number[] }[]; // right answers of each way, by kind of question
   map?: { today: string; start: string; links: Link[]; query: string };
   log?: { id: string; day: string }[]; // what someone said, one line a day
+  leaks?: Record<string, string[]>; // what got out in each situation, while only the model was local
+  setup?: { project: string; at: Record<string, "phone" | "mac">; measured: string }; // a setup that exists, and where each step runs
   folder: string;
   files: { data: string; code: string };
   related: Topic[];
 };
 
-const rag = ragResults.answers, memory = memoryResults.answers, graph = graphResults.answers;
+const rag = ragResults.answers, memory = memoryResults.answers, graph = graphResults.answers, local = localResults.answers;
 const { plain, filtered, routed } = ragResults.totals, { shared, separate, dated } = memoryResults.totals;
 const { right: rightAnswers, misleads, ...kindsOfQuestion } = graphResults.totals.both, { text, graph: linksOnly, both } = graphResults.totals;
 export const families = {
@@ -82,6 +85,24 @@ export const families = {
     folder: "/examples/graph/",
     files: { data: "rows.json", code: "graph.mjs" },
     related: ["hire", "automation", "apps", "private-ai"],
+  },
+  private: {
+    service: "On-premises AI and private LLM deployment",
+    tools: ["MLX", "vLLM", "Ollama", "FastAPI", "Docker"],
+    parts: {
+      "on-premises": { status: "offer" },
+      "cloud-account": { status: "offer" },
+      "local-network": { project: "awaaz" },
+      "on-device": { status: "offer" },
+    },
+    // The last one is the situation that no setup stopped. The page says so.
+    cases: { down: local["L-02"], ordinary: local["L-01"], picture: local["L-09"], summary: { ...local["L-10"], from: [...local["L-10"].from, ...local["L-10"].out], miss: true } },
+    table: (["model", "settings", "list"] as const).map((way) => ({ way, right: localResults.totals[way].right, slip: localResults.totals[way].out })),
+    leaks: localResults.leaks,
+    setup: { project: "awaaz", at: { speak: "phone", text: "mac", names: "mac", read: "phone", send: "phone", keep: "mac" }, measured: "/examples/awaaz/results.txt" },
+    folder: "/examples/private/",
+    files: { data: "situations.json", code: "office.mjs" },
+    related: ["hire", "automation", "rag", "graph"],
   },
 } satisfies Record<string, Data>;
 export const ragTotals = ragResults.totals;

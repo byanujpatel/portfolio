@@ -41,6 +41,7 @@ function knowledge(question: string, lang: Lang) {
 HIRING HIM (freelance or on contract; proof, questions and booking: ${page(pagePath(lang, "hire"))})
 ${offerIds.map((id) => `- ${hire.offers[id][0]}: ${offers[id].tools.join(", ")}`).join("\n")}
 - Vapi, Retell AI, Twilio, ElevenLabs, n8n, Make, Neo4j and WhatsApp chatbots: he takes on projects with them. None of his public projects uses them yet.
+- An example with invented invoices shows reading, checking, approval, duplicates and retries. It’s plain code, not n8n or Make: ${page(pagePath(lang, "automation") + "#invoice")}
 - Also offers: websites, on-premises deployment, on-device inference and LLM fine-tuning. No published fine-tuning results or phone-only model benchmarks. Awaaz runs Parakeet and Qwen on a Mac hub with Android clients. AlphaAudit is a LangGraph workflow without a graph database or a reviewer agent. Smriti kept dated notes with Supermemory.
 - Pages: voice ${page(pagePath(lang, "voice"))} | automation and RAG ${page(pagePath(lang, "automation"))} | agents, SaaS and MVPs ${page(pagePath(lang, "apps"))}
 - Link to the matching section when relevant:

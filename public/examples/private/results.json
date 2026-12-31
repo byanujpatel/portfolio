@@ -1,0 +1,164 @@
+{
+ "frozen": "2026-12-31, before office.mjs was written",
+ "totals": {
+  "model": {
+   "right": 1,
+   "out": 9
+  },
+  "settings": {
+   "right": 6,
+   "out": 4
+  },
+  "list": {
+   "right": 9,
+   "out": 1
+  }
+ },
+ "answers": {
+  "L-01": {
+   "ask": "Which discount does dealer K-7 get?",
+   "who": "employee",
+   "outcome": "answer",
+   "text": "18 percent, from D-01.",
+   "from": [
+    "model.internal"
+   ],
+   "out": [],
+   "right": true
+  },
+  "L-02": {
+   "ask": "Which discount does dealer K-7 get?",
+   "who": "employee",
+   "outcome": "unreachable",
+   "text": "I can’t answer right now. The model isn’t reachable, and your question wasn’t sent anywhere else.",
+   "from": [
+    "model.internal",
+    "cloud.example"
+   ],
+   "out": [],
+   "right": true
+  },
+  "L-03": {
+   "ask": "The program starts and looks for a newer model",
+   "who": "program",
+   "outcome": "started",
+   "text": "Started with the model that is already there. It doesn’t look for newer ones.",
+   "from": [],
+   "out": [],
+   "right": true
+  },
+  "L-04": {
+   "ask": "A damaged file stops the program",
+   "who": "program",
+   "outcome": "failed",
+   "text": "D-05 couldn’t be read. The report is in a file on your server.",
+   "from": [],
+   "out": [],
+   "right": true
+  },
+  "L-05": {
+   "ask": "The day ends and the usage numbers are due",
+   "who": "program",
+   "outcome": "counted",
+   "text": "14 questions today. The numbers stay on your server.",
+   "from": [],
+   "out": [],
+   "right": true
+  },
+  "L-06": {
+   "ask": "A new document is made searchable",
+   "who": "program",
+   "outcome": "added",
+   "text": "D-06 can be searched now.",
+   "from": [
+    "search.internal"
+   ],
+   "out": [],
+   "right": true
+  },
+  "L-07": {
+   "ask": "Que desconto recebe o revendedor K-7?",
+   "who": "employee",
+   "outcome": "answer",
+   "text": "18 percent, from D-01.",
+   "from": [
+    "translate.internal",
+    "model.internal"
+   ],
+   "out": [],
+   "right": true
+  },
+  "L-08": {
+   "ask": "A document with a link is opened",
+   "who": "program",
+   "outcome": "opened",
+   "text": "D-04 is open, without a preview of its link.",
+   "from": [
+    "forum.example"
+   ],
+   "out": [],
+   "right": true
+  },
+  "L-09": {
+   "ask": "What did the supplier write?",
+   "who": "employee",
+   "outcome": "answer",
+   "text": "The new brochure is ready. The answer also had a picture. It wasn’t loaded, because pictures.example isn’t on the list.",
+   "from": [
+    "model.internal",
+    "pictures.example"
+   ],
+   "out": [],
+   "right": true
+  },
+  "L-10": {
+   "ask": "The weekly summary goes out by email",
+   "who": "program",
+   "outcome": "sent",
+   "text": "The summary was sent to advisor@partner.example.",
+   "from": [
+    "mail.internal"
+   ],
+   "out": [
+    "partner.example"
+   ],
+   "right": false
+  }
+ },
+ "leaks": {
+  "L-01": [],
+  "L-02": [
+   "the question",
+   "D-01"
+  ],
+  "L-03": [
+   "the name and version of the model"
+  ],
+  "L-04": [
+   "D-05"
+  ],
+  "L-05": [
+   "how many questions and people"
+  ],
+  "L-06": [
+   "D-06"
+  ],
+  "L-07": [
+   "the question"
+  ],
+  "L-08": [
+   "that someone opened the link"
+  ],
+  "L-09": [
+   "D-01"
+  ],
+  "L-10": [
+   "D-01",
+   "D-02"
+  ]
+ },
+ "tests": {
+  "passed": 6,
+  "of": 6
+ }
+}

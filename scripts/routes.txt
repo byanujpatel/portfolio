@@ -40,7 +40,7 @@
 /ko/ai-phone-agent/
 /id/ai-voice-agent/
 
-[automation] #rag #multi-source #graph #memory #private-ai #fine-tuning
+[automation] #invoice #rag #multi-source #graph #memory #private-ai #fine-tuning
 /ai-automation/
 /de/ki-automatisierung/
 /fr/automatisation-ia/
@@ -100,6 +100,18 @@
 /ko/graphrag-neo4j/
 /id/graphrag-neo4j/
 
+[private] #on-premises #cloud-account #local-network #on-device #setup #example
+/private-ai-deployment/
+/de/ki-on-premises/
+/fr/ia-sur-site/
+/es/ia-en-servidores-propios/
+/it/ia-su-server-privati/
+/nl/ai-op-eigen-servers/
+/pt/ia-em-servidores-proprios/
+/ja/on-premise-ai/
+/ko/on-premise-ai/
+/id/ai-di-server-sendiri/
+
 [only in English]
 /my-story/
 /guides/ #articles
@@ -107,9 +119,9 @@
 /guides/voice-agent-turn-detection/
 /guides/rag-evidence-and-retries/
 /projects/
-/projects/vani/ #how
-/projects/awaaz/ #how #android
-/projects/alphaaudit/ #how
+/projects/vani/ #how #lesson
+/projects/awaaz/ #how #setup #android
+/projects/alphaaudit/ #how #steps
 /projects/smriti/ #how #memory
 /projects/content-repurposing-engine/ #how
 /projects/avsar/ #how

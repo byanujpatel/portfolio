@@ -3,6 +3,7 @@
 // English pages pass their content in from ../pages/<slug>.astro, the other languages from ../pages/[lang]/[page].astro.
 // Strings marked "html" may contain links. The offer stays short and visible, and longer explanations start folded.
 import Base from "../layouts/Base.astro";
+import Invoice from "./Invoice.astro";
 import Shot from "./Shot.astro";
 import { site, go } from "../data/site";
 import { faqSchema, personId, plain, trail } from "../data/portfolio";
@@ -11,6 +12,7 @@ import { sectionIds, sections, statusOf } from "../data/hire";
 import { dailyYou, findProject, projectPath } from "../data/projects";
 import { about, headline, pagePath, to, whole, words, type Lang } from "../i18n";
 import { familyWords } from "../i18n/families";
+import { proofWords } from "../i18n/proof";
 
 export type Card = { title: string; href?: string; html: string };
 export type Faq = { q: string; html: string };
@@ -36,6 +38,8 @@ const next = { voice: [familyWords("memory", lang).parts.voice.title, to(lang, "
 const related = [...(Astro.props.related ?? []), ...(page === "automation" ? [] : [{ label: next[page][0], href: next[page][1] }])];
 const { ui, hire, examples, retrieval, sampleAnswers, status, voiceExample } = words[lang];
 const note = lang === "en" ? "" : " (EN)";
+// What this website does, on the page where he offers to build one
+const website = proofWords(lang).website;
 const path = pagePath(lang, page);
 // The sections of this page. `more` is the page about the same topic, once there is one.
 const details = sectionIds.filter((id) => sections[id].page === page).map((id) => {
@@ -85,6 +89,7 @@ const schema = {
       </div>
       <Shot slug={sample.slug} {picture} demo={sample.demo} watch={ui.watch} link />
     </div>
+    {page === "automation" && <Invoice {lang} />}
     <section class="sec w two" aria-labelledby="examples">
       <h2 id="examples">{examples}</h2>
       {page === "voice" ? (
@@ -121,6 +126,18 @@ const schema = {
                     <details open={i === 0}>
                       <summary>{retrieval[kind][0]}</summary>
                       <div>{retrieval[kind][1]} {source && <a href="/projects/awaaz/#android" hreflang="en">Awaaz · Android{note}</a>}</div>
+                    </details>
+                  ))}
+                </div>
+              )}
+              {id === "websites" && (
+                <div class="faq sample">
+                  <figure class="phones"><img src="/shots/site-on-phones.webp" width="960" height="608" alt={website.phones} loading="lazy" decoding="async" /><figcaption>{website.phones}</figcaption></figure>
+                  <h4>{website.title}</h4>
+                  {Object.entries(website.parts).map(([part, [name, text]]) => (
+                    <details>
+                      <summary>{name}</summary>
+                      <div>{text} <span class="state">{words[lang].status[part === "enquiries" ? "offer" : "live"]}</span></div>
                     </details>
                   ))}
                 </div>

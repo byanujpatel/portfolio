@@ -1,13 +1,13 @@
 // The pages about one service each: RAG, AI memory, graphs and private AI. Their words are in ./<family>/<language>.ts.
 // Every language has the same shape, so a page can't miss a part, a case or a source.
-// {2026-06-01} becomes a date the way that language writes it, and {30} a number. `npm run check:examples` compares both
+// {2026-06-01} becomes a date the way that language writes it, and {30} or {4.4} a number. `npm run check:examples` compares both
 // with what the example really answered.
 import type { Item, ScopeId, Section } from "./words.ts";
 
 // `title` is the line you see while a case is folded. Without one, that is the question.
 export type Case = { title?: string; who?: string; ask: string; answer: string; note?: string };
 // The results of the example: right answers, and `slip`, the thing that must never happen
-type Table<Way extends string> = { caption: string; way: string; right: string; slip: string; ways: Record<Way, string> };
+export type Table<Way extends string> = { caption: string; way: string; right: string; slip: string; ways: Record<Way, string> };
 // Right answers by kind of question, for three ways to answer
 type Grid<Way extends string, Kind extends string> = { caption: string; question: string; ways: Record<Way, string>; kinds: Record<Kind, string>; all: string; harder: string };
 // The links in the example as a picture and as a table, and the query that follows them. In `since` and `until`, % is the day.
@@ -22,6 +22,17 @@ type LinkMap = {
   until: string;
   query: [summary: string, text: string];
 };
+// A setup that exists. Each step says where it runs, and each fact answers what a buyer would ask about it.
+type Setup<Step extends string, Fact extends string> = {
+  title: string;
+  intro: string;
+  places: Record<"phone" | "mac", string>;
+  steps: Record<Step, string>;
+  facts: Record<Fact, Item>;
+  measured: string; // the link to the measured times
+};
+// What got out while only the model was local, one row for each situation of the example
+export type Checklist<Id extends string> = { caption: string; situation: string; out: string; rows: Record<Id, [situation: string, out: string]> };
 // What someone said, one line a day. The days come from the example.
 type Log<Id extends string> = { caption: string; lines: Record<Id, [said: string, then: string]> };
 type Page<Part extends string, Name extends string, Source extends string> = {
@@ -56,5 +67,10 @@ export type GraphWords = Page<"neo4j" | "graphrag" | "data", "notify" | "product
   map: LinkMap;
   grid: Grid<"text" | "graph" | "both", "one document" | "several links" | "versions that differ" | "a link is missing" | "closed to this person" | "out of date">;
 };
+export type PrivateWords = Page<"on-premises" | "cloud-account" | "local-network" | "on-device", "down" | "ordinary" | "picture" | "summary", "model.internal" | "cloud.example" | "pictures.example" | "mail.internal" | "partner.example"> & {
+  setup: Setup<"speak" | "text" | "names" | "read" | "send" | "keep", "hardware" | "speed" | "quality" | "internet" | "outage" | "updates" | "handover" | "gaps">;
+  checklist: Checklist<"L-01" | "L-02" | "L-03" | "L-04" | "L-05" | "L-06" | "L-07" | "L-08" | "L-09" | "L-10">;
+  table: Table<"model" | "settings" | "list">;
+};
 // Any of them
-export type FamilyWords = Page<string, string, string> & { table?: Table<string>; log?: Log<string>; map?: LinkMap; grid?: Grid<string, string> };
+export type FamilyWords = Page<string, string, string> & { table?: Table<string>; log?: Log<string>; map?: LinkMap; grid?: Grid<string, string>; setup?: Setup<string, string>; checklist?: Checklist<string> };

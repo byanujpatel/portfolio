@@ -18,6 +18,7 @@
     "lab": "node scripts/lab.mjs",
     "snapshot": "node scripts/snapshot.mjs",
     "art:share": "node scripts/social.mjs",
+    "art:phones": "node scripts/phones.mjs",
     "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {

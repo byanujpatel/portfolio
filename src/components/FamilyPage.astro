@@ -18,7 +18,7 @@ interface Props { family: Written; lang?: Lang }
 const { family, lang = "en" } = Astro.props;
 const copy: FamilyWords = familyWords(family, lang);
 const { ui, hire, status, family: labels, sections } = words[lang];
-const { service, tools, parts, cases, table = [], grid = [], map, log: said = [], folder, files, related }: Data = families[family];
+const { service, tools, parts, cases, table = [], grid = [], map, log: said = [], setup, folder, files, related }: Data = families[family];
 const note = lang === "en" ? "" : " (EN)";
 const path = pagePath(lang, family);
 const url = site.url + path;
@@ -96,6 +96,22 @@ const schema = {
       </div>
     </section>
 
+    {copy.setup && setup && (
+      <section class="sec w two" id="setup">
+        <h2>{copy.setup.title}</h2>
+        <div>
+          <p class="intro">{copy.setup.intro}</p>
+          <ol class="path where">{Object.entries(copy.setup.steps).map(([id, text]) => <li class={setup.at[id]}><span class="when">{copy.setup!.places[setup.at[id]]}</span><p>{text}</p></li>)}</ol>
+          <div class="faq scope">{Object.values(copy.setup.facts).map(([name, text]) => <details><summary>{name}</summary><div>{text}</div></details>)}</div>
+          <div class="seealso shown">
+            <a class="t" href={projectPath(setup.project)} hreflang="en">{findProject(setup.project).name}{note} →</a>
+            <a class="t" href={setup.measured} hreflang="en">{copy.setup.measured}{note}</a>
+            <span>{status[progress[setup.project]]}</span>
+          </div>
+        </div>
+      </section>
+    )}
+
     <section class="sec w two" id="example">
       <h2>{copy.example.title}</h2>
       <div>
@@ -129,6 +145,13 @@ const schema = {
             );
           })}
         </div>
+        {copy.checklist && (
+          <table class="counts told">
+            <caption>{copy.checklist.caption}</caption>
+            <thead><tr><th scope="col">{copy.checklist.situation}</th><th scope="col">{copy.checklist.out}</th></tr></thead>
+            <tbody>{Object.values(copy.checklist.rows).map(([situation, out]) => <tr><th scope="row">{situation}</th><td>{whole(out)}</td></tr>)}</tbody>
+          </table>
+        )}
         {copy.table && (
           <table class="counts">
             <caption>{copy.table.caption}</caption>

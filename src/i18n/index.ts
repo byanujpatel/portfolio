@@ -29,7 +29,7 @@ export const whole = (text: string) => text.replace(/([A-Z]{1,4}-)(?=[A-Z]?\d)/g
 // Titles, descriptions and schema leave out the invisible joiner in "2–3".
 export const bare = (text: string) => text.replaceAll("\u2060", "");
 // Headlines, as HTML. "|" marks where a Japanese line may break, and a short word stays with its hyphen ("KI-Apps").
-export const headline = (text: string) => text.replaceAll("|", "<wbr>").replace(/\S*-\p{L}{1,5}(?!\p{L})\S*/gu, '<span class="nb">$&</span>');
+export const headline = (text: string) => text.replaceAll("|", "<wbr>").replace(/\S*-\p{L}{1,5}(?!\p{L})\S*|\bon-\p{Ll}+/gu, '<span class="nb">$&</span>');
 
 // `html` goes in <html lang>, `hreflang` in the links search engines follow.
 export const about: Record<Lang, { name: string; html: string; og: string }> = {

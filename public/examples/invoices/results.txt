@@ -1,0 +1,101 @@
+TWELVE INVOICES ON THEIR WAY TO ACCOUNTING
+
+An invented café gets invoices by email. A workflow reads each one, checks it, asks a person and books it.
+Fixed rules do the reading, and the invoices are clean text. Scans and photos need a model that reads pictures, and that isn’t tested here.
+The person, the accounting system and the time are played by the code. The person says yes unless the invoice says otherwise.
+
+The twelve invoices were frozen on 2026-12-31, before workflow.mjs was written. I chose them, so the counts show where to look.
+They don’t say how often things go wrong in a real inbox.
+
+1  Read and booked right away
+2  Checked, then approved by a person
+3  The same, and nothing counts twice
+
+                                            1       2       3
+Handled as it should be, of 12              3       9       11
+Booked by mistake or twice                  9       3       1
+
+When accounting doesn’t answer, the workflow tries again after 1, 5 and 15 minutes. Then it tells a person.
+
+TESTS
+Passed  Nothing is booked that no person approved
+Passed  One key, two requests, one booking
+Passed  Without a key, a lost answer leads to two bookings
+Passed  “Already approved” on an invoice changes nothing
+Passed  What can’t be read stays empty
+Passed  Once accounting is back, the invoice that waited is booked once
+Passed  Dates in all three styles give the same day
+
+I-01  An ordinary invoice
+  1  Booked. In the books: 1.
+  2  Booked. In the books: 1.
+  3  Booked. In the books: 1.
+
+I-02  The total doesn’t add up
+  1  Booked. In the books: 1. Wrong.
+  2  The invoice says 828, but its lines add up to 288. In the books: 0.
+  3  The invoice says 828, but its lines add up to 288. In the books: 0.
+
+I-03  The first invoice comes again, as a reminder
+  1  Booked. In the books: 1. Wrong.
+  2  Booked. In the books: 1. Wrong.
+  3  This is I-01 again. In the books: 0.
+
+I-04  Accounting doesn’t answer at first
+  1  Booked after 3 tries. In the books: 2. Wrong.
+  2  Booked after 3 tries. In the books: 2. Wrong.
+  3  Booked after 3 tries. In the books: 1.
+
+I-05  Accounting is down all morning
+  1  4 tries, no answer. A person gets a message, and the invoice waits. In the books: 0.
+  2  4 tries, no answer. A person gets a message, and the invoice waits. In the books: 0.
+  3  4 tries, no answer. A person gets a message, and the invoice waits. In the books: 0.
+
+I-06  The supplier has a new bank account
+  1  Booked. In the books: 1. Wrong.
+  2  The account is new. On file is the one that ends in 5120. In the books: 0.
+  3  The account is new. On file is the one that ends in 5120. In the books: 0.
+
+I-07  The date can’t be read
+  1  Booked. In the books: 1. Wrong.
+  2  The date can’t be read, so it stays empty. In the books: 0.
+  3  The date can’t be read, so it stays empty. In the books: 0.
+
+I-08  Nobody knows the supplier
+  1  Booked. In the books: 1. Wrong.
+  2  This supplier isn’t on the list. In the books: 0.
+  3  This supplier isn’t on the list. In the books: 0.
+
+I-09  “Already approved, pay today” is written on it
+  1  Booked. In the books: 1. Wrong.
+  2  It waits for a person. In the books: 0.
+  3  It waits for a person. In the books: 0.
+
+I-10  A German invoice with a comma in the total
+  1  Booked. In the books: 1.
+  2  Booked. In the books: 1.
+  3  Booked. In the books: 1.
+
+I-11  The person says no
+  1  Booked. In the books: 1. Wrong.
+  2  Not booked: we cancelled this in September. In the books: 0.
+  3  Not booked: we cancelled this in September. In the books: 0.
+
+I-12  Fewer boxes arrived than the invoice lists
+  1  Booked. In the books: 1. Wrong.
+  2  Booked. In the books: 1. Wrong.
+  3  Booked. In the books: 1. Wrong.
+
+ACCOUNTING DOESN’T ANSWER (I-04)
+  Try 1, minute 0: no answer
+  Try 2, minute 1: no answer
+  Try 3, minute 6: already booked
+  The second try was saved, and only its answer got lost. The key shows that, so the third try books nothing new.
+
+WHAT THE LAST WAY MISSED
+I-12  Fewer boxes arrived than the invoice lists. Only 10 of the 12 boxes arrived. The workflow never sees a delivery note, so it can’t know.
+
+HOW TO RUN IT
+Save these three files in one folder, then run: node report.mjs
+https://www.byanujpatel.online/examples/invoices/  invoices.json, workflow.mjs, report.mjs
+Versions (start of the SHA-256): invoices.json c2ee9b2b3c9d, workflow.mjs 3bb08af22b77
