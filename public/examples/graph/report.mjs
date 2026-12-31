@@ -161,7 +161,7 @@ const lines = [
   "",
   `Answer: ${answers.H1.text}`,
   "graph.sql asks the same in SQL. SQLite 3.54 gave these three products and paths too.",
-  "graph.cypher has the rows and the questions for Neo4j. It’s written from Neo4j’s documentation and hasn’t been run there yet.",
+  "graph.cypher has the rows and the questions for Neo4j. All three queries returned the expected results in Neo4j Community 5.26.0.",
   "",
   "",
   "THE NEXT QUESTION NEEDS THE CLAUSES TOO",
@@ -224,7 +224,7 @@ RETURN p.id AS product,
   [n IN nodes(path) | n.id] AS path
 ORDER BY product;`;
 const cypher = `// The example for Neo4j 5: the same rows and the same questions. Everything in it is invented.
-// Written from the Neo4j documentation. It hasn't been run in Neo4j yet. The answers below come from graph.mjs and graph.sql.
+// All three queries returned the expected results in Neo4j Community 5.26.0.
 // Paste it into an empty database. The lines with :param set the values for Neo4j Browser and Cypher Shell.
 
 // 1. One node for each ID, and one supplier for each registration number
