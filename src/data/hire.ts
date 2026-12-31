@@ -1,37 +1,65 @@
-// What people can hire him for, the work behind it and the proof. The words are in ../i18n, in the same order.
-// Tools: n8n, Make, Vapi, Retell AI, Twilio and ElevenLabs are what he offers to build with (Anuj, 2026-12-30).
+// What people can hire him for, the work behind it and the proof. The words are in ../i18n, under the same names.
+// Tools: n8n, Make, Vapi, Retell AI, Twilio, ElevenLabs and Neo4j are what he offers to build with (Anuj, 2026-12-30 and 2026-12-31).
 // These are offers, so keep them apart from past work.
-import type { PageKey } from "../i18n/index.ts";
+import { published, type Family, type Topic } from "../i18n/routes.ts";
+import type { OfferId, SectionId, Status, WorkId } from "../i18n/words.ts";
 
-export const specialtyTargets = [
-  { page: "automation", id: "rag", project: "smriti" },
-  { page: "automation", id: "private-ai", project: "awaaz" },
-  { page: "automation", id: "fine-tuning", project: null },
-  { page: "apps", id: "agents", project: "alphaaudit" },
-  { page: "apps", id: "websites", project: null },
-] as const;
+// How far each project got. Everything that names one shows this next to it.
+export const progress: Record<string, Status> = {
+  vani: "demo",
+  awaaz: "demo",
+  smriti: "retired",
+  alphaaudit: "code",
+  "content-repurposing-engine": "demo",
+  "the-daily-you": "live",
+};
 
-export const offers: { tools: string[]; page?: PageKey; id?: string }[] = [
-  { tools: ["LiveKit", "Vapi", "Retell AI", "Twilio", "ElevenLabs"], page: "voice" },
-  { tools: ["n8n", "Make", "Python"], page: "automation" },
-  { tools: ["LangChain", "pgvector", "OCR"], ...specialtyTargets[0] },
-  { tools: ["LangGraph", "Agno", "MCP"], ...specialtyTargets[3] },
-  { tools: ["React", "FastAPI", "Supabase"], ...specialtyTargets[4] },
-  { tools: ["Python", "TypeScript", "AWS"] },
-];
-export const allTools = [...new Set(offers.flatMap((o) => o.tools))];
+// `topic` is the next step, `project` or `job` the work that shows it. `example` is the page with an example on invented data.
+// Without any of them it is only an offer, and the page says so.
+type Offer = { tools: string[]; topic?: Topic; project?: string; job?: WorkId; example?: Family };
+export const offers: Record<OfferId, Offer> = {
+  voice: { tools: ["LiveKit", "Vapi", "Retell AI", "Twilio", "ElevenLabs"], topic: "voice", project: "vani" },
+  automation: { tools: ["n8n", "Make", "Python"], topic: "automation", project: "content-repurposing-engine" },
+  rag: { tools: ["LangChain", "pgvector", "OCR"], topic: "rag", project: "smriti" },
+  memory: { tools: ["Supermemory", "FastAPI"], topic: "memory", project: "smriti" },
+  graph: { tools: ["Neo4j", "Cypher"], topic: "graph", example: "graph" },
+  private: { tools: ["MLX", "FastAPI", "Docker"], topic: "private-ai", project: "awaaz" },
+  agents: { tools: ["LangGraph", "Agno", "MCP"], topic: "agents", project: "alphaaudit" },
+  apps: { tools: ["React", "FastAPI", "Supabase"], topic: "websites", project: "the-daily-you" },
+  team: { tools: ["Python", "TypeScript", "AWS"], job: "translation" }, // the roles are on the hiring page itself
+};
+export const offerIds = Object.keys(offers) as OfferId[];
+
+// The sections of the automation and apps pages, in order.
+type Section = { page: "automation" | "apps"; topic: Topic; project?: string; example?: Family };
+export const sections: Record<SectionId, Section> = {
+  rag: { page: "automation", topic: "rag", project: "smriti" },
+  "multi-source": { page: "automation", topic: "multi-source", example: "rag" },
+  graph: { page: "automation", topic: "graph", example: "graph" },
+  memory: { page: "automation", topic: "memory", project: "smriti" },
+  "private-ai": { page: "automation", topic: "private-ai", project: "awaaz" },
+  "fine-tuning": { page: "automation", topic: "fine-tuning" },
+  agents: { page: "apps", topic: "agents", project: "alphaaudit" },
+  websites: { page: "apps", topic: "websites", project: "the-daily-you" },
+};
+export const sectionIds = Object.keys(sections) as SectionId[];
 
 // Client and team work first, then his own projects. `slug` links to the project page.
-export const work: { when: string; slug?: string }[] = [
-  { when: "2025–2026" },
-  { when: "2025–2026" },
-  { when: "2025" },
-  { when: "2026" },
-  { when: "2026", slug: "vani" },
-  { when: "2026", slug: "awaaz" },
-  { when: "2026", slug: "smriti" },
-  { when: "2026", slug: "alphaaudit" },
-];
+export const work: Record<WorkId, { when: string; slug?: string }> = {
+  translation: { when: "2025–2026" },
+  knowledge: { when: "2025–2026" },
+  healthcare: { when: "2025" },
+  ngo: { when: "2026" },
+  vani: { when: "2026", slug: "vani" },
+  awaaz: { when: "2026", slug: "awaaz" },
+  smriti: { when: "2026", slug: "smriti" },
+  alphaaudit: { when: "2026", slug: "alphaaudit" },
+};
+export const workIds = Object.keys(work) as WorkId[];
+export const workStatus = (id: WorkId): Status => progress[work[id].slug ?? ""] ?? "team";
+// The status next to an offer or a section. An example counts once its page is live.
+export const statusOf = ({ project, job, example }: { project?: string; job?: WorkId; example?: Family }): Status =>
+  project ? progress[project] : job ? workStatus(job) : example && published[example] ? "example" : "offer";
 
 export const proof = {
   // Posted by a Logos team member on 30 October 2026 and reposted by Zu-Grama. Awaaz is on screen from 0:25 to 0:35.

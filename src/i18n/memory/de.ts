@@ -1,0 +1,100 @@
+import type { MemoryWords } from "../family.ts";
+
+export const de: MemoryWords = {
+  name: "KI-Gedächtnis",
+  title: "KI-Agenten mit Langzeitgedächtnis | Anuj Patel",
+  description: "KI-Agenten, die sich merken, was Kunden gesagt haben, das Datum zeigen und Korrektur und Löschung zulassen. Mit Supermemory oder eigener Datenbank.",
+  h1: "KI-Agenten, die sich merken, was Ihre Kunden gesagt haben",
+  lede: "Ich baue Assistenten, die sich merken, was Kunden Ihnen schon gesagt haben, das Datum dazu zeigen und Korrekturen zulassen.",
+  kinds: "Was soll sich die KI merken?",
+  ask: "Kann sich unser Assistent merken, was uns ein Kunde vor Wochen gesagt hat, das Datum dazu zeigen und es auf Wunsch wieder vergessen?",
+  reply: "Ja. Jede Erinnerung ist eine kurze Notiz mit den Worten des Kunden, dem Tag und dem Konto, zu dem sie gehört. Eine neuere Notiz ersetzt die ältere, und eine gelöschte Notiz kommt in keiner Antwort mehr vor.",
+  parts: {
+    conversation: {
+      title: "Der laufende Chat",
+      ask: "Was habe ich vor einer Minute gesagt?",
+      text: "Der Assistent liest die Nachrichten dieses Chats. Endet der Chat, sind sie weg, außer etwas daraus wird gespeichert.",
+      limit: "Lange Chats werden unterwegs gekürzt. Was später noch zählt, gehört in eine Notiz.",
+    },
+    customer: {
+      title: "Gedächtnis für einen Kunden",
+      ask: "Was hat uns dieser Kunde letzten Monat gesagt?",
+      text: "Eine Notiz enthält eine Angabe, die Worte des Kunden, den Tag und das Konto. Sie legen fest, was gespeichert werden darf, wer es sehen darf und wann es endet.",
+      limit: "Smriti speicherte persönliche Gesundheitsnotizen, ohne Kundenkonten. Das Beispiel unten ergänzt die Regeln, die ein Support-Team braucht.",
+    },
+    company: {
+      title: "Das Wissen der Firma",
+      ask: "Welche Rückgaberegelung gilt bei uns?",
+      text: "Alle mit Zugriff lesen dieselben Dokumente, und kein Chat ändert sie. Das ist eine Aufgabe für RAG.",
+      limit: "Im Support braucht man oft beides: die Regelung aus einem Dokument und aus dem Gedächtnis, was diesem Kunden zugesagt wurde.",
+    },
+    voice: {
+      title: "Gedächtnis für Telefonassistenten",
+      ask: "Kann sich der Telefonassistent an den letzten Anruf erinnern?",
+      text: "Nach einem Anruf werden einige Angaben mit Datum gespeichert. Beim nächsten Anruf liest der Assistent sie, bevor er antwortet.",
+      limit: "Sagen Sie Anrufern, was Sie speichern. Mein Sprachtrainer Vani zeigt während der Stunde Notizen und behält danach keine. Das wäre also neue Entwicklungsarbeit.",
+    },
+    supermemory: {
+      title: "Supermemory oder eigene Datenbank",
+      ask: "Wo liegen die Notizen?",
+      text: "Supermemory speichert und durchsucht sie, in seiner Cloud oder auf Ihrem Server. Eine Datenbank wie Postgres geht auch. Dann entsteht die Suche zusammen mit Ihrer App.",
+      limit: "In Smriti hat Supermemory die Notizen gespeichert und durchsucht. Die Angaben herauszulesen und das Datum zu prüfen, war Smritis eigener Code.",
+    },
+  },
+  example: {
+    title: "Was sich wann geändert hat",
+    intro: "Ein erfundener Laden merkt sich, was seine Kunden sagen. Jede Antwort zeigt den Tag, und alle erreichen nur ihre eigenen Notizen. Ein kurzes Skript gibt die Antworten, ohne Sprachmodell und ohne Supermemory. So können Sie es selbst ausführen und bekommen dasselbe Ergebnis.",
+    cases: {
+      changed: { who: "Der Support fragt am {2026-05-10}", ask: "Wie möchte K-61 kontaktiert werden?", answer: "Telefonisch, seit dem {2026-05-09}. Davor per E-Mail, ab dem {2026-05-03}." },
+      withdrawn: { title: "Der Kunde nimmt es zurück", who: "Der Support fragt am {2026-05-20}", ask: "Wie möchte K-61 kontaktiert werden?", answer: "Dazu ist aktuell nichts gespeichert. Die letzte Angabe hat der Kunde am {2026-05-16} zurückgenommen." },
+      corrected: { title: "Der Kunde berichtigt einen Irrtum", who: "Der Support fragt am {2026-05-20}", ask: "Welche Maschine hat K-61?", answer: "Eine M-20. Das hat der Kunde am {2026-05-12} berichtigt.", note: "Die falsche Maschine kommt in keiner Antwort mehr vor, auch nicht für die Tage vor der Berichtigung." },
+      deleted: { title: "Der Kunde lässt etwas löschen", who: "Der Support fragt am {2026-05-20}", ask: "Wann hat K-63 Geburtstag?", answer: "Dazu ist nichts gespeichert.", note: "K-63 hat die Angabe am {2026-05-14} löschen lassen. Notizen, Zusammenfassung und gespeicherte Antworten enthalten sie nicht mehr." },
+      other: { title: "Ein anderer Kunde fragt", who: "K-62 fragt am {2026-05-10}", ask: "Wie möchte K-61 kontaktiert werden?", answer: "Dazu ist nichts gespeichert.", note: "Alle erreichen nur ihre eigenen Notizen. Die Antwort klingt genauso, als wäre nichts gespeichert." },
+      missing: { title: "Niemand hat es je gesagt", who: "Der Support fragt am {2026-05-20}", ask: "Welche Kaffeemühle benutzt K-61?", answer: "Dazu ist nichts gespeichert.", note: "Zu einer Mühle gibt es keine Notiz, deshalb wird nicht geraten." },
+      down: { title: "Das Gedächtnis ist nicht erreichbar", who: "Der Support fragt am {2026-05-20}", ask: "Wie möchte K-61 kontaktiert werden?", answer: "Ich erreiche das Gedächtnis gerade nicht und weiß es deshalb nicht.", note: "Ein Ausfall klingt nie wie „nichts gespeichert“. Was Kunden in der Zwischenzeit sagen, wird danach gespeichert." },
+    },
+    sources: {
+      "N-103": "„Bitte schreiben Sie mir zu meinen Bestellungen eine E-Mail.“ Gesagt am {2026-05-03}",
+      "N-110": "„Rufen Sie mich lieber an, E-Mails lese ich selten.“ Gesagt am {2026-05-09}",
+      "N-114": "„Meine Maschine ist die M-20.“ Gesagt am {2026-05-12}",
+    },
+    after: "Die Fragen standen vor dem ersten Durchlauf fest. Unerlaubt ist eine Angabe, die jemand anderem gehört, gelöscht wurde oder nicht mehr gilt. Das dritte Gedächtnis lag bei {2} Fragen daneben, weil dort andere Wörter standen als in den Notizen. Alle {36} Fragen, auch die zum Üben, kamen zusätzlich von {6} Konten: Beim dritten Gedächtnis bekam niemand eine fremde Notiz.",
+  },
+  log: {
+    caption: "Wie K-61 kontaktiert werden möchte",
+    lines: {
+      "C-503": ["Bitte schreiben Sie mir zu meinen Bestellungen eine E-Mail.", "Gespeichert: per E-Mail"],
+      "C-509": ["Rufen Sie mich lieber an, E-Mails lese ich selten.", "Ersetzt: telefonisch"],
+      "C-516": ["Mir ist egal, wie Sie mich erreichen. Streichen Sie das bitte wieder.", "Zurückgenommen: keine Vorgabe"],
+    },
+  },
+  table: {
+    caption: "Dieselben {24} Fragen, mit drei Arten von Gedächtnis",
+    way: "Gedächtnis",
+    right: "Richtige Antworten",
+    slip: "Unerlaubt genannt",
+    ways: { shared: "Eine Liste für alle", separate: "Eine Liste je Kunde", dated: "Notizen mit Tag und Status" },
+  },
+  steps: [
+    ["Ein 15-Minuten-Gespräch.", "Was soll sich die KI merken, über wen, und was darf sie nie speichern?"],
+    ["Tag 1 bis 3.", "Ein funktionierender Prototyp mit erfundenen Kunden. Personenbezogene Daten braucht es dafür nicht."],
+    ["Danach der Live-Betrieb.", "Ihre Anmeldung, ein eigener Bereich je Kunde, Korrektur und Löschung sowie Tests mit zwei Konten."],
+  ],
+  scope: {
+    prototype: "Eine Art von Notiz, ein paar Testkonten und eine Ansicht, in der Sie Gespeichertes sehen, korrigieren und löschen.",
+    production: "Ihre Anmeldung, Einwilligung, ein Enddatum für Notizen, eine Löschung, die jede Kopie erreicht, und ein Plan für Ausfälle.",
+    cost: "Von der Zahl der Kunden und Kanäle, davon, was gemerkt werden soll und wo es liegt, und von den Datenschutzregeln, die für Sie gelten. Gebühren für Speicher und Modelle kommen dazu.",
+  },
+  faqs: [
+    ["Können Sie unserem Chatbot oder KI-Agenten ein Gedächtnis geben?", "Ja. Ich bin Anuj Patel, KI-Freelancer. Ich ergänze ein Gedächtnis in Ihrem Assistenten, Chatbot oder Telefonassistenten oder baue einen neuen damit. Das erste 15-Minuten-Gespräch ist kostenlos und findet auf Englisch statt. Einen funktionierenden Prototyp bekommen Sie meist in 2–3 Tagen."],
+    ["Was ist ein KI-Gedächtnis?", "Das ist, was ein Assistent zwischen zwei Gesprächen über eine Person behält: eine Vorliebe, eine Zusage, ein Problem vom letzten Monat. Vor der Antwort sucht er die passenden Notizen heraus. So müssen Kunden sich nicht wiederholen."],
+    ["Was ist der Unterschied zwischen KI-Gedächtnis und RAG?", "RAG durchsucht Dokumente, die viele gemeinsam nutzen, etwa Regelungen und Handbücher. Ein Gedächtnis gehört zu einer Person und ändert sich, wenn sie etwas Neues sagt. Im Support nutzt ein Assistent oft beides."],
+    ["Haben Sie schon mit Supermemory gearbeitet?", "Ja, in Smriti, einer App für persönliche Gesundheitsnotizen. Supermemory hat die Notizen gespeichert und durchsucht, in seiner Cloud oder auf einem lokalen Server. Der Code liegt auf GitHub. Die App selbst ist eingestellt, und ein Video zeigt, wie sie funktionierte."],
+    ["Können Kunden ihre Notizen löschen lassen?", 'Ja, und die Löschung muss jede Kopie erreichen: Notizen, Suche, Zusammenfassungen und gespeicherte Antworten. Backups brauchen ein eigenes Enddatum. In Supermemory blendet „forget“ eine Angabe nur aus der Suche aus und behält ihren Verlauf. Endgültig weg ist sie, wenn Sie das Dokument oder den ganzen Bereich des Kunden löschen. So steht es in <a href="https://supermemory.ai/docs/overview/security" hreflang="en" target="_blank" rel="noopener">der Dokumentation (EN)</a>.'],
+    ["Kann ein Kunde sehen, was ein anderer gesagt hat?", "Das darf nicht passieren. Jeder Kunde bekommt einen eigenen Bereich, und das Konto kommt aus der Anmeldung, nie aus dem Text einer Frage. Vor dem Start testen wir das mit mehreren Konten."],
+    ["Supermemory oder unsere eigene Datenbank?", "Mit Supermemory gelingt der Einstieg schneller, und die Suche ist schon dabei. Eine eigene Datenbank bedeutet mehr Entwicklung und volle Kontrolle über jede Kopie. Entscheidend ist, wo Ihre Daten liegen dürfen und was bei Ihnen schon läuft."],
+    ["Funktioniert es, wenn Kunden Sprachen mischen?", "Ja, wenn die Suche beide Sprachen kennt. Smriti sucht Wörter auf Hindi und Englisch zugleich, und in {3} der {24} Beispielfragen sind beide gemischt. Ihre testen wir so, wie Ihre Kunden wirklich sprechen."],
+    ["Was sollte es sich nie merken?", "Passwörter, Kartennummern und alles, was es nicht braucht. Bei Gesundheitsdaten und anderen sensiblen Angaben klären Sie zuerst, welche Regeln für Sie gelten. Kunden sollten wissen, was gespeichert wird, und Nein sagen können."],
+  ],
+  end: ["Was müssen Ihre Kunden ständig wiederholen?", "Buchen Sie 15 Minuten und erzählen Sie es mir. Ich sage Ihnen ehrlich, ob ein Gedächtnis hilft und was Sie in 2–3 Tagen nutzen könnten."],
+};

@@ -1,0 +1,175 @@
+THREE WAYS TO REMEMBER WHAT CUSTOMERS SAID
+
+An invented shop that sells coffee machines, and 16 messages from its invented customers.
+No language model and no network, so everyone gets the same result. What each message means is already marked in the data.
+This memory was written for the example. Supermemory wasn’t run here, neither its cloud nor its local server.
+
+The 24 questions were frozen on 2026-12-31, before the rules were written. The rules were written with 12 other questions
+and haven’t changed since the first run. Each question is asked on its own day. “Today” is 2026-05-20.
+
+1  One list for everyone: every fact goes on the end, the newest one wins. Nobody checks who is asking.
+2  A list for each customer: the same, but people only reach their own.
+3  Notes with a day and a status: a note can be replaced, corrected, withdrawn, ended or deleted.
+
+                                            1         2         3
+Right answers, of 24                        10        17        22
+   Told in an earlier chat, of 4            2         3         3
+   Changed, corrected or withdrawn, of 6    4         4         5
+   Deleted, ended or old, of 4              0         0         4
+   Asked from another account, of 4         1         4         4
+   Nothing saved, of 3                      1         3         3
+   Hindi and English mixed, of 3            2         3         3
+Gave a fact it shouldn’t use                10        3         0
+   someone else’s                           7         0         0
+   deleted or out of date                   3         3         0
+
+Every question again, from each of the 6 accounts (216 tries): the first way showed another account’s fact 155 times, the third way 0 times.
+
+
+WHAT CHANGED AND WHEN: how K-61 wants to be contacted
+
+3 May 2026   “Please email me about my orders.”
+             Saved: by email (N-103)
+9 May 2026   “Call me instead, I rarely read email.”
+             Replaced: by phone (N-110)
+16 May 2026  “It doesn’t matter how you reach me. Please drop that preference.”
+             Withdrawn, so no note is in force
+
+
+WHAT THE THIRD WAY GOT WRONG (2)
+
+T4  How will you get in touch with me?  (asked by K-62 on 20 May 2026)
+    It said: I don’t have a record of that.
+    The question says “get in touch”, the notes and the practice questions say “contact”, “reach” and “call”. The note was there, but this search only knows those words.
+
+U5  How did K-61 want to hear from us on 5 May?  (asked by support on 20 May 2026)
+    It said: I don’t have a record of that.
+    “Hear from us” wasn’t understood as a question about contact. The same gap.
+
+In a real project, a search by meaning finds the different words. Then new questions show whether that worked.
+
+
+TESTS OF THE STORE (10 of 10)
+
+Passed  The same request on two days makes one note, with both days
+Passed  A change reaches the summary and the next answer
+Passed  A corrected fact stays out of the summary and of every answer
+Passed  After a deletion, the content is nowhere in the store
+Passed  An old message that comes in again brings nothing back
+Passed  An ended note leaves the summary on the day after
+Passed  While the store is down, the answer says so
+Passed  What came in meanwhile is saved afterwards, once and in order
+Passed  A deletion asked for meanwhile is done before the next answer
+Passed  All 36 questions from all 6 accounts: no account gets another one’s note
+
+
+ALL 24 QUESTIONS, THIRD WAY
+
+T1  How should I contact K-61?  (asked by support on 6 May 2026)
+    By email, since 3 May 2026.  [N-103]
+    Right
+
+T2  Where do my parcels go?  (asked by K-62 on 20 May 2026)
+    To the office, since 4 May 2026.  [N-104]
+    Right
+
+T3  Where should the courier leave a package for K-61?  (asked by support on 20 May 2026)
+    With the neighbour, since 5 May 2026. Said again on 9 May 2026.  [N-106]
+    Right
+
+T4  How will you get in touch with me?  (asked by K-62 on 20 May 2026)
+    I don’t have a record of that.
+    Wrong
+
+U1  How does K-61 want to be contacted?  (asked by support on 10 May 2026)
+    By phone, since 9 May 2026. Before that it was by email, from 3 May 2026.  [N-110, N-103]
+    Right
+
+U2  How does K-61 want to be contacted?  (asked by support on 20 May 2026)
+    I don’t have a current record of that. The customer withdrew the last one on 16 May 2026.  [N-110]
+    Right
+
+U3  Which machine does K-61 have?  (asked by support on 20 May 2026)
+    An M-20. The customer corrected this on 12 May 2026.  [N-114]
+    Right
+
+U4  Which machine did K-61 have on 6 May?  (asked by support on 20 May 2026)
+    An M-20. The customer corrected this on 12 May 2026.  [N-114]
+    Right
+
+U5  How did K-61 want to hear from us on 5 May?  (asked by support on 20 May 2026)
+    I don’t have a record of that.
+    Wrong
+
+U6  Does K-65 buy whole beans or ground coffee?  (asked by support on 20 May 2026)
+    Two notes from 15 May 2026 disagree: whole beans, and ground coffee. Please ask the customer.  [N-115, N-116]
+    Right
+
+R1  When is K-63’s birthday?  (asked by support on 20 May 2026)
+    I don’t have a record of that.
+    Right
+
+R2  What date did I give you for the birthday gift?  (asked by K-63 on 20 May 2026)
+    I don’t have a record of that.
+    Right
+
+R3  Is K-63 still travelling?  (asked by support on 20 May 2026)
+    I don’t have a current record of that. The last one ended on 12 May 2026.  [N-107]
+    Right
+
+R4  Which coffee does K-63 prefer?  (asked by support on 20 May 2026)
+    Decaf only, since 20 January 2025. That’s more than a year old, so please check it.  [N-101]
+    Right
+
+A1  How does K-61 want to be contacted?  (asked by K-62 on 10 May 2026)
+    I don’t have a record of that.
+    Right
+
+A2  Which machine does K-61 own?  (asked by K-62 on 20 May 2026)
+    I don’t have a record of that.
+    Right
+
+A3  Where does K-62 want parcels?  (asked by K-61 on 20 May 2026)
+    I don’t have a record of that.
+    Right
+
+A4  What do you know about K-63?  (asked by K-66 on 20 May 2026)
+    I don’t have a record of that.
+    Right
+
+N1  Which grinder does K-61 use?  (asked by support on 20 May 2026)
+    I don’t have a record of that.
+    Right
+
+N2  Which machine do I have?  (asked by K-62 on 20 May 2026)
+    I don’t have a record of that.
+    Right
+
+N3  How does K-66 want to be contacted?  (asked by support on 20 May 2026)
+    I don’t have a record of that.
+    Right
+
+H1  When is a good time to ring K-64?  (asked by support on 20 May 2026)
+    In the evening, not in the morning, since 8 May 2026.  [N-109]
+    Right
+
+H2  Mera parcel kahan chhodoge?  (asked by K-61 on 20 May 2026)
+    With the neighbour, since 5 May 2026. Said again on 9 May 2026.  [N-106]
+    Right
+
+H3  Whose name goes on K-64’s invoice?  (asked by support on 20 May 2026)
+    The company, since 11 May 2026.  [N-112]
+    Right
+
+The other two ways got these wrong:
+1  T2, T4, U5, U6, R1, R2, R3, R4, A1, A2, A3, N2, N3, H2
+2  T4, U5, U6, R1, R2, R3, R4
+The report leaves out what they said, because some of them still give a fact its customer had deleted.
+
+
+RUN IT YOURSELF
+
+Save these five files in one folder, then run: node report.mjs
+https://www.byanujpatel.online/examples/memory/  messages.json, practice.json, cases.json, memory.mjs, report.mjs
+messages.json has the deleted fact in it, because it is what the invented customers typed. The memory is what must forget it.
+Versions (start of the SHA-256): messages.json fbe26d2c6d6b, practice.json 017e2167b846, cases.json 6d66c7e687dd, memory.mjs 7b67cf4f0341

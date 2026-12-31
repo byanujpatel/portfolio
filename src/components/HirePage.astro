@@ -1,25 +1,42 @@
 ---
 // The hiring page, in every language: what he does, what he worked on, why hire him, how it goes.
-// The words are in ../i18n, the tools, links and years in ../data/hire.ts. English lives at /freelance-ai-engineer/.
+// The words are in ../i18n, the tools, links and years in ../data/hire.ts, both under the same names. English lives at /freelance-ai-engineer/.
 import Base from "../layouts/Base.astro";
 import Icon from "./Icon.astro";
-import { offers, proof, quote, work, specialtyTargets } from "../data/hire";
+import { offerIds, offers, proof, quote, sectionIds, sections, statusOf, work, workIds, workStatus } from "../data/hire";
 import { applications, rolePath, faqSchema, personId, plain, trail } from "../data/portfolio";
-import { projectPath } from "../data/projects";
+import { dailyYou, findProject, projectPath } from "../data/projects";
 import { go, site } from "../data/site";
-import { about, headline, pagePath, words, type Lang } from "../i18n";
+import { about, headline, pagePath, to, words, type Lang } from "../i18n";
+import type { ReasonId } from "../i18n/words";
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const { ui, hire, roles, specialties } = words[lang];
+const { ui, hire, roles, sections: topics, status } = words[lang];
 const note = lang === "en" ? "" : " (EN)";
-const destinations = offers.map(({ page, id }) => page ? pagePath(lang, page) + (id ? "#" + id : "") : "#roles");
+// Each offer: one outcome, the work that shows it and how far that got, and a link to the next step.
+const cards = offerIds.map((id) => {
+  const { tools, topic, project, job } = offers[id];
+  const [name, text] = hire.offers[id];
+  const shown = {
+    ...(project ? { label: (project === dailyYou.slug ? dailyYou : findProject(project)).name + note, href: projectPath(project) } : job && { label: hire.jobs[job][0], href: "#work" }),
+    status: status[statusOf(offers[id])],
+  };
+  return { name, text, tools, shown, href: topic ? to(lang, topic) : "#roles" };
+});
+// Services that no offer above leads to
+const rest = sectionIds.filter((id) => !offerIds.some((offer) => offers[offer].topic === sections[id].topic));
 const path = pagePath(lang, "hire");
 const url = site.url + path;
 const out = { target: "_blank", rel: "noopener" };
-const jobs = hire.jobs.map(([name, text], i) => ({ name, text, ...work[i], href: work[i].slug && projectPath(work[i].slug) }));
+const jobs = workIds.map((id) => ({ name: hire.jobs[id][0], text: hire.jobs[id][1], when: work[id].when, status: status[workStatus(id)], href: work[id].slug && projectPath(work[id].slug) }));
 // The proof behind a reason. `play` opens the video on the page.
-const links = [undefined, undefined, { href: proof.residency, text: hire.video, play: "field-station" }, { href: proof.hackathon, text: hire.post, play: undefined }];
+const reasons: { id: ReasonId; href?: string; text?: string; play?: string }[] = [
+  { id: "quick" },
+  { id: "sources" },
+  { id: "picked", href: proof.residency, text: hire.video, play: "field-station" },
+  { id: "finalist", href: proof.hackathon, text: hire.post },
+];
 const schema = {
   "@graph": [
     { "@type": "ProfilePage", "@id": `${url}#webpage`, url, name: hire.title, description: hire.description, inLanguage: about[lang].html, isPartOf: { "@id": `${site.url}/#website` }, mainEntity: personId },
@@ -36,7 +53,7 @@ const schema = {
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: hire.does,
-        itemListElement: hire.offers.map(([name, text], i) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name, url: new URL(destinations[i], url).href, description: `${text} (${offers[i].tools.join(", ")})` } })),
+        itemListElement: cards.map(({ name, text, tools, href }) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name, url: new URL(href, url).href, description: `${text} (${tools.join(", ")})` } })),
       },
     },
     {
@@ -73,19 +90,17 @@ const schema = {
       <h2>{hire.does}</h2>
       <div>
         <div class="cards">
-          {hire.offers.map(([name, text], i) => {
-            const { tools } = offers[i];
-            return (
-              <div>
-                <h3><a class="t" href={destinations[i]}>{name}</a></h3>
-                <p>{text}</p>
-                <div class="chips">{tools.map((t) => <span class="chip">{t}</span>)}</div>
-              </div>
-            );
-          })}
+          {cards.map(({ name, text, tools, shown, href }) => (
+            <div>
+              <h3><a class="t" href={href}>{name}</a></h3>
+              <p>{text}</p>
+              <p class="shown">{shown.href && <><a class="t" href={shown.href} hreflang={shown.href.startsWith("#") ? undefined : "en"}>{shown.label}</a> </>}<span>{shown.status}</span></p>
+              <div class="chips">{tools.map((t) => <span class="chip">{t}</span>)}</div>
+            </div>
+          ))}
         </div>
         <nav class="seealso more-services" aria-label={ui.related}>
-          {specialtyTargets.map(({ page, id }, i) => <a class="t" href={pagePath(lang, page) + "#" + id}>{specialties[i][0]}</a>)}
+          {rest.map((id) => <a class="t" href={to(lang, sections[id].topic)}>{topics[id].title}</a>)}
         </nav>
       </div>
     </section>
@@ -97,17 +112,16 @@ const schema = {
 
     <section class="sec w two" id="work">
       <h2>{hire.work}</h2>
-      <div>{jobs.map((j) => <div class="x brief"><div><h3>{j.href ? <a class="t" href={j.href} hreflang={lang === "en" ? undefined : "en"}>{j.name}{note}</a> : j.name}</h3><p>{j.text}</p></div><time>{j.when}</time></div>)}</div>
+      <div>{jobs.map((j) => <div class="x brief"><div><h3>{j.href ? <a class="t" href={j.href} hreflang={lang === "en" ? undefined : "en"}>{j.name}{note}</a> : j.name}</h3><p>{j.text} <span class="state">{j.status}</span></p></div><time>{j.when}</time></div>)}</div>
     </section>
 
     <section class="sec w two" id="why">
       <h2>{hire.why}</h2>
       <div>
         <div class="reasons">
-          {hire.reasons.map(([name, text], i) => {
-            const link = links[i];
-            return <div><h3>{name}</h3><p>{text}{link && <> <a class:list={["t", { nb: !link.play }]} href={link.href} data-play={link.play} {...out}>{link.text}</a></>}</p></div>;
-          })}
+          {reasons.map(({ id, href, text, play }) => (
+            <div><h3>{hire.reasons[id][0]}</h3><p>{hire.reasons[id][1]}{href && <> <a class:list={["t", { nb: !play }]} href={href} data-play={play} {...out}>{text}</a></>}</p></div>
+          ))}
         </div>
         <figure class="quote">
           <blockquote lang="en" cite={proof.foundation}>“{quote}”</blockquote>
@@ -118,7 +132,10 @@ const schema = {
 
     <section class="sec w two" id="how">
       <h2>{ui.how}</h2>
-      <ol class="setup">{ui.steps.map(([name, text]) => <li><strong>{name}</strong> {text}</li>)}</ol>
+      <div>
+        <ol class="setup">{ui.steps.map(([name, text]) => <li><strong>{name}</strong> {text}</li>)}</ol>
+        <div class="faq scope">{[hire.scope.prototype, hire.scope.production, hire.scope.cost].map(([name, text]) => <details><summary>{name}</summary><div>{text}</div></details>)}</div>
+      </div>
     </section>
 
     <section class="sec w two" id="faq">

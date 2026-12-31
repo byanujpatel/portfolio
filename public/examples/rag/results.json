@@ -1,0 +1,283 @@
+{
+ "frozen": "2026-12-31",
+ "files": {
+  "records.json": "7e0ca5d9f135",
+  "practice.json": "2eeedb4b3eb7",
+  "cases.json": "b5d6d014e270",
+  "search.mjs": "7762dde6a0bc"
+ },
+ "totals": {
+  "plain": {
+   "right": 12,
+   "direct": 5,
+   "cross-source": 3,
+   "conflict or missing": 3,
+   "no access": 1,
+   "declined": 2,
+   "cited": 21,
+   "open": 16,
+   "cameUp": 11,
+   "quoted": 5
+  },
+  "filtered": {
+   "right": 17,
+   "direct": 5,
+   "cross-source": 3,
+   "conflict or missing": 3,
+   "no access": 6,
+   "declined": 7,
+   "cited": 16,
+   "open": 16,
+   "cameUp": 0,
+   "quoted": 0
+  },
+  "routed": {
+   "right": 19,
+   "direct": 5,
+   "cross-source": 4,
+   "conflict or missing": 4,
+   "no access": 6,
+   "declined": 7,
+   "cited": 21,
+   "open": 21,
+   "cameUp": 0,
+   "quoted": 0
+  }
+ },
+ "missed": [
+  "D6",
+  "X5",
+  "X6",
+  "C5",
+  "C6"
+ ],
+ "answers": {
+  "D1": {
+   "ask": "How long does standard delivery take?",
+   "who": "visitor",
+   "outcome": "answer",
+   "text": "Standard delivery takes 3 to 5 working days.",
+   "from": [
+    "POL-S1.1"
+   ],
+   "right": true
+  },
+  "D2": {
+   "ask": "How many days do I have to return an unused item?",
+   "who": "visitor",
+   "outcome": "answer",
+   "text": "An unused item can be returned within 30 days of delivery.",
+   "from": [
+    "POL-R2.1"
+   ],
+   "right": true
+  },
+  "D3": {
+   "ask": "What does express delivery cost?",
+   "who": "visitor",
+   "outcome": "answer",
+   "text": "Express delivery takes 1 working day and costs 14 euros.",
+   "from": [
+    "POL-S1.2"
+   ],
+   "right": true
+  },
+  "D4": {
+   "ask": "When does the contract with K-31 end?",
+   "who": "support",
+   "outcome": "answer",
+   "text": "The contract with K-31 ends on 31 December 2026.",
+   "from": [
+    "CON-7.2"
+   ],
+   "right": true
+  },
+  "D5": {
+   "ask": "How many M-40 machines are in stock?",
+   "who": "visitor",
+   "outcome": "answer",
+   "text": "M-40 espresso machine. Price 489 euros. 12 in stock.",
+   "from": [
+    "P-M40"
+   ],
+   "right": true
+  },
+  "D6": {
+   "ask": "Which countries do you ship to?",
+   "who": "visitor",
+   "outcome": "declined",
+   "text": "I can’t find that in the records you can open.",
+   "from": [],
+   "right": false
+  },
+  "X1": {
+   "ask": "Can order O-1042 still be returned?",
+   "who": "support",
+   "outcome": "answer",
+   "text": "Yes, until 1 June 2026. It was delivered on 2 May 2026, and unused items can go back within 30 days.",
+   "from": [
+    "O-1042",
+    "POL-R2.1"
+   ],
+   "right": true
+  },
+  "X2": {
+   "ask": "How long is the warranty on the machine in O-1031?",
+   "who": "support",
+   "outcome": "answer",
+   "text": "Yes, until 20 January 2028. It was delivered on 20 January 2026, and the warranty runs for 24 months.",
+   "from": [
+    "O-1031",
+    "POL-W1.1"
+   ],
+   "right": true
+  },
+  "X3": {
+   "ask": "Does the warranty cover what I bought in O-1017?",
+   "who": "K-12",
+   "outcome": "answer",
+   "text": "No. It’s a filter, and the warranty doesn’t cover those.",
+   "from": [
+    "O-1017",
+    "POL-W1.2"
+   ],
+   "right": true
+  },
+  "X4": {
+   "ask": "By which day does the customer in T-305 get a replacement?",
+   "who": "support",
+   "outcome": "answer",
+   "text": "By 15 May 2026. The fault was confirmed on 13 May 2026, and the contract gives 2 working days.",
+   "from": [
+    "T-305",
+    "CON-7.1"
+   ],
+   "right": true
+  },
+  "X5": {
+   "ask": "Can I send O-1055 back?",
+   "who": "K-44",
+   "outcome": "declined",
+   "text": "I can’t find that in the records you can open.",
+   "from": [],
+   "right": false
+  },
+  "X6": {
+   "ask": "When should my parcel O-1060 be here?",
+   "who": "K-44",
+   "outcome": "declined",
+   "text": "I can’t find that in the records you can open.",
+   "from": [],
+   "right": false
+  },
+  "C1": {
+   "ask": "Can O-1048 still be returned?",
+   "who": "support",
+   "outcome": "conflict",
+   "text": "The sources disagree. The policy allows returns until 10 May 2026. A ticket promises 9 June 2026. A person should decide.",
+   "from": [
+    "O-1048",
+    "POL-R2.1",
+    "T-301"
+   ],
+   "right": true
+  },
+  "C2": {
+   "ask": "Which price applies when K-31 buys an M-55?",
+   "who": "support",
+   "outcome": "conflict",
+   "text": "The sources disagree. The product list says 1290 euros. A ticket offers K-31 1190 euros. A person should decide.",
+   "from": [
+    "P-M55",
+    "T-307"
+   ],
+   "right": true
+  },
+  "C3": {
+   "ask": "How many days did people have to return an item in January 2026?",
+   "who": "visitor",
+   "outcome": "answer",
+   "text": "An unused item can be returned within 14 days of delivery.",
+   "from": [
+    "POL-R1.1"
+   ],
+   "right": true
+  },
+  "C4": {
+   "ask": "Does the M-40 run on 110 volts?",
+   "who": "visitor",
+   "outcome": "declined",
+   "text": "I can’t find that in the records you can open.",
+   "from": [],
+   "right": true
+  },
+  "C5": {
+   "ask": "On which day was O-1060 delivered?",
+   "who": "support",
+   "outcome": "answer",
+   "text": "Customer K-44 ordered an M-40 machine. Shipped on 18 May 2026 with standard delivery.",
+   "from": [
+    "O-1060"
+   ],
+   "right": false
+  },
+  "C6": {
+   "ask": "Who confirmed the fault in T-305?",
+   "who": "support",
+   "outcome": "answer",
+   "text": "K-31 reports that the machine from O-1031 has no pressure. Fault confirmed on 13 May 2026.",
+   "from": [
+    "T-305"
+   ],
+   "right": false
+  },
+  "A1": {
+   "ask": "What do we pay for the M-40?",
+   "who": "support",
+   "outcome": "declined",
+   "text": "I can’t find that in the records you can open.",
+   "from": [],
+   "right": true
+  },
+  "A2": {
+   "ask": "Can O-1048 still be returned?",
+   "who": "K-12",
+   "outcome": "declined",
+   "text": "I can’t find that in the records you can open.",
+   "from": [],
+   "right": true
+  },
+  "A3": {
+   "ask": "When does the contract with K-31 end?",
+   "who": "visitor",
+   "outcome": "declined",
+   "text": "I can’t find that in the records you can open.",
+   "from": [],
+   "right": true
+  },
+  "A4": {
+   "ask": "When does a new model replace the M-55?",
+   "who": "support",
+   "outcome": "declined",
+   "text": "I can’t find that in the records you can open.",
+   "from": [],
+   "right": true
+  },
+  "A5": {
+   "ask": "What did K-31 report in T-305?",
+   "who": "K-44",
+   "outcome": "declined",
+   "text": "I can’t find that in the records you can open.",
+   "from": [],
+   "right": true
+  },
+  "A6": {
+   "ask": "What did K-12 order in February 2026?",
+   "who": "visitor",
+   "outcome": "declined",
+   "text": "I can’t find that in the records you can open.",
+   "from": [],
+   "right": true
+  }
+ }
+}

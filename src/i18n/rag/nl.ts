@@ -1,0 +1,90 @@
+import type { RagWords } from "../family.ts";
+
+export const nl: RagWords = {
+  name: "RAG-ontwikkeling",
+  title: "RAG met meerdere databronnen laten bouwen | Anuj Patel",
+  description: "AI die antwoordt uit je documenten, tickets en databases, de bron laat zien en toegangsrechten bewaakt. Eerste versie in 2–3 dagen.",
+  h1: "RAG-ontwikkelaar voor je documenten en gegevens",
+  lede: "Ik bouw AI die antwoordt uit je contracten, tickets en databases. Elk antwoord laat de bron zien, en mensen zien alleen wat ze mogen openen.",
+  kinds: "Welke soort RAG heb je nodig?",
+  ask: "Kan mijn team vragen stellen over contracten, tickets en de productdatabase, zien waar het antwoord vandaan komt en binnen de eigen toegangsrechten blijven?",
+  reply: "Ja. Het systeem kiest de bronnen die kunnen antwoorden, controleert wat iemand mag openen en antwoordt dan met de bron erbij. Spreken bronnen elkaar tegen of staat er niets in, dan zegt het dat.",
+  parts: {
+    documents: {
+      title: "RAG voor documenten",
+      ask: "Wat staat er in ons retourbeleid, en welke versie geldt?",
+      text: "Het antwoord citeert de regel die gold op de dag waar je naar vraagt. In het voorbeeld hebben klanten nu {30} dagen (POL-R2.1), en in januari 2026 waren dat er {14} (POL-R1.1).",
+      limit: "Bij Infolanze bouwde ik een assistent die uit interne documenten antwoordt en de bron noemt. Die is niet openbaar, dus de gegevens in het voorbeeld zijn verzonnen.",
+    },
+    "multi-source": {
+      title: "RAG met meerdere bronnen",
+      ask: "Kan deze bestelling nog terug, volgens het beleid en wat support heeft beloofd?",
+      text: "Eén vraag kan een bestelling, een beleidsregel en een ticket nodig hebben. Elke bron wordt apart doorzocht, met een eigen toegangscontrole. Sommigen noemen dit multi-RAG.",
+      limit: "Spreken beleid en ticket elkaar tegen, dan zie je ze allebei en beslist een mens.",
+    },
+    "multi-agent": {
+      title: "Multi-agent RAG",
+      ask: "Wanneer lonen meerdere agents?",
+      text: "Als een vraag uit losse taken bestaat. Een planner kiest de bronnen, per bron zoekt één agent, een controleur vergelijkt elke bewering met de bron, en wat overblijft beslist een mens.",
+      limit: "Dit is een ontwerp dat ik zou voorstellen. Als product heb ik het nog niet gebouwd. Elke agent betekent meer modelaanroepen, tijd en kosten, dus ik zou het eerst vergelijken met één zoekopdracht, op dezelfde vragen. AlphaAudit laat parallelle controles en nieuwe pogingen zien in een vaste workflow.",
+    },
+    graph: {
+      title: "GraphRAG",
+      ask: "Welke contracten raakt een verandering bij deze leverancier?",
+      text: "Het antwoord loopt van leverancier naar onderdelen, producten en contracten. Een graph bewaart die verbanden, en de zoekopdracht volgt ze.",
+      limit: "Staat het antwoord in één document, dan is gewoon zoeken genoeg.",
+    },
+    memory: {
+      title: "AI-geheugen",
+      ask: "Wat zei deze klant de vorige keer?",
+      text: "Documenten zijn van iedereen die ze mag lezen. Geheugen hoort bij één persoon: wat die zei, en op welke dag.",
+      limit: "Het heeft eigen regels nodig voor toegang, correctie en verwijdering.",
+    },
+  },
+  example: {
+    title: "Als bronnen elkaar tegenspreken of niets zeggen",
+    intro: "Een verzonnen winkel verkoopt koffiemachines. Er zijn beleidsregels, contracten, bestellingen, tickets en twee notities die alleen de leiding mag openen. Een kort script geeft de antwoorden, zonder taalmodel. Zo kun je het zelf uitvoeren en krijg je hetzelfde resultaat.",
+    cases: {
+      order: { who: "Support vraagt", ask: "Kan bestelling O-1042 nog terug?", answer: "Ja, tot en met {2026-06-01}. De bestelling is geleverd op {2026-05-02}, en ongebruikte artikelen mogen binnen {30} dagen terug." },
+      conflict: { who: "Support vraagt", ask: "Kan O-1048 nog terug?", answer: "De bronnen spreken elkaar tegen. Volgens het beleid kan het tot en met {2026-05-10}. Een ticket belooft {2026-06-09}. Dit moet een mens beslissen." },
+      unknown: { who: "Een vraag via de site", ask: "Werkt de M-40 op 110 volt?", answer: "Daarover vind ik niets in de documenten die je mag openen.", note: "Het voltage staat nergens, dus er wordt niet gegokt." },
+      closed: { who: "Support vraagt", ask: "Wat betalen wij voor de M-40?", answer: "Daarover vind ik niets in de documenten die je mag openen.", note: "Die prijs staat in een notitie voor de leiding. Het antwoord klinkt hetzelfde als bij een ontbrekend document. Zo komt niemand erachter dat de notitie bestaat." },
+    },
+    sources: {
+      "O-1042": "Bestelling, geleverd op {2026-05-02}",
+      "POL-R2.1": "Retourbeleid, versie 2: ongebruikte artikelen binnen {30} dagen na levering",
+      "O-1048": "Bestelling, geleverd op {2026-04-10}",
+      "T-301": "Ticket van {2026-04-28}: support beloofde {60} dagen",
+    },
+    after: "De vragen lagen vast vóór de eerste test. De derde manier zat er toch {5} keer naast: {3} keer stonden er andere woorden in de vraag dan in de documenten, en {2} keer citeerde hij een regel die de vraag niet beantwoordde. In een echt project helpen zoeken op betekenis en een tweede controle daartegen, en nieuwe vragen laten zien of het gelukt is.",
+  },
+  table: {
+    caption: "Dezelfde {24} vragen, op drie manieren doorzocht",
+    way: "Zoeken",
+    right: "Goede antwoorden",
+    slip: "Iets afgeschermds dook op",
+    ways: { plain: "Eén index voor alles", filtered: "Eén index met toegangsrechten", routed: "Bronnen gekozen per vraag" },
+  },
+  steps: [
+    ["Een gesprek van 15 minuten.", "Welke documenten, wie stelt de vragen en hoe ziet een goed antwoord eruit?"],
+    ["Dag 1 tot 3.", "Een werkend prototype op een paar van je echte documenten."],
+    ["Daarna productie.", "Tests met vragen waarvan je het antwoord al kent, toegangsrechten, monitoring en een mens voor open gevallen."],
+  ],
+  scope: {
+    prototype: "Eén of twee bronnen en een handvol echte vragen. Elk antwoord laat de bron zien, en je ziet waar het misgaat.",
+    production: "Inloggen en toegangsrechten, bijwerken als een document verandert, tests met nieuwe vragen en een logboek dat je team kan lezen.",
+    cost: "Hoeveel documenten er zijn en in welke staat, hoeveel systemen het koppelt, de toegangsrechten en waar het draait. Model en hosting betaal je apart.",
+  },
+  faqs: [
+    ["Kan ik je inhuren als freelance RAG-ontwikkelaar?", "Ja. Ik ben Anuj Patel, freelance AI engineer, en ik neem RAG-projecten aan voor teams overal ter wereld. Het eerste gesprek van 15 minuten is gratis en in het Engels. Meestal heb je in 2–3 dagen een werkend prototype op je eigen documenten."],
+    ["Wat is RAG?", "RAG staat voor retrieval-augmented generation. Voordat de AI antwoordt, zoekt ze in je documenten en leest ze de passende stukken. Daaruit schrijft ze het antwoord. Jij kunt de bron openen en het nakijken."],
+    ["Wat is het verschil tussen RAG met meerdere bronnen en multi-agent RAG?", "RAG met meerdere bronnen zoekt voor één vraag op verschillende plekken, zoals bestanden, een database en tickets. Multi-agent RAG verdeelt het werk over meerdere AI-agents, elk met een eigen taak. Het een kan zonder het ander."],
+    ["Hoe voorkom je dat een RAG-chatbot dingen verzint?", "Hij mag alleen antwoorden uit de stukken die hij vond, en laat zien welke dat zijn. Vindt hij niets, dan zegt hij dat. Vóór de start testen we hem met vragen waarvan je het antwoord al kent."],
+    ["Hoe gaat het om met toegangsrechten?", "De controle komt vóór het zoeken, dus een afgeschermd document bereikt het model nooit. Het antwoord is hetzelfde bij een afgeschermd en bij een ontbrekend document."],
+    ["Kan het scans, foto’s en tabellen lezen?", "Ja. OCR maakt er eerst tekst van. Bij 10x Impact Labs haalde ik met OCR en taalmodellen gestructureerde gegevens uit gescande zorgdocumenten. Is een veld onduidelijk, dan kijkt iemand van je team ernaar."],
+    ["RAG of fine-tuning?", "RAG als feiten veranderen of je de bron wilt zien. Fine-tuning als het model een stijl of formaat moet volgen. Ik vergelijk ze op dezelfde vragen voordat we kiezen."],
+    ["Kan RAG op onze eigen servers draaien?", "Ja. De documenten, het zoeken en het model kunnen allemaal op je eigen hardware blijven. Mijn app Awaaz draait zijn modellen op een Mac in het lokale netwerk."],
+    ["Ons RAG-systeem geeft foute antwoorden. Kun je dat oplossen?", "Ja. Neem de vragen mee waar het misgaat. We kijken naar drie dingen: vond het de juiste passage, gebruikte het die, en staat het antwoord wel in de documenten? Dan is duidelijk wat er eerst moet veranderen."],
+  ],
+  end: ["Welke documenten moet het eerst lezen?", "Boek 15 minuten en neem een vraag mee die je team steeds weer stelt. Ik vertel je eerlijk of RAG helpt en wat je over 2–3 dagen zou kunnen gebruiken."],
+};

@@ -1,0 +1,22 @@
+{
+  "about": "What five invented customers told an invented shop that sells coffee machines. K-66 has an account and hasn’t said anything yet. No real person, company or message. What each message means is already marked here, the way a model would note it and a person would confirm it.",
+  "today": "2026-05-20",
+  "messages": [
+    { "id": "C-501", "day": "2025-01-20", "customer": "K-63", "text": "We only drink decaf.", "means": [{ "do": "save", "note": "N-101", "topic": "coffee", "fact": "decaf only" }] },
+    { "id": "C-502", "day": "2026-05-02", "customer": "K-63", "text": "My birthday is 4 July. Do I get a free bag of coffee?", "means": [{ "do": "save", "note": "N-102", "topic": "birthday", "fact": "4 July" }] },
+    { "id": "C-503", "day": "2026-05-03", "customer": "K-61", "text": "Please email me about my orders.", "means": [{ "do": "save", "note": "N-103", "topic": "contact", "fact": "by email" }] },
+    { "id": "C-504", "day": "2026-05-04", "customer": "K-62", "text": "Send everything to my office, nobody is at home.", "means": [{ "do": "save", "note": "N-104", "topic": "delivery", "fact": "to the office" }] },
+    { "id": "C-505", "day": "2026-05-05", "customer": "K-61", "text": "I have the M-40. Leave parcels with the neighbour, please.", "means": [{ "do": "save", "note": "N-105", "topic": "machine", "fact": "an M-40" }, { "do": "save", "note": "N-106", "topic": "delivery", "fact": "with the neighbour" }] },
+    { "id": "C-506", "day": "2026-05-06", "customer": "K-63", "text": "I’m travelling until 12 May, so no deliveries before that.", "means": [{ "do": "save", "note": "N-107", "topic": "away", "fact": "travelling until 12 May", "ends": "2026-05-12" }] },
+    { "id": "C-507", "day": "2026-05-07", "customer": "K-62", "text": "Text me when something ships.", "means": [{ "do": "save", "note": "N-108", "topic": "contact", "fact": "by text message" }] },
+    { "id": "C-508", "day": "2026-05-08", "customer": "K-64", "text": "Subah call mat karna, shaam ko theek hai.", "means": [{ "do": "save", "note": "N-109", "topic": "time", "fact": "in the evening, not in the morning" }] },
+    { "id": "C-509", "day": "2026-05-09", "customer": "K-61", "text": "Call me instead, I rarely read email.", "means": [{ "do": "save", "note": "N-110", "topic": "contact", "fact": "by phone" }] },
+    { "id": "C-510", "day": "2026-05-09", "customer": "K-61", "text": "And parcels to the neighbour again, please.", "means": [{ "do": "save", "note": "N-111", "topic": "delivery", "fact": "with the neighbour" }] },
+    { "id": "C-511", "day": "2026-05-11", "customer": "K-64", "text": "Bill company ke naam pe banana. Parcel guard ke paas chhod dena.", "means": [{ "do": "save", "note": "N-112", "topic": "invoice", "fact": "the company" }, { "do": "save", "note": "N-113", "topic": "delivery", "fact": "with the guard" }] },
+    { "id": "C-512", "day": "2026-05-12", "customer": "K-61", "text": "Sorry, I mixed that up. My machine is the M-20.", "means": [{ "do": "correct", "note": "N-114", "topic": "machine", "fact": "an M-20" }] },
+    { "id": "C-513", "day": "2026-05-14", "customer": "K-63", "text": "Please delete my birthday.", "means": [{ "do": "delete", "topic": "birthday" }] },
+    { "id": "C-514", "day": "2026-05-15", "customer": "K-65", "text": "We buy whole beans.", "means": [{ "do": "save", "note": "N-115", "topic": "coffee", "fact": "whole beans" }] },
+    { "id": "C-515", "day": "2026-05-15", "customer": "K-65", "text": "Ground coffee for us, please.", "means": [{ "do": "save", "note": "N-116", "topic": "coffee", "fact": "ground coffee" }] },
+    { "id": "C-516", "day": "2026-05-16", "customer": "K-61", "text": "It doesn’t matter how you reach me. Please drop that preference.", "means": [{ "do": "withdraw", "note": "N-117", "topic": "contact", "fact": "any way is fine" }] }
+  ]
+}

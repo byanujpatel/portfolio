@@ -9,6 +9,7 @@ import Shot from "../../components/Shot.astro";
 import Vani from "../../components/Vani.astro";
 import { site, go, projects } from "../../data/site";
 import { crumbs, personId } from "../../data/portfolio";
+import { articles } from "../../data/articles";
 import { minutes, projectPath, related, rich, toolId, uploaded, type Project } from "../../data/projects";
 
 export function getStaticPaths() {
@@ -22,6 +23,7 @@ const watch = p.demo && { href: go(p.slug + "-demo"), "data-play": p.slug, ...ou
 const pic = p.picture;
 const beside = pic && (pic.height > pic.width * 0.8 || pic.width <= 900); // tall and small pictures sit next to the text
 const alike = related(p);
+const read = articles.find((a) => a.id === p.closer?.read);
 // Awaaz only: how to run it on a phone.
 const hub = `git clone https://github.com/byanujpatel/Awaaz
 cd Awaaz/hub
@@ -105,6 +107,16 @@ const schema = {
         {p.slug === "awaaz" && pic && <div class="ph"><img src={pic.src} width={pic.width} height={pic.height} alt={pic.alt} loading="lazy" decoding="async" /></div>}
       </section>
     </div>
+
+    {p.closer && (
+      <section class="sec w two" id={p.closer.id}>
+        <div><h2>{p.closer.title}</h2><p class="beside">{p.closer.intro}</p></div>
+        <div>
+          <div class="faq">{p.closer.points.map(([name, html], i) => <details open={i === 0}><summary>{name}</summary><div set:html={html} /></details>)}</div>
+          {read && <p class="after">Related reading: <a class="t" href={read.url} {...out}>{read.title}</a> ({read.platform}). {read.summary}</p>}
+        </div>
+      </section>
+    )}
 
     {p.slug === "vani" && (
       <section class="sec w">

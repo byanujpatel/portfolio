@@ -1,0 +1,135 @@
+# Every address of the site, written by hand. scripts/check-portfolio.mjs compares this list with the build, so a page
+# or a section that goes missing, moves or gets a new name fails the check. Add new pages here. Never drop an old one
+# without a redirect in vercel.json.
+# [name] starts a page that exists in ten languages, always in this order: en de fr es it nl pt ja ko id.
+# The #names after it are sections that links elsewhere point to. Every language needs all of them.
+
+[home] #projects #experience
+/
+/de/
+/fr/
+/es/
+/it/
+/nl/
+/pt/
+/ja/
+/ko/
+/id/
+
+[hire] #offers #roles #work #why #how #faq
+/freelance-ai-engineer/
+/de/ki-freelancer/
+/fr/ingenieur-ia-freelance/
+/es/desarrollador-ia-freelance/
+/it/ai-engineer-freelance/
+/nl/freelance-ai-engineer/
+/pt/engenheiro-de-ia-freelancer/
+/ja/freelance-ai-engineer/
+/ko/freelance-ai-engineer/
+/id/freelance-ai-engineer/
+
+[voice]
+/voice-ai-agents/
+/de/ki-telefonassistent/
+/fr/agent-vocal-ia/
+/es/agente-de-voz-ia/
+/it/agenti-vocali-ai/
+/nl/ai-telefoonassistent/
+/pt/atendimento-com-ia/
+/ja/ai-phone-agent/
+/ko/ai-phone-agent/
+/id/ai-voice-agent/
+
+[automation] #invoice #rag #multi-source #graph #memory #private-ai #fine-tuning
+/ai-automation/
+/de/ki-automatisierung/
+/fr/automatisation-ia/
+/es/automatizacion-con-ia/
+/it/automazione-ai/
+/nl/ai-automatisering/
+/pt/automacao-com-ia/
+/ja/ai-automation/
+/ko/ai-automation/
+/id/otomatisasi-ai/
+
+[apps] #agents #websites
+/ai-mvp-development/
+/de/ki-agenten-und-apps/
+/fr/agents-et-applications-ia/
+/es/agentes-y-apps-de-ia/
+/it/agenti-e-app-ai/
+/nl/ai-agents-en-apps/
+/pt/agentes-e-apps-de-ia/
+/ja/ai-agents-and-apps/
+/ko/ai-agents-and-apps/
+/id/jasa-ai-agent/
+
+[rag] #documents #multi-source #multi-agent #graph #memory #example
+/rag-development/
+/de/rag-entwicklung/
+/fr/developpement-rag/
+/es/desarrollo-rag/
+/it/sviluppo-rag/
+/nl/rag-ontwikkeling/
+/pt/desenvolvimento-rag/
+/ja/rag-development/
+/ko/rag-development/
+/id/pengembangan-rag/
+
+[memory] #conversation #customer #company #voice #supermemory #example
+/ai-memory/
+/de/ki-gedaechtnis/
+/fr/memoire-ia/
+/es/memoria-ia/
+/it/memoria-ia/
+/nl/ai-geheugen/
+/pt/memoria-ia/
+/ja/ai-memory/
+/ko/ai-memory/
+/id/memori-ai/
+
+[graph] #neo4j #graphrag #data #example
+/graphrag-neo4j/
+/de/graphrag-neo4j/
+/fr/graphrag-neo4j/
+/es/graphrag-neo4j/
+/it/graphrag-neo4j/
+/nl/graphrag-neo4j/
+/pt/graphrag-neo4j/
+/ja/graphrag-neo4j/
+/ko/graphrag-neo4j/
+/id/graphrag-neo4j/
+
+[private] #on-premises #cloud-account #local-network #on-device #setup #example
+/private-ai-deployment/
+/de/ki-on-premises/
+/fr/ia-sur-site/
+/es/ia-en-servidores-propios/
+/it/ia-su-server-privati/
+/nl/ai-op-eigen-servers/
+/pt/ia-em-servidores-proprios/
+/ja/on-premise-ai/
+/ko/on-premise-ai/
+/id/ai-di-server-sendiri/
+
+[only in English]
+/my-story/
+/guides/ #articles
+/guides/voice-ai-agents-indian-languages/
+/guides/voice-agent-turn-detection/
+/guides/rag-evidence-and-retries/
+/projects/
+/projects/vani/ #how #lesson
+/projects/awaaz/ #how #setup #android
+/projects/alphaaudit/ #how #steps
+/projects/smriti/ #how #memory
+/projects/content-repurposing-engine/ #how
+/projects/avsar/ #how
+/projects/healthlabel/ #how
+/projects/ingredient-analyser/ #how
+/projects/jan-aushadhi-sugam/ #how
+/projects/trendchain-ai/ #how
+/projects/the-daily-you/ #how
+/roles/founding-ai-engineer/
+/roles/forward-deployed-engineer/
+/roles/developer-advocate/

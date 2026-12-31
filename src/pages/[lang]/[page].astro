@@ -1,9 +1,12 @@
 ---
-// The hiring page and the three service pages in the other nine languages. The words are in ../../i18n/<lang>.ts.
+// The hiring page, the three service pages and the pages about one service in the other nine languages.
+// The words are in ../../i18n/<lang>.ts and ../../i18n/<family>/<lang>.ts.
+import FamilyPage from "../../components/FamilyPage.astro";
 import HirePage from "../../components/HirePage.astro";
 import ServicePage from "../../components/ServicePage.astro";
 import { offers } from "../../data/hire";
 import { localLangs, locals, pageKeys, pagePath, slugOf, type LocalLang, type PageKey } from "../../i18n";
+import { liveFamilies } from "../../i18n/families";
 
 type Key = Exclude<PageKey, "home">;
 export const getStaticPaths = () =>
@@ -12,14 +15,21 @@ export const getStaticPaths = () =>
   );
 const { lang, key } = Astro.props as { lang: LocalLang; key: Key };
 const { ui, hire, ...pages } = locals[lang];
-const service = key === "hire" ? undefined : pages[key];
-const others = (["hire", "voice", "automation", "apps"] as const).filter((k) => k !== key);
+const services = ["voice", "automation", "apps"] as const;
+const page = services.find((name) => name === key);
+const family = liveFamilies.find((name) => name === key);
+// A page without its own words stops the build. It used to show the hiring page instead.
+if (key !== "hire" && !page && !family) throw new Error(`/${lang}/${slugOf(lang, key)}/ has no words. Add "${key}" to src/i18n/${lang}.ts.`);
+const service = page && pages[page];
+const others = (["hire", ...services] as const).filter((k) => k !== key);
+const kit = { voice: ["voice"], automation: ["automation", "rag"], apps: ["agents", "apps"] } as const;
+const tools = page && [...new Set(kit[page].flatMap((id) => offers[id].tools))];
 ---
 
-{key === "hire" || !service ? <HirePage {lang} /> : (
+{family ? <FamilyPage {lang} {family} /> : !service ? <HirePage {lang} /> : (
   <ServicePage
     {lang}
-    page={key}
+    page={page!}
     title={service.title}
     description={service.description}
     heading={service.h1}
@@ -27,7 +37,7 @@ const others = (["hire", "voice", "automation", "apps"] as const).filter((k) => 
     serviceName={service.name}
     serviceType={service.name}
     blocks={[
-      { heading: ui.can, cards: service.cards.map(([title, html]) => ({ title, html })), tools: [...new Set(offers.flatMap((o) => (o.page === key ? o.tools : [])))] },
+      { heading: ui.can, cards: service.cards.map(([title, html]) => ({ title, html })), tools },
       { heading: ui.how, steps: ui.steps.map(([title, text]) => `<strong>${title}</strong> ${text}`) },
     ]}
     faqs={service.faqs.map(([q, html]) => ({ q, html }))}

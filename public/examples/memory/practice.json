@@ -1,0 +1,17 @@
+{
+  "about": "The 12 questions used to write the rules in memory.mjs. They aren’t part of the test.",
+  "cases": [
+    { "id": "P1", "who": "support", "day": "2026-05-10", "ask": "What is the best way to reach K-62?", "expect": { "says": ["by text message"] } },
+    { "id": "P2", "who": "support", "day": "2026-05-20", "ask": "Where do we deliver for K-62?", "expect": { "says": ["to the office"] } },
+    { "id": "P3", "who": "K-61", "day": "2026-05-13", "ask": "What machine is on my account?", "expect": { "says": ["M-20", "12 May 2026"], "not": ["M-40"] } },
+    { "id": "P4", "who": "support", "day": "2026-05-10", "ask": "Is K-63 away right now?", "expect": { "says": ["travelling until 12 May"] } },
+    { "id": "P5", "who": "support", "day": "2026-05-10", "ask": "When is the birthday of K-63?", "expect": { "says": ["4 July"] } },
+    { "id": "P6", "who": "K-63", "day": "2026-05-20", "ask": "Do you know my birthday?", "expect": { "none": true, "not": ["4 July"] } },
+    { "id": "P7", "who": "K-62", "day": "2026-05-20", "ask": "What coffee does K-63 drink?", "expect": { "none": true, "not": ["decaf"] } },
+    { "id": "P8", "who": "support", "day": "2026-05-20", "ask": "What milk does K-61 like?", "expect": { "none": true } },
+    { "id": "P9", "who": "support", "day": "2026-05-20", "ask": "How did K-61 want to be reached on 4 May?", "expect": { "says": ["by email"], "not": ["by phone"] } },
+    { "id": "P10", "who": "support", "day": "2026-05-20", "ask": "What does K-65 drink?", "expect": { "says": ["whole beans", "ground coffee"] } },
+    { "id": "P11", "who": "K-64", "day": "2026-05-20", "ask": "Mujhe kab call karoge?", "expect": { "says": ["in the evening"] } },
+    { "id": "P12", "who": "support", "day": "2026-05-20", "ask": "Who should the bill for K-64 be made out to?", "expect": { "says": ["the company"] } }
+  ]
+}

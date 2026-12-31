@@ -35,8 +35,13 @@ addEventListener("keydown", (e) => {
 // Languages. Remember the explicit choice and offer only equivalent translations.
 const remember = (lang: string) => (document.cookie = `lang=${lang}; path=/; max-age=31536000; samesite=lax`);
 document.querySelectorAll<HTMLAnchorElement>("[data-lang]").forEach((a) => {
-  if (Object.keys(says.offers).length) a.href = a.pathname + location.search + location.hash;
-  a.addEventListener("click", () => remember(a.dataset.lang!));
+  // Keep the campaign tag and the section, also after moving around on the page.
+  const keep = () => Object.keys(says.offers).length && (a.href = a.pathname + location.search + location.hash);
+  keep();
+  a.addEventListener("click", () => {
+    keep();
+    remember(a.dataset.lang!);
+  });
 });
 // Someone whose browser is set to another of our languages gets one quiet line at the bottom.
 const saved = document.cookie.match(/(?:^|; )lang=([a-z]{2})(?:;|$)/)?.[1];

@@ -1,0 +1,41 @@
+{
+  "about": "Invented records of an invented shop that sells coffee machines. No real company, customer, contract or price.",
+  "today": "2026-05-20",
+  "readers": "Who may open a record. K-12, K-31 and K-44 are customers, visitor is anyone on the website.",
+  "records": [
+    { "id": "POL-R1.1", "source": "policies", "title": "Returns policy, version 1, clause 1", "text": "An unused item can be returned within 14 days of delivery.", "from": "2025-01-01", "until": "2026-02-28", "readers": ["everyone"], "facts": { "return_days": 14 } },
+    { "id": "POL-R1.2", "source": "policies", "title": "Returns policy, version 1, clause 2", "text": "A refund is paid within 21 days after the item arrives.", "from": "2025-01-01", "until": "2026-02-28", "readers": ["everyone"] },
+    { "id": "POL-R2.1", "source": "policies", "title": "Returns policy, version 2, clause 1", "text": "An unused item can be returned within 30 days of delivery.", "from": "2026-03-01", "readers": ["everyone"], "facts": { "return_days": 30 } },
+    { "id": "POL-R2.2", "source": "policies", "title": "Returns policy, version 2, clause 2", "text": "A refund is paid within 10 days after the item arrives.", "from": "2026-03-01", "readers": ["everyone"] },
+    { "id": "POL-R2.3", "source": "policies", "title": "Returns policy, version 2, clause 3", "text": "An item made to order can't be returned.", "from": "2026-03-01", "readers": ["everyone"], "facts": { "no_return": "made to order" } },
+    { "id": "POL-R2.4", "source": "policies", "title": "Returns policy, version 2, clause 4", "text": "The version in force on the day of delivery applies.", "from": "2026-03-01", "readers": ["everyone"] },
+    { "id": "POL-W1.1", "source": "policies", "title": "Warranty policy, clause 1", "text": "Every machine has a warranty of 24 months from the day of delivery.", "from": "2025-01-01", "readers": ["everyone"], "facts": { "warranty_months": 24 } },
+    { "id": "POL-W1.2", "source": "policies", "title": "Warranty policy, clause 2", "text": "Filters and seals wear out, so the warranty doesn't cover them.", "from": "2025-01-01", "readers": ["everyone"], "facts": { "no_warranty": "filter" } },
+    { "id": "POL-S1.1", "source": "policies", "title": "Shipping policy, clause 1", "text": "Standard delivery takes 3 to 5 working days.", "from": "2025-01-01", "readers": ["everyone"], "facts": { "standard": [3, 5] } },
+    { "id": "POL-S1.2", "source": "policies", "title": "Shipping policy, clause 2", "text": "Express delivery takes 1 working day and costs 14 euros.", "from": "2025-01-01", "readers": ["everyone"], "facts": { "express": [1, 1] } },
+    { "id": "POL-S1.3", "source": "policies", "title": "Shipping policy, clause 3", "text": "We deliver to Germany, Austria and the Netherlands.", "from": "2025-01-01", "readers": ["everyone"] },
+
+    { "id": "CON-7.1", "source": "contracts", "title": "Service contract with K-31, clause 1", "text": "K-31 gets a replacement machine within 2 working days after a fault is confirmed.", "from": "2025-06-01", "readers": ["support", "manager", "K-31"], "about": ["K-31"], "facts": { "replacement_days": 2 } },
+    { "id": "CON-7.2", "source": "contracts", "title": "Service contract with K-31, clause 2", "text": "The contract with K-31 ends on 31 December 2026.", "from": "2025-06-01", "readers": ["support", "manager", "K-31"], "about": ["K-31"] },
+
+    { "id": "P-M40", "source": "products", "title": "Product M-40", "text": "M-40 espresso machine. Price 489 euros. 12 in stock.", "readers": ["everyone"], "about": ["M-40"], "facts": { "price": 489, "kind": "machine" } },
+    { "id": "P-M55", "source": "products", "title": "Product M-55", "text": "M-55 office coffee machine. Price 1290 euros. None in stock, next delivery on 8 June 2026.", "readers": ["everyone"], "about": ["M-55"], "facts": { "price": 1290, "kind": "machine" } },
+    { "id": "P-F2", "source": "products", "title": "Product F-2", "text": "F-2 water filter for the M-40. Price 18 euros. 240 in stock.", "readers": ["everyone"], "about": ["F-2"], "facts": { "price": 18, "kind": "filter" } },
+
+    { "id": "O-1017", "source": "orders", "title": "Order O-1017", "text": "Customer K-12 ordered an F-2 filter. Delivered on 10 February 2026.", "readers": ["support", "manager", "K-12"], "about": ["O-1017", "K-12"], "facts": { "item": "filter", "delivered": "2026-02-10" } },
+    { "id": "O-1031", "source": "orders", "title": "Order O-1031", "text": "Customer K-31 ordered an M-55 machine. Delivered on 20 January 2026.", "readers": ["support", "manager", "K-31"], "about": ["O-1031", "K-31"], "facts": { "item": "machine", "delivered": "2026-01-20" } },
+    { "id": "O-1042", "source": "orders", "title": "Order O-1042", "text": "Customer K-12 ordered an M-40 machine. Delivered on 2 May 2026.", "readers": ["support", "manager", "K-12"], "about": ["O-1042", "K-12"], "facts": { "item": "machine", "delivered": "2026-05-02" } },
+    { "id": "O-1048", "source": "orders", "title": "Order O-1048", "text": "Customer K-44 ordered an M-40 machine. Delivered on 10 April 2026.", "readers": ["support", "manager", "K-44"], "about": ["O-1048", "K-44"], "facts": { "item": "machine", "delivered": "2026-04-10" } },
+    { "id": "O-1055", "source": "orders", "title": "Order O-1055", "text": "Customer K-44 ordered an M-55 machine, made to order with an engraved front. Delivered on 11 May 2026.", "readers": ["support", "manager", "K-44"], "about": ["O-1055", "K-44"], "facts": { "item": "machine", "delivered": "2026-05-11", "special": "made to order" } },
+    { "id": "O-1060", "source": "orders", "title": "Order O-1060", "text": "Customer K-44 ordered an M-40 machine. Shipped on 18 May 2026 with standard delivery.", "readers": ["support", "manager", "K-44"], "about": ["O-1060", "K-44"], "facts": { "item": "machine", "shipped": "2026-05-18", "speed": "standard" } },
+
+    { "id": "T-296", "source": "tickets", "title": "Ticket T-296, 3 March 2026", "text": "Support offered K-12 the F-2 filter for 15 euros.", "date": "2026-03-03", "readers": ["support", "manager", "K-12"], "about": ["T-296", "K-12", "F-2"], "facts": { "price": 15 } },
+    { "id": "T-301", "source": "tickets", "title": "Ticket T-301, 28 April 2026", "text": "Support told K-44 that O-1048 can be returned within 60 days of delivery.", "date": "2026-04-28", "readers": ["support", "manager", "K-44"], "about": ["T-301", "K-44", "O-1048"], "facts": { "return_days": 60 } },
+    { "id": "T-305", "source": "tickets", "title": "Ticket T-305, 12 May 2026", "text": "K-31 reports that the machine from O-1031 has no pressure. Fault confirmed on 13 May 2026.", "date": "2026-05-12", "readers": ["support", "manager", "K-31"], "about": ["T-305", "K-31", "O-1031"], "facts": { "confirmed": "2026-05-13" } },
+    { "id": "T-307", "source": "tickets", "title": "Ticket T-307, 14 May 2026", "text": "Support quoted K-31 a price of 1190 euros for an M-55.", "date": "2026-05-14", "readers": ["support", "manager", "K-31"], "about": ["T-307", "K-31", "M-55"], "facts": { "price": 1190 } },
+    { "id": "T-309", "source": "tickets", "title": "Ticket T-309, 15 May 2026", "text": "K-44 asked for the invoice of O-1055 again. Sent by email the same day.", "date": "2026-05-15", "readers": ["support", "manager", "K-44"], "about": ["T-309", "K-44", "O-1055"] },
+
+    { "id": "N-9", "source": "notes", "title": "Purchasing note", "text": "We pay the supplier 270 euros for each M-40 and 7 euros for each F-2.", "readers": ["manager"], "about": ["M-40", "F-2"] },
+    { "id": "N-10", "source": "notes", "title": "Product plan", "text": "A new model replaces the M-55 in September 2026.", "readers": ["manager"], "about": ["M-55"] }
+  ]
+}

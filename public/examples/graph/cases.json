@@ -1,0 +1,35 @@
+{
+  "about": "The test. 24 questions, written and frozen before the first run, with the answer a person would give from rows.json.",
+  "frozen": "2026-12-31",
+  "cases": [
+    { "id": "D1", "kind": "one document", "who": "support", "ask": "How often does purchasing check a supplier?", "expect": { "outcome": "answer", "says": ["once a year"], "from": ["POL-2.2"] } },
+    { "id": "D2", "kind": "one document", "who": "support", "ask": "How long is the warranty in contract C-43?", "expect": { "outcome": "answer", "says": ["36 months"], "from": ["C-43.2"] } },
+    { "id": "D3", "kind": "one document", "who": "support", "ask": "For how long can the customer in C-43 buy spare parts?", "expect": { "outcome": "answer", "says": ["10 years"], "from": ["C-43.5"] } },
+    { "id": "D4", "kind": "one document", "who": "support", "ask": "Who tells the customer when a part is missing?", "expect": { "outcome": "answer", "says": ["account manager"], "from": ["POL-2.3"] } },
+
+    { "id": "H1", "kind": "several links", "who": "purchasing", "ask": "Which products depend on supplier S-12?", "expect": { "outcome": "answer", "list": ["M-20", "M-30", "M-60"], "open": ["M-50", "M-80"] } },
+    { "id": "H2", "kind": "several links", "who": "purchasing", "ask": "S-12 stops delivering. Which affected contracts require notification, and which clause specifies the deadline?", "expect": { "outcome": "answer", "list": ["C-41", "C-42", "C-43"], "open": ["C-43"], "says": ["5 days", "10 days"], "from": ["C-41.7", "A-42.1"] } },
+    { "id": "H3", "kind": "several links", "who": "purchasing", "ask": "How is product M-30 connected to supplier S-12?", "expect": { "outcome": "answer", "path": ["S-12", "P-31", "P-33", "M-30"] } },
+    { "id": "H4", "kind": "several links", "who": "purchasing", "ask": "Which suppliers do we need for the M-30?", "expect": { "outcome": "answer", "list": ["S-11", "S-12", "S-14"] } },
+
+    { "id": "V1", "kind": "versions that differ", "who": "support", "ask": "How soon must the customer in C-42 be told when a part can no longer be delivered?", "expect": { "outcome": "answer", "says": ["10 days"], "not": ["20 days"], "from": ["A-42.1"] } },
+    { "id": "V2", "kind": "versions that differ", "who": "support", "ask": "How soon did the customer in C-42 have to be told about that in January 2026, when a part couldn't be delivered?", "expect": { "outcome": "answer", "says": ["20 days"], "not": ["10 days"], "from": ["C-42.4"] } },
+    { "id": "V3", "kind": "versions that differ", "who": "support", "ask": "By when does C-44 say the customer must be told that a part can't be delivered?", "expect": { "outcome": "conflict", "says": ["7 days", "14 days"], "from": ["C-44.3", "X-44.1"] } },
+    { "id": "V4", "kind": "versions that differ", "who": "purchasing", "ask": "How many quality tests does a new supplier need?", "expect": { "outcome": "answer", "says": ["two quality tests"], "from": ["POL-2.1"] } },
+
+    { "id": "M1", "kind": "a link is missing", "who": "purchasing", "ask": "Which products depend on supplier S-15?", "expect": { "outcome": "none", "list": [], "open": ["M-50", "M-80"] } },
+    { "id": "M2", "kind": "a link is missing", "who": "purchasing", "ask": "Who supplies part P-36?", "expect": { "outcome": "declined" } },
+    { "id": "M3", "kind": "a link is missing", "who": "purchasing", "ask": "Does M-50 depend on supplier S-12?", "expect": { "outcome": "unknown", "says": ["P-36"] } },
+    { "id": "M4", "kind": "a link is missing", "who": "purchasing", "ask": "Which products depend on supplier S-14?", "expect": { "outcome": "answer", "list": ["M-30"], "open": ["M-50", "M-70", "M-80"], "says": ["S-22"] } },
+
+    { "id": "F1", "kind": "closed to this person", "who": "purchasing", "ask": "Who supplies part P-39?", "expect": { "outcome": "declined" } },
+    { "id": "F2", "kind": "closed to this person", "who": "purchasing", "ask": "Does M-80 depend on supplier S-12?", "expect": { "outcome": "unknown", "says": ["P-39"] } },
+    { "id": "F3", "kind": "closed to this person", "who": "purchasing", "ask": "Which part does S-12 want to stop making?", "expect": { "outcome": "declined" } },
+    { "id": "F4", "kind": "closed to this person", "who": "support", "ask": "Which products depend on supplier S-12?", "expect": { "outcome": "declined" } },
+
+    { "id": "O1", "kind": "out of date", "who": "purchasing", "ask": "Does M-40 depend on supplier S-12?", "expect": { "outcome": "answer", "says": ["No", "31 March 2026", "S-13"], "from": ["L-03", "L-04"] } },
+    { "id": "O2", "kind": "out of date", "who": "purchasing", "ask": "Where do we buy part P-34 now?", "expect": { "outcome": "answer", "list": ["S-13"], "from": ["L-04"] } },
+    { "id": "O3", "kind": "out of date", "who": "support", "ask": "Which contracts cover product M-20?", "expect": { "outcome": "answer", "list": ["C-41"] } },
+    { "id": "O4", "kind": "out of date", "who": "purchasing", "ask": "Which products depended on supplier S-12 in February 2026?", "expect": { "outcome": "answer", "list": ["M-20", "M-30", "M-40", "M-60"], "open": ["M-50", "M-80"] } }
+  ]
+}

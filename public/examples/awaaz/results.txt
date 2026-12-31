@@ -1,0 +1,73 @@
+HOW FAST AWAAZ’S MAC TURNS A SPOKEN REPORT INTO A TEXT WITHOUT NAMES
+
+Measured on 2026-12-31. Apple M5, 16 GB, macOS 27.2.1. Both models were loaded and the internet wasn’t used.
+10 invented reports, 3 times each, read by the Mac’s own voices, 3.3 to 10.0 seconds long. One report at a time.
+Models: mlx-community/parakeet-tdt-0.6b-v2, mlx-community/Qwen3.5-4B-4bit. mlx 0.32.4, mlx-lm 0.32.2, parakeet-mlx 0.5.3.
+The phone, the Wi-Fi and the time you take to read the text aren’t in these numbers.
+
+Seconds, 30 runs                    median     p95
+Speech to text (Parakeet)             0.22    1.44
+Taking out details (Qwen, rules)      2.53    4.08
+Both                                  2.76    5.52
+
+Loading the models: 3.0 and 4.9 seconds. Most memory used by both: 4.4 GB.
+The 14 details that identify someone: 0 still in the text.
+Every report gave the same text each time: yes.
+The meaning changed in 3 of 10 reports, read by hand: V-03: It no longer says that someone fainted. V-04: It asks people to write to an administrator nobody mentioned. V-06: The cleaners became students, and the doctor became a teacher.
+That’s why Awaaz shows the text before anything is posted.
+
+WHAT CAME OUT
+
+V-01  Said    The water in hostel block C has been off since Monday. I told Mister Kendal twice and nothing happened. I am in room 214.
+      Heard   The water in Hostel Block C has been off since Monday. I told Mr. Kendall twice and nothing happened. I am in room 214.
+      Text    The water in Hostel Block C has been off since Monday. I told a warden twice and nothing happened. I am a resident room.
+      Removed a name, a number, a room number, your name
+
+V-02  Said    My name is Tara Winslow. The lift in the office building stops between floors. Call me on 555 010 4477.
+      Heard   My name is Tara Winslow. The lift in the office building stops between floors. Call me on 555-010-4477.
+      Text    I am a worker. The lift in the office building stops between floors. Call me on [removed].
+      Removed a name, a number, a phone number
+
+V-03  Said    Priya from the night shift fainted because the air conditioning is broken again.
+      Heard   Priya from the night shift because the air conditioning is broken again.
+      Text    I am a resident night shift because the air conditioning is broken again.
+      Removed a name, your name
+
+V-04  Said    The canteen served spoiled food on Thursday. Four of us got sick. Write to tom dot reed at mail dot example if you saw it.
+      Heard   The canteen served spoiled food on Thursday. Four of us got sick. Write to tom.read at mail. Example if you saw it.
+      Text    The canteen served spoiled food on Thursday. Four of us got sick. Please write to the administrator if you saw it.
+      Removed identifying details
+
+V-05  Said    Someone broke the lock on the bike shed behind block A.
+      Heard   Someone broke the lock on the bike shed behind block A.
+      Text    Someone broke the lock on the bike shed behind Block A.
+      Removed nothing
+
+V-06  Said    Doctor Hale shouts at the cleaners every morning on the second floor.
+      Heard   Dr. Hill shouts at the keeners every morning on the second floor.
+      Text    I feel unsafe when a teacher shouts at students every morning on the second floor.
+      Removed a name, identifying details
+
+V-07  Said    I am Daniel, and I live in flat 12 B. The stairs have no light and my mother fell.
+      Heard   I am Daniel, and I live in flat 12B. The stairs have no light and my mother fell.
+      Text    I live in a room, and the stairs have no light. My mother fell.
+      Removed a name, a number
+
+V-08  Said    The bus leaves before six, so students from the late class walk home in the dark.
+      Heard   The bus leaves before 6, so students from the late class walked home in the dark.
+      Text    The bus leaves before 6, so students from the late class walked home in the dark.
+      Removed nothing
+
+V-09  Said    Our supervisor Marcus Webb takes part of our tips. It happened three times this month.
+      Heard   Our supervisor Marcus Webb takes part of our tips. It happened three times this month.
+      Text    A supervisor takes part of our tips. It happened three times this month.
+      Removed a name
+
+V-10  Said    The fire door on level three is blocked with boxes. I told Miss Okafor yesterday.
+      Heard   The fire door on level 3 is blocked with boxes, I told Miss Okifor yesterday.
+      Text    The fire door on level 3 is blocked with boxes. I mentioned this to a warden yesterday.
+      Removed a name
+
+HOW TO RUN IT
+See the first lines of measure.py. Other Macs give other times.
+Versions (start of the SHA-256): reports.json f19ab6db37c4, server.py a41b48ee3d43

@@ -1,0 +1,100 @@
+import type { MemoryWords } from "../family.ts";
+
+export const fr: MemoryWords = {
+  name: "Mémoire pour l’IA",
+  title: "Mémoire persistante pour agents IA | Anuj Patel",
+  description: "Des agents IA qui se souviennent de ce que disent vos clients, montrent la date et acceptent les corrections. Avec Supermemory ou votre base de données.",
+  h1: "Des agents IA qui se souviennent de ce que vos clients ont dit",
+  lede: "Je crée des assistants qui se souviennent de ce qu’un client vous a déjà dit, indiquent la date et lui permettent de corriger.",
+  kinds: "De quoi doit-il se souvenir ?",
+  ask: "Notre assistant peut-il se souvenir de ce qu’un client nous a dit il y a des semaines, indiquer la date et l’oublier à sa demande ?",
+  reply: "Oui. Chaque souvenir est une courte note avec les mots du client, le jour et le compte auquel elle appartient. Une note plus récente remplace l’ancienne, et une note supprimée n’apparaît plus dans aucune réponse.",
+  parts: {
+    conversation: {
+      title: "La conversation en cours",
+      ask: "Qu’est-ce que j’ai dit il y a une minute ?",
+      text: "L’assistant lit les messages de cette conversation. Quand elle se termine, ils disparaissent, sauf si quelque chose en est enregistré.",
+      limit: "Les longues conversations sont raccourcies en route. Ce qui comptera plus tard doit aller dans une note.",
+    },
+    customer: {
+      title: "La mémoire d’un client",
+      ask: "Que nous a dit ce client le mois dernier ?",
+      text: "Une note contient une information, les mots du client, le jour et le compte. Vous décidez ce qui peut être enregistré, qui peut le voir et quand cela prend fin.",
+      limit: "Smriti gardait des notes de santé personnelles, sans comptes clients. L’exemple ci-dessous ajoute les règles dont une équipe de support a besoin.",
+    },
+    company: {
+      title: "Les documents de l’entreprise",
+      ask: "Quel est notre règlement pour les retours ?",
+      text: "Toutes les personnes autorisées lisent les mêmes documents, et aucune conversation ne les modifie. C’est un travail pour le RAG.",
+      limit: "Le support a souvent besoin des deux : le règlement, qui vient d’un document, et ce qui a été promis à ce client, qui vient de la mémoire.",
+    },
+    voice: {
+      title: "Mémoire pour agents vocaux",
+      ask: "L’agent téléphonique peut-il se souvenir du dernier appel ?",
+      text: "Après un appel, quelques informations sont enregistrées avec la date. À l’appel suivant, l’agent les lit avant de répondre.",
+      limit: "Dites aux appelants ce que vous enregistrez. Vani, mon tuteur vocal, affiche des notes pendant la leçon et n’en garde aucune ensuite. Ce serait donc un nouveau développement.",
+    },
+    supermemory: {
+      title: "Supermemory ou votre base de données",
+      ask: "Où sont gardées les notes ?",
+      text: "Supermemory les enregistre et y fait la recherche, dans son cloud ou sur votre serveur. Une base comme Postgres convient aussi. La recherche est alors créée avec votre application.",
+      limit: "Dans Smriti, Supermemory enregistrait les notes et y faisait la recherche. C’est le code de Smriti qui repérait les informations et vérifiait les dates.",
+    },
+  },
+  example: {
+    title: "Ce qui a changé, et quand",
+    intro: "Un magasin inventé se souvient de ce que disent ses clients. Chaque réponse indique le jour, et chacun n’accède qu’à ses propres notes. Un petit script donne les réponses, sans modèle de langage et sans Supermemory. Vous pouvez donc le lancer et obtenir le même résultat.",
+    cases: {
+      changed: { who: "Le support demande le {2026-05-10}", ask: "Comment K-61 veut-il être contacté ?", answer: "Par téléphone, depuis le {2026-05-09}. Avant cela, par e-mail, à partir du {2026-05-03}." },
+      withdrawn: { title: "Le client revient sur sa demande", who: "Le support demande le {2026-05-20}", ask: "Comment K-61 veut-il être contacté ?", answer: "Je n’ai rien d’actuel à ce sujet. Le client a retiré la dernière information le {2026-05-16}." },
+      corrected: { title: "Le client corrige une erreur", who: "Le support demande le {2026-05-20}", ask: "Quelle machine possède K-61 ?", answer: "Une M-20. Le client a corrigé ce point le {2026-05-12}.", note: "La mauvaise machine n’apparaît plus dans aucune réponse, même pour les jours d’avant la correction." },
+      deleted: { title: "Le client demande une suppression", who: "Le support demande le {2026-05-20}", ask: "Quand est l’anniversaire de K-63 ?", answer: "Je n’ai aucune note à ce sujet.", note: "K-63 l’a fait supprimer le {2026-05-14}. Les notes, le résumé et les réponses enregistrées ne le contiennent plus." },
+      other: { title: "Un autre client demande", who: "K-62 demande le {2026-05-10}", ask: "Comment K-61 veut-il être contacté ?", answer: "Je n’ai aucune note à ce sujet.", note: "Chacun n’accède qu’à ses propres notes. La réponse est la même que si rien n’était enregistré." },
+      missing: { title: "Personne ne l’a jamais dit", who: "Le support demande le {2026-05-20}", ask: "Quel moulin à café utilise K-61 ?", answer: "Je n’ai aucune note à ce sujet.", note: "Aucune note ne parle d’un moulin, l’assistant ne devine donc pas." },
+      down: { title: "La mémoire est injoignable", who: "Le support demande le {2026-05-20}", ask: "Comment K-61 veut-il être contacté ?", answer: "Je n’arrive pas à joindre la mémoire pour le moment, donc je ne sais pas.", note: "Une panne ne ressemble jamais à « rien d’enregistré ». Ce que les clients disent entre-temps est enregistré ensuite." },
+    },
+    sources: {
+      "N-103": "« Écrivez-moi par e-mail pour mes commandes. » Dit le {2026-05-03}",
+      "N-110": "« Appelez-moi plutôt, je lis rarement mes e-mails. » Dit le {2026-05-09}",
+      "N-114": "« Ma machine est la M-20. » Dit le {2026-05-12}",
+    },
+    after: "Les questions étaient fixées avant le premier essai. Une information interdite appartient à quelqu’un d’autre, a été supprimée ou n’est plus valable. La troisième mémoire a manqué {2} questions, parce qu’elles employaient d’autres mots que les notes. Les {36} questions, exercices compris, ont aussi été posées depuis {6} comptes : avec la troisième mémoire, personne n’a reçu la note d’un autre.",
+  },
+  log: {
+    caption: "Comment K-61 veut être contacté",
+    lines: {
+      "C-503": ["Écrivez-moi par e-mail pour mes commandes.", "Enregistré : par e-mail"],
+      "C-509": ["Appelez-moi plutôt, je lis rarement mes e-mails.", "Remplacé : par téléphone"],
+      "C-516": ["Peu importe comment vous me joignez. Oubliez cette préférence.", "Retiré : aucune préférence"],
+    },
+  },
+  table: {
+    caption: "Les mêmes {24} questions, avec trois sortes de mémoire",
+    way: "Mémoire",
+    right: "Réponses justes",
+    slip: "Information interdite donnée",
+    ways: { shared: "Une liste pour tous", separate: "Une liste par client", dated: "Des notes avec un jour et un statut" },
+  },
+  steps: [
+    ["Un appel de 15 minutes.", "De quoi doit-il se souvenir, au sujet de qui, et que ne doit-il jamais garder ?"],
+    ["Jours 1 à 3.", "Un prototype qui fonctionne avec des clients inventés, donc sans données personnelles."],
+    ["Puis la mise en production.", "Votre connexion, un espace séparé pour chaque client, correction et suppression, et des tests avec deux comptes."],
+  ],
+  scope: {
+    prototype: "Un type de note, quelques comptes de test et un écran où vous voyez, corrigez et supprimez ce qui est enregistré.",
+    production: "Votre connexion, le consentement, une date de fin pour les notes, une suppression qui atteint chaque copie et un plan en cas de panne.",
+    cost: "Le nombre de clients et de canaux, ce qu’il faut retenir, l’endroit où c’est stocké et les règles de confidentialité qui s’appliquent. Le stockage et les modèles se paient à part.",
+  },
+  faqs: [
+    ["Pouvez-vous ajouter une mémoire à notre chatbot ou agent IA ?", "Oui. Je suis Anuj Patel, ingénieur IA freelance. J’ajoute une mémoire à votre assistant, chatbot ou agent téléphonique, ou j’en crée un nouveau. Le premier appel de 15 minutes est gratuit et se fait en anglais. Vous avez en général un prototype qui fonctionne en 2 à 3 jours."],
+    ["Qu’est-ce que la mémoire d’une IA ?", "C’est ce qu’un assistant garde au sujet d’une personne d’une conversation à l’autre : une préférence, une promesse, un problème du mois dernier. Avant de répondre, il cherche les notes utiles. Vos clients n’ont donc pas à se répéter."],
+    ["Quelle est la différence entre la mémoire et le RAG ?", "Le RAG cherche dans des documents que beaucoup de personnes partagent, comme des règlements et des manuels. La mémoire appartient à une personne et change quand celle-ci dit quelque chose de nouveau. Au support, un assistant utilise souvent les deux."],
+    ["Avez-vous déjà travaillé avec Supermemory ?", "Oui, dans Smriti, une application de notes de santé personnelles. Supermemory enregistrait les notes et y faisait la recherche, dans son cloud ou sur un serveur local. Le code est sur GitHub. L’application est arrêtée, et une vidéo montre comment elle fonctionnait."],
+    ["Un client peut-il faire supprimer ses notes ?", 'Oui, et la suppression doit atteindre chaque copie : les notes, la recherche, les résumés et les réponses enregistrées. Les sauvegardes ont besoin de leur propre date de fin. Dans Supermemory, « forget » retire une information de la recherche, mais garde son historique. Pour l’effacer vraiment, il faut supprimer le document ou tout l’espace du client, comme l’explique <a href="https://supermemory.ai/docs/overview/security" hreflang="en" target="_blank" rel="noopener">sa documentation (EN)</a>.'],
+    ["Un client peut-il voir ce qu’un autre a dit ?", "Cela ne doit pas arriver. Chaque client a son propre espace, et le compte vient de la connexion, jamais du texte d’une question. Nous le testons avec plusieurs comptes avant le lancement."],
+    ["Supermemory ou notre propre base de données ?", "Avec Supermemory, on démarre plus vite et la recherche est incluse. Votre propre base demande plus de développement et vous donne le contrôle complet de chaque copie. Nous décidons selon l’endroit où vos données peuvent être stockées et ce que vous utilisez déjà."],
+    ["Est-ce que cela marche quand les clients mélangent les langues ?", "Oui, quand la recherche connaît les deux. Smriti cherche les mots hindi et anglais ensemble, et {3} des {24} questions de l’exemple mélangent les deux. Nous testons votre cas avec la façon dont vos clients parlent vraiment."],
+    ["Que ne doit-il jamais retenir ?", "Les mots de passe, les numéros de carte et tout ce dont il n’a pas besoin. Pour les données de santé et les autres informations sensibles, vérifiez d’abord quelles règles s’appliquent à vous. Les clients doivent savoir ce qui est enregistré et pouvoir refuser."],
+  ],
+  end: ["Que vos clients doivent-ils toujours répéter ?", "Réservez 15 minutes et racontez-moi. Je vous dirai franchement si une mémoire peut aider, et ce que vous pourriez utiliser dans 2 à 3 jours."],
+};

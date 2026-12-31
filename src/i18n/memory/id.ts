@@ -1,0 +1,100 @@
+import type { MemoryWords } from "../family.ts";
+
+export const id: MemoryWords = {
+  name: "Memori AI",
+  title: "Memori Jangka Panjang untuk Agen AI | Anuj Patel",
+  description: "Agen AI yang mengingat ucapan pelanggan, menunjukkan tanggalnya, dan menerima koreksi serta penghapusan. Dengan Supermemory atau basis data Anda sendiri.",
+  h1: "Agen AI yang mengingat apa yang dikatakan pelanggan Anda",
+  lede: "Saya membuat asisten yang mengingat apa yang sudah disampaikan pelanggan, menunjukkan kapan itu dicatat, dan memungkinkan mereka memperbaikinya.",
+  kinds: "Apa yang harus diingatnya?",
+  ask: "Bisakah asisten kami mengingat apa yang dikatakan pelanggan beberapa minggu lalu, menunjukkan kapan itu dikatakan, dan melupakannya jika diminta?",
+  reply: "Bisa. Setiap memori adalah catatan pendek berisi kata-kata pelanggan, harinya, dan akun pemiliknya. Catatan yang lebih baru menggantikan yang lama, dan catatan yang dihapus tidak muncul lagi di jawaban mana pun.",
+  parts: {
+    conversation: {
+      title: "Percakapan saat ini",
+      ask: "Apa yang saya katakan semenit lalu?",
+      text: "Asisten membaca pesan dalam percakapan ini. Saat percakapan selesai, pesannya hilang, kecuali ada yang disimpan.",
+      limit: "Percakapan panjang akan dipersingkat di tengah jalan. Yang penting untuk nanti harus masuk ke catatan.",
+    },
+    customer: {
+      title: "Memori satu pelanggan",
+      ask: "Apa yang dikatakan pelanggan ini bulan lalu?",
+      text: "Satu catatan berisi satu fakta, kata-kata pelanggan, harinya, dan akunnya. Anda menentukan apa yang boleh disimpan, siapa yang boleh melihat, dan kapan berakhir.",
+      limit: "Smriti menyimpan catatan kesehatan pribadi, tanpa akun pelanggan. Contoh di bawah menambahkan aturan yang dibutuhkan tim dukungan.",
+    },
+    company: {
+      title: "Dokumen perusahaan",
+      ask: "Apa kebijakan pengembalian kita?",
+      text: "Semua orang yang punya akses membaca dokumen yang sama, dan percakapan tidak mengubahnya. Itu tugas RAG.",
+      limit: "Tim dukungan sering butuh keduanya: kebijakan dari dokumen, dan janji kepada pelanggan ini dari memori.",
+    },
+    voice: {
+      title: "Memori untuk agen suara",
+      ask: "Bisakah agen telepon mengingat panggilan terakhir?",
+      text: "Setelah panggilan, beberapa fakta disimpan dengan tanggalnya. Pada panggilan berikutnya, agen membacanya sebelum menjawab.",
+      limit: "Beri tahu penelepon apa yang Anda simpan. Vani, tutor suara saya, menampilkan catatan selama pelajaran dan tidak menyimpannya setelah itu, jadi ini pekerjaan baru.",
+    },
+    supermemory: {
+      title: "Supermemory atau basis data Anda sendiri",
+      ask: "Di mana catatannya disimpan?",
+      text: "Supermemory menyimpan dan mencari catatan itu, di cloud mereka atau di server Anda sendiri. Basis data seperti Postgres juga bisa. Pencariannya lalu dibuat bersama aplikasi Anda.",
+      limit: "Di Smriti, Supermemory menyimpan dan mencari catatan. Mengambil fakta dan memeriksa tanggalnya dikerjakan oleh kode Smriti sendiri.",
+    },
+  },
+  example: {
+    title: "Apa yang berubah, dan kapan",
+    intro: "Sebuah toko rekaan mengingat apa yang dikatakan pelanggannya. Setiap jawaban menunjukkan harinya, dan setiap orang hanya bisa membuka catatannya sendiri. Skrip pendek memberi jawabannya tanpa model bahasa dan tanpa Supermemory, jadi Anda bisa menjalankannya dan mendapat hasil yang sama.",
+    cases: {
+      changed: { who: "Tim dukungan bertanya pada {2026-05-10}", ask: "Bagaimana K-61 ingin dihubungi?", answer: "Lewat telepon, sejak {2026-05-09}. Sebelumnya lewat email, sejak {2026-05-03}." },
+      withdrawn: { title: "Pelanggan menariknya kembali", who: "Tim dukungan bertanya pada {2026-05-20}", ask: "Bagaimana K-61 ingin dihubungi?", answer: "Saat ini tidak ada catatan yang berlaku. Pelanggan menarik catatan terakhir pada {2026-05-16}." },
+      corrected: { title: "Pelanggan memperbaiki kesalahan", who: "Tim dukungan bertanya pada {2026-05-20}", ask: "Mesin apa yang dimiliki K-61?", answer: "M-20. Pelanggan memperbaikinya pada {2026-05-12}.", note: "Mesin yang salah tidak muncul lagi di jawaban mana pun, juga untuk hari-hari sebelum diperbaiki." },
+      deleted: { title: "Pelanggan minta dihapus", who: "Tim dukungan bertanya pada {2026-05-20}", ask: "Kapan ulang tahun K-63?", answer: "Saya tidak punya catatan tentang itu.", note: "K-63 meminta penghapusan pada {2026-05-14}. Catatan, ringkasan, dan jawaban tersimpan tidak memuatnya lagi." },
+      other: { title: "Pelanggan lain bertanya", who: "K-62 bertanya pada {2026-05-10}", ask: "Bagaimana K-61 ingin dihubungi?", answer: "Saya tidak punya catatan tentang itu.", note: "Setiap orang hanya bisa membuka catatannya sendiri. Jawabannya sama seperti saat tidak ada yang tersimpan." },
+      missing: { title: "Tidak ada yang pernah bilang", who: "Tim dukungan bertanya pada {2026-05-20}", ask: "Penggiling kopi apa yang dipakai K-61?", answer: "Saya tidak punya catatan tentang itu.", note: "Tidak ada catatan tentang penggiling kopi, jadi sistem tidak menebak." },
+      down: { title: "Memori tidak bisa dijangkau", who: "Tim dukungan bertanya pada {2026-05-20}", ask: "Bagaimana K-61 ingin dihubungi?", answer: "Saya tidak bisa menjangkau memori saat ini, jadi saya tidak tahu.", note: "Gangguan tidak pernah terdengar seperti “tidak ada catatan”. Yang dikatakan pelanggan sementara itu disimpan setelahnya." },
+    },
+    sources: {
+      "N-103": "“Tolong kirim email soal pesanan saya.” Dikatakan pada {2026-05-03}",
+      "N-110": "“Telepon saja, saya jarang baca email.” Dikatakan pada {2026-05-09}",
+      "N-114": "“Mesin saya M-20.” Dikatakan pada {2026-05-12}",
+    },
+    after: "Pertanyaannya ditetapkan sebelum percobaan pertama. Fakta yang tidak boleh diberikan adalah milik orang lain, sudah dihapus, atau tidak berlaku lagi. Memori ketiga melewatkan {2} pertanyaan, karena kata-katanya berbeda dari catatan. Semua {36} pertanyaan, termasuk untuk latihan, juga diajukan dari {6} akun: dengan memori ketiga, tidak ada yang mendapat catatan orang lain.",
+  },
+  log: {
+    caption: "Cara K-61 ingin dihubungi",
+    lines: {
+      "C-503": ["Tolong kirim email soal pesanan saya.", "Disimpan: lewat email"],
+      "C-509": ["Telepon saja, saya jarang baca email.", "Diganti: lewat telepon"],
+      "C-516": ["Terserah mau menghubungi lewat apa. Hapus saja permintaan itu.", "Ditarik: tanpa preferensi"],
+    },
+  },
+  table: {
+    caption: "{24} pertanyaan yang sama, dengan tiga jenis memori",
+    way: "Memori",
+    right: "Jawaban benar",
+    slip: "Memberi fakta yang terlarang",
+    ways: { shared: "Satu daftar untuk semua", separate: "Satu daftar per pelanggan", dated: "Catatan dengan hari dan status" },
+  },
+  steps: [
+    ["Konsultasi 15 menit.", "Apa yang harus diingat, tentang siapa, dan apa yang tidak boleh disimpan?"],
+    ["Hari 1–3.", "Prototipe yang berfungsi dengan pelanggan rekaan, jadi data pribadi tidak dibutuhkan."],
+    ["Lalu produksi.", "Login Anda, ruang terpisah untuk setiap pelanggan, koreksi dan penghapusan, serta pengujian dengan dua akun."],
+  ],
+  scope: {
+    prototype: "Satu jenis catatan, beberapa akun uji, dan layar untuk melihat, memperbaiki, dan menghapus yang tersimpan.",
+    production: "Login Anda, persetujuan, batas waktu catatan, penghapusan yang mencapai setiap salinan, dan rencana saat memori terganggu.",
+    cost: "Jumlah pelanggan dan kanal, apa yang harus diingat, tempat penyimpanannya, dan aturan privasi yang berlaku. Biaya penyimpanan dan model terpisah.",
+  },
+  faqs: [
+    ["Bisakah Anda menambahkan memori ke chatbot atau agen AI kami?", "Bisa. Saya Anuj Patel, freelance AI engineer. Saya menambahkan memori ke asisten, chatbot, atau agen telepon yang sudah Anda punya, atau membuat yang baru. Konsultasi pertama 15 menit gratis dan dalam bahasa Inggris. Biasanya dalam 2–3 hari Anda sudah punya prototipe yang berfungsi."],
+    ["Apa itu memori AI?", "Itu adalah hal yang disimpan asisten tentang satu orang di antara percakapan: preferensi, janji, atau masalah bulan lalu. Sebelum menjawab, asisten mencari catatan yang cocok. Jadi pelanggan tidak perlu mengulang ceritanya."],
+    ["Apa bedanya memori AI dan RAG?", "RAG mencari di dokumen yang dipakai banyak orang, seperti kebijakan dan panduan. Memori milik satu orang dan berubah saat orang itu mengatakan hal baru. Asisten dukungan pelanggan sering memakai keduanya."],
+    ["Apakah Anda pernah memakai Supermemory?", "Pernah, di Smriti, aplikasi catatan kesehatan pribadi. Supermemory menyimpan dan mencari catatannya, di cloud mereka atau di server lokal. Kodenya ada di GitHub. Aplikasinya sudah ditutup, dan ada video yang menunjukkan cara kerjanya."],
+    ["Bisakah pelanggan meminta catatannya dihapus?", 'Bisa, dan penghapusan harus mencapai setiap salinan: catatan, pencarian, ringkasan, dan jawaban tersimpan. Cadangan data butuh batas waktu sendiri. Di Supermemory, “forget” hanya menyembunyikan fakta dari pencarian, dan riwayatnya tetap ada. Untuk benar-benar menghapusnya, hapus dokumennya atau seluruh ruang pelanggan itu, seperti dijelaskan di <a href="https://supermemory.ai/docs/overview/security" hreflang="en" target="_blank" rel="noopener">dokumentasinya (EN)</a>.'],
+    ["Bisakah satu pelanggan melihat ucapan pelanggan lain?", "Itu tidak boleh terjadi. Setiap pelanggan punya ruang terpisah, dan akunnya diambil dari login, tidak pernah dari teks pertanyaan. Kami mengujinya dengan beberapa akun sebelum peluncuran."],
+    ["Supermemory atau basis data kami sendiri?", "Dengan Supermemory, Anda bisa mulai lebih cepat dan pencariannya sudah ada. Basis data sendiri butuh lebih banyak pengembangan dan memberi kendali penuh atas setiap salinan. Pilihannya bergantung pada di mana data Anda boleh disimpan dan apa yang sudah Anda pakai."],
+    ["Apakah tetap berfungsi kalau pelanggan mencampur bahasa?", "Ya, jika pencariannya mengenal keduanya. Smriti mencari kata Hindi dan Inggris sekaligus, dan {3} dari {24} pertanyaan contoh mencampur keduanya. Milik Anda kami uji dengan cara pelanggan Anda benar-benar berbicara."],
+    ["Apa yang tidak boleh diingatnya?", "Kata sandi, nomor kartu, dan apa pun yang tidak dibutuhkan. Untuk data kesehatan dan informasi sensitif lain, periksa dulu aturan mana yang berlaku bagi Anda. Pelanggan harus tahu apa yang disimpan dan boleh menolak."],
+  ],
+  end: ["Apa yang terus diulang pelanggan Anda?", "Pesan 15 menit dan ceritakan kepada saya. Saya akan jujur apakah memori akan membantu, dan apa yang bisa Anda pakai dalam 2–3 hari."],
+};

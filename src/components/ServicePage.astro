@@ -3,12 +3,16 @@
 // English pages pass their content in from ../pages/<slug>.astro, the other languages from ../pages/[lang]/[page].astro.
 // Strings marked "html" may contain links. The offer stays short and visible, and longer explanations start folded.
 import Base from "../layouts/Base.astro";
+import Invoice from "./Invoice.astro";
 import Shot from "./Shot.astro";
 import { site, go } from "../data/site";
 import { faqSchema, personId, plain, trail } from "../data/portfolio";
-import { specialtyTargets } from "../data/hire";
+import { readings } from "../data/articles";
+import { sectionIds, sections, statusOf } from "../data/hire";
 import { dailyYou, findProject, projectPath } from "../data/projects";
-import { about, headline, pagePath, words, type Lang, type PageKey } from "../i18n";
+import { about, headline, pagePath, to, whole, words, type Lang } from "../i18n";
+import { familyWords } from "../i18n/families";
+import { proofWords } from "../i18n/proof";
 
 export type Card = { title: string; href?: string; html: string };
 export type Faq = { q: string; html: string };
@@ -16,7 +20,7 @@ export type Block = { heading: string; lede?: string; cards?: Card[]; steps?: st
 
 interface Props {
   lang?: Lang;
-  page: Exclude<PageKey, "home" | "hire">;
+  page: "voice" | "automation" | "apps";
   title: string;
   description: string;
   heading: string;
@@ -28,14 +32,24 @@ interface Props {
   related?: { label: string; href: string }[];
   cta: { heading: string; text: string };
 }
-const { lang = "en", page, title, description, heading, lede, serviceName, serviceType, blocks, faqs, related = [], cta } = Astro.props;
-const { ui, hire, examples, specialties, retrieval, sampleAnswers, voiceExample } = words[lang];
+const { lang = "en", page, title, description, heading, lede, serviceName, serviceType, blocks, faqs, cta } = Astro.props;
+// Someone who wants a phone agent often asks next whether it remembers the last call. An app often starts from linked records.
+const next = { voice: [familyWords("memory", lang).parts.voice.title, to(lang, "voice-memory")], apps: [familyWords("graph", lang).parts.neo4j.title, to(lang, "neo4j")] };
+const related = [...(Astro.props.related ?? []), ...(page === "automation" ? [] : [{ label: next[page][0], href: next[page][1] }])];
+const { ui, hire, examples, retrieval, sampleAnswers, status, voiceExample } = words[lang];
 const note = lang === "en" ? "" : " (EN)";
-const details = specialtyTargets.map((target, i) => ({ ...target, copy: specialties[i] })).filter((item) => item.page === page);
+// What this website does, on the page where he offers to build one
+const website = proofWords(lang).website;
 const path = pagePath(lang, page);
+// The sections of this page. `more` is the page about the same topic, once there is one.
+const details = sectionIds.filter((id) => sections[id].page === page).map((id) => {
+  const { topic, project } = sections[id];
+  const more = to(lang, topic);
+  return { id, project, topic, copy: words[lang].sections[id], more: more.startsWith(path) ? undefined : more, status: status[statusOf(sections[id])] };
+});
 const url = site.url + path;
 const sample = findProject({ automation: "smriti", voice: "vani", apps: "avsar" }[page]);
-const caption = page === "apps" ? ui.mine.replace("{name}", sample.name) : sample.name + " · " + hire.jobs[page === "voice" ? 4 : 6][1];
+const caption = page === "apps" ? ui.mine.replace("{name}", sample.name) : sample.name + " · " + hire.jobs[page === "voice" ? "vani" : "smriti"][1];
 const picture = { ...sample.picture!, caption, ...(lang === "en" ? {} : { alt: caption }) };
 const schema = {
   "@graph": [
@@ -50,8 +64,8 @@ const schema = {
       provider: personId,
       ...(details.length && { hasOfferCatalog: {
         "@type": "OfferCatalog", name: examples,
-        itemListElement: details.map(({ id, copy: [name, description] }) => ({
-          "@type": "Offer", itemOffered: { "@type": "Service", name, description, url: url + "#" + id },
+        itemListElement: details.map(({ id, copy }) => ({
+          "@type": "Offer", itemOffered: { "@type": "Service", name: copy.title, description: copy.text, url: url + "#" + id },
         })),
       } }),
       areaServed: "Worldwide",
@@ -75,34 +89,55 @@ const schema = {
       </div>
       <Shot slug={sample.slug} {picture} demo={sample.demo} watch={ui.watch} link />
     </div>
+    {page === "automation" && <Invoice {lang} />}
     <section class="sec w two" aria-labelledby="examples">
       <h2 id="examples">{examples}</h2>
       {page === "voice" ? (
         <div class="example">
-          <h3>{voiceExample[0]}</h3>
-          <p>{voiceExample[1]}</p>
+          <h3>{voiceExample.title}</h3>
+          <p>{voiceExample.text}</p>
+          <p><b>{ui.limit}</b> {voiceExample.limit}</p>
           <div class="seealso">
             <a class="t" href={projectPath("vani")} hreflang="en">Vani{note}</a>
             <a class="t" href={sample.code}>GitHub · Vani</a>
             <a class="t" href={pagePath(lang, "hire")}>{hire.name}</a>
+            {readings("voice").map((a) => <a class="t" href={a.url} hreflang="en" target="_blank" rel="noopener">{a.platform}: {a.title}{note} ↗</a>)}
           </div>
         </div>
       ) : (
         <div class="use-cases">
-          {details.map(({ id, project, copy: [title, text] }) => (
+          {details.map(({ id, project, topic, more, copy, status }) => (
             <div class="example" id={id}>
-              <h3>{title}</h3>
-              <p>{text}</p>
-              {project && <a class="t proof-link" href={projectPath(project)} hreflang="en">{findProject(project).name}{note} →</a>}
-              {id === "websites" && <><a class="t proof-link" href={pagePath(lang, "home")}>{ui.home} →</a> <a class="t proof-link" href={projectPath(dailyYou.slug)} hreflang="en">{dailyYou.name}{note} →</a></>}
-              {id === "fine-tuning" && <a class="t proof-link" href={pagePath(lang, "hire")}>{hire.name} →</a>}
+              <h3>{copy.title}</h3>
+              <p class="asked"><q>{whole(copy.ask)}</q></p>
+              <p>{copy.text}</p>
+              <p><b>{ui.limit}</b> {copy.limit}</p>
+              <div class="seealso shown">
+                {more && <a class="t" href={more}>{copy.title} →</a>}
+                {id === "websites" && <a class="t" href={pagePath(lang, "home")}>{ui.home} →</a>}
+                {project ? <a class="t" href={projectPath(project)} hreflang="en">{(project === dailyYou.slug ? dailyYou : findProject(project)).name}{note} →</a> : <a class="t" href={pagePath(lang, "hire")}>{hire.name} →</a>}
+                <span>{status}</span>
+              </div>
+              {!more && readings(topic).length > 0 && <div class="seealso">{readings(topic).map((a) => <a class="t" href={a.url} hreflang="en" target="_blank" rel="noopener">{a.platform}: {a.title}{note} ↗</a>)}</div>}
               {id === "rag" && (
                 <div class="faq sample">
                   <h4>{sampleAnswers} · Awaaz</h4>
-                  {retrieval.map(([question, answer], i) => (
+                  {([["cited", true], ["unknown", true], ["restricted", false]] as const).map(([kind, source], i) => (
                     <details open={i === 0}>
-                      <summary>{question}</summary>
-                      <div>{answer} {i < 2 && <a href="/projects/awaaz/#android" hreflang="en">Awaaz · Android{note}</a>}</div>
+                      <summary>{retrieval[kind][0]}</summary>
+                      <div>{retrieval[kind][1]} {source && <a href="/projects/awaaz/#android" hreflang="en">Awaaz · Android{note}</a>}</div>
+                    </details>
+                  ))}
+                </div>
+              )}
+              {id === "websites" && (
+                <div class="faq sample">
+                  <figure class="phones"><img src="/shots/site-on-phones.webp" width="960" height="608" alt={website.phones} loading="lazy" decoding="async" /><figcaption>{website.phones}</figcaption></figure>
+                  <h4>{website.title}</h4>
+                  {Object.entries(website.parts).map(([part, [name, text]]) => (
+                    <details>
+                      <summary>{name}</summary>
+                      <div>{text} <span class="state">{words[lang].status[part === "enquiries" ? "offer" : "live"]}</span></div>
                     </details>
                   ))}
                 </div>

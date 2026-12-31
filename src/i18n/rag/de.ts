@@ -1,0 +1,90 @@
+import type { RagWords } from "../family.ts";
+
+export const de: RagWords = {
+  name: "RAG-Entwicklung",
+  title: "RAG für mehrere Datenquellen entwickeln lassen | Anuj Patel",
+  description: "KI, die aus Ihren Dokumenten, Tickets und Datenbanken antwortet, die Quelle zeigt und Zugriffsrechte einhält. Erste Version in 2–3 Tagen.",
+  h1: "RAG-Entwicklung für Ihre Dokumente und Daten",
+  lede: "Ich baue KI, die aus Ihren Verträgen, Tickets und Datenbanken antwortet. Jede Antwort zeigt ihre Quelle, und alle sehen nur, was sie öffnen dürfen.",
+  kinds: "Welche Art von RAG brauchen Sie?",
+  ask: "Kann unser Team Fragen zu Verträgen, Tickets und der Produktdatenbank stellen, die Quelle jeder Antwort sehen und dabei innerhalb seiner Zugriffsrechte bleiben?",
+  reply: "Ja. Das System wählt die Quellen, die eine Antwort liefern können, prüft, was die Person öffnen darf, und antwortet dann mit der Quelle daneben. Widersprechen sich die Quellen oder steht nichts darin, sagt es Ihnen das.",
+  parts: {
+    documents: {
+      title: "RAG für Dokumente",
+      ask: "Was steht in unserer Rückgaberegelung, und welche Fassung gilt?",
+      text: "Die Antwort zitiert die Regel, die an dem Tag galt, nach dem Sie fragen. Im Beispiel haben Kunden heute {30} Tage Zeit (POL-R2.1), im Januar 2026 waren es {14} (POL-R1.1).",
+      limit: "Bei Infolanze habe ich einen Assistenten gebaut, der aus internen Dokumenten antwortet und seine Quellen nennt. Er ist nicht öffentlich, deshalb sind die Daten im Beispiel erfunden.",
+    },
+    "multi-source": {
+      title: "RAG für mehrere Datenquellen",
+      ask: "Kann diese Bestellung noch zurück, nach der Regelung und nach dem, was der Support zugesagt hat?",
+      text: "Eine einzige Frage kann eine Bestellung, eine Regelung und ein Ticket brauchen. Jede Quelle wird einzeln durchsucht, mit eigener Zugriffsprüfung. Manche nennen das Multi-RAG.",
+      limit: "Widersprechen sich Regelung und Ticket, sehen Sie beides, und ein Mensch entscheidet.",
+    },
+    "multi-agent": {
+      title: "Multi-Agenten-RAG",
+      ask: "Wann lohnen sich mehrere Agenten?",
+      text: "Wenn eine Frage aus getrennten Aufgaben besteht. Ein Planer wählt die Quellen, je ein Agent durchsucht eine davon, ein Prüfer vergleicht jede Aussage mit ihrer Quelle, und was offen bleibt, klärt ein Mensch.",
+      limit: "Das ist ein Entwurf, den ich vorschlagen würde. Als Produkt habe ich ihn noch nicht gebaut. Jeder Agent bedeutet mehr Modellaufrufe, Zeit und Kosten. Deshalb würde ich ihn zuerst mit einer einfachen Suche vergleichen, an denselben Fragen. AlphaAudit zeigt parallele Prüfungen und neue Versuche in einem festen Ablauf.",
+    },
+    graph: {
+      title: "GraphRAG",
+      ask: "Welche Verträge betrifft eine Änderung bei diesem Lieferanten?",
+      text: "Die Antwort führt vom Lieferanten über Bauteile und Produkte zu den Verträgen. Ein Graph speichert diese Verbindungen, und die Suche folgt ihnen.",
+      limit: "Steht die Antwort in einem Dokument, reicht eine einfache Suche.",
+    },
+    memory: {
+      title: "KI-Gedächtnis",
+      ask: "Was hat uns dieser Kunde beim letzten Mal gesagt?",
+      text: "Dokumente teilen sich alle, die sie lesen dürfen. Ein Gedächtnis gehört zu einer Person: was sie gesagt hat und an welchem Tag.",
+      limit: "Es braucht eigene Regeln für Zugriff, Korrektur und Löschung.",
+    },
+  },
+  example: {
+    title: "Wenn Quellen sich widersprechen oder nichts sagen",
+    intro: "Ein erfundener Laden verkauft Kaffeemaschinen. Er hat Regelungen, Verträge, Bestellungen, Tickets und zwei Notizen, die nur die Leitung öffnen darf. Ein kurzes Skript gibt die Antworten, ohne Sprachmodell. So können Sie es selbst ausführen und bekommen dasselbe Ergebnis.",
+    cases: {
+      order: { who: "Der Support fragt", ask: "Kann die Bestellung O-1042 noch zurückgegeben werden?", answer: "Ja, bis zum {2026-06-01}. Sie wurde am {2026-05-02} geliefert, und unbenutzte Artikel können innerhalb von {30} Tagen zurück." },
+      conflict: { who: "Der Support fragt", ask: "Kann O-1048 noch zurückgegeben werden?", answer: "Die Quellen widersprechen sich. Die Regelung erlaubt die Rückgabe bis zum {2026-05-10}. Ein Ticket sagt den {2026-06-09} zu. Das sollte ein Mensch entscheiden." },
+      unknown: { who: "Eine Frage von der Website", ask: "Läuft die M-40 mit 110 Volt?", answer: "In den Unterlagen, die Sie öffnen dürfen, finde ich dazu nichts.", note: "Die Spannung steht nirgends, deshalb wird nicht geraten." },
+      closed: { who: "Der Support fragt", ask: "Was zahlen wir für die M-40?", answer: "In den Unterlagen, die Sie öffnen dürfen, finde ich dazu nichts.", note: "Dieser Preis steht in einer Notiz für die Leitung. Die Antwort klingt genauso wie bei fehlenden Unterlagen. So erfährt niemand, dass es die Notiz gibt." },
+    },
+    sources: {
+      "O-1042": "Bestellung, geliefert am {2026-05-02}",
+      "POL-R2.1": "Rückgaberegelung, Fassung 2: unbenutzte Artikel innerhalb von {30} Tagen nach Lieferung",
+      "O-1048": "Bestellung, geliefert am {2026-04-10}",
+      "T-301": "Ticket vom {2026-04-28}: Support sagt {60} Tage zu",
+    },
+    after: "Die Fragen standen vor dem ersten Durchlauf fest. Die dritte Suche lag trotzdem {5}-mal falsch: {3}-mal standen in der Frage andere Wörter als in den Unterlagen, {2}-mal zitierte sie eine Zeile, die nicht auf die Frage antwortet. In einem echten Projekt helfen dagegen eine Suche nach Bedeutung und eine zweite Prüfung. Neue Fragen zeigen, ob es geklappt hat.",
+  },
+  table: {
+    caption: "Dieselben {24} Fragen, auf drei Arten gesucht",
+    way: "Suche",
+    right: "Richtige Antworten",
+    slip: "Gesperrtes tauchte auf",
+    ways: { plain: "Ein Index für alles", filtered: "Ein Index mit Zugriffsrechten", routed: "Passende Quellen für jede Frage" },
+  },
+  steps: [
+    ["Ein 15-Minuten-Gespräch.", "Welche Dokumente, wer fragt, und wie sieht eine richtige Antwort aus?"],
+    ["Tag 1 bis 3.", "Ein funktionierender Prototyp mit einigen Ihrer echten Dokumente."],
+    ["Danach der Live-Betrieb.", "Tests mit Fragen, deren Antwort Sie schon kennen, Zugriffsrechte, Monitoring und ein Mensch für offene Fälle."],
+  ],
+  scope: {
+    prototype: "Ein oder zwei Quellen und eine Handvoll echter Fragen. Jede Antwort zeigt ihre Quelle, und Sie sehen, wo das System scheitert.",
+    production: "Anmeldung und Zugriffsrechte, Aktualisierung bei geänderten Dokumenten, Tests mit neuen Fragen und ein Protokoll, das Ihr Team lesen kann.",
+    cost: "Von Zahl und Zustand der Dokumente, von der Zahl der angebundenen Systeme, von den Zugriffsrechten und davon, wo das System läuft. Gebühren für Modelle und Hosting kommen dazu.",
+  },
+  faqs: [
+    ["Kann ich Sie als freiberuflichen RAG-Entwickler beauftragen?", "Ja. Ich bin Anuj Patel, KI-Freelancer, und übernehme RAG-Projekte für Teams weltweit. Das erste 15-Minuten-Gespräch ist kostenlos und findet auf Englisch statt. Einen funktionierenden Prototyp mit Ihren Dokumenten bekommen Sie meist in 2–3 Tagen."],
+    ["Was ist RAG?", "RAG steht für Retrieval-Augmented Generation. Bevor die KI antwortet, durchsucht sie Ihre Dokumente und liest die passenden Stellen. Daraus schreibt sie die Antwort. Sie können die Quelle öffnen und nachprüfen."],
+    ["Was ist der Unterschied zwischen RAG mit mehreren Quellen und Multi-Agenten-RAG?", "Bei mehreren Quellen sucht das System für eine Frage an verschiedenen Orten, etwa in Dateien, einer Datenbank und Tickets. Bei mehreren Agenten teilen sich KI-Agenten die Arbeit, jeder mit eigener Aufgabe. Das eine geht auch ohne das andere."],
+    ["Wie verhindern Sie, dass sich ein RAG-Chatbot etwas ausdenkt?", "Er darf nur aus den gefundenen Textstellen antworten und zeigt, welche das sind. Passt nichts, sagt er das. Vor dem Start testen wir ihn mit Fragen, deren Antwort Sie schon kennen."],
+    ["Wie werden Zugriffsrechte beachtet?", "Die Prüfung kommt vor der Suche. So erreicht ein gesperrtes Dokument das Modell gar nicht erst. Bei gesperrten und bei fehlenden Unterlagen klingt die Antwort gleich."],
+    ["Kann das System Scans, Fotos und Tabellen lesen?", "Ja. OCR macht daraus zuerst Text. Bei 10x Impact Labs habe ich mit OCR und Sprachmodellen strukturierte Daten aus gescannten Gesundheitsdokumenten ausgelesen. Ist ein Feld unklar, prüft es jemand aus Ihrem Team."],
+    ["RAG oder Fine-Tuning?", "RAG, wenn sich Fakten ändern oder Sie die Quelle sehen müssen. Fine-Tuning, wenn das Modell einen Stil oder ein Format einhalten soll. Ich vergleiche beides an denselben Fragen, bevor wir uns entscheiden."],
+    ["Kann RAG auf unseren eigenen Servern laufen?", "Ja. Dokumente, Suche und Modell können auf Ihrer Hardware bleiben. Meine App Awaaz führt ihre Modelle auf einem Mac im lokalen Netz aus."],
+    ["Unser RAG-System gibt falsche Antworten. Können Sie das beheben?", "Ja. Bringen Sie die Fragen mit, bei denen es falsch liegt. Wir prüfen drei Dinge: Hat es die richtige Stelle gefunden, hat es sie genutzt, und steht die Antwort überhaupt in den Dokumenten? Dann ist klar, was sich zuerst ändern muss."],
+  ],
+  end: ["Welche Dokumente soll es zuerst lesen?", "Buchen Sie 15 Minuten und bringen Sie eine Frage mit, die Ihr Team immer wieder stellt. Ich sage Ihnen ehrlich, ob RAG hilft und was Sie in 2–3 Tagen nutzen könnten."],
+};

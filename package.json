@@ -8,8 +8,17 @@
     "build": "ASTRO_TELEMETRY_DISABLED=1 astro check && ASTRO_TELEMETRY_DISABLED=1 astro build",
     "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview",
     "astro": "ASTRO_TELEMETRY_DISABLED=1 astro",
+    "serve": "node scripts/serve.mjs",
     "check:portfolio": "node scripts/check-portfolio.mjs",
+    "check:examples": "node scripts/check-examples.mjs",
+    "check:posts": "node scripts/check-posts.mjs",
+    "check:chat": "node scripts/check-chat.mjs",
+    "check:journeys": "node scripts/check-journeys.mjs",
+    "check:screens": "node scripts/check-screens.mjs",
+    "lab": "node scripts/lab.mjs",
+    "snapshot": "node scripts/snapshot.mjs",
     "art:share": "node scripts/social.mjs",
+    "art:phones": "node scripts/phones.mjs",
     "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {

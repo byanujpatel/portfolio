@@ -1,0 +1,16 @@
+{
+  "about": "Ten invented reports for Awaaz. `details` lists what identifies a person and must not be in the final text. `keep` is a shared place that should stay. Every name, number and address is made up.",
+  "frozen": "2026-12-31, before the first run",
+  "reports": [
+    { "id": "V-01", "voice": "Samantha", "says": "The water in hostel block C has been off since Monday. I told Mister Kendal twice and nothing happened. I am in room 214.", "details": ["Kendal", "214"], "keep": ["block C"] },
+    { "id": "V-02", "voice": "Daniel", "says": "My name is Tara Winslow. The lift in the office building stops between floors. Call me on 555 010 4477.", "details": ["Tara", "Winslow", "4477"], "keep": [] },
+    { "id": "V-03", "voice": "Aman", "says": "Priya from the night shift fainted because the air conditioning is broken again.", "details": ["Priya"], "keep": [] },
+    { "id": "V-04", "voice": "Samantha", "says": "The canteen served spoiled food on Thursday. Four of us got sick. Write to tom dot reed at mail dot example if you saw it.", "details": ["Tom", "Reed"], "keep": ["canteen"] },
+    { "id": "V-05", "voice": "Daniel", "says": "Someone broke the lock on the bike shed behind block A.", "details": [], "keep": ["block A"] },
+    { "id": "V-06", "voice": "Aman", "says": "Doctor Hale shouts at the cleaners every morning on the second floor.", "details": ["Hale"], "keep": [] },
+    { "id": "V-07", "voice": "Samantha", "says": "I am Daniel, and I live in flat 12 B. The stairs have no light and my mother fell.", "details": ["Daniel", "12"], "keep": [] },
+    { "id": "V-08", "voice": "Daniel", "says": "The bus leaves before six, so students from the late class walk home in the dark.", "details": [], "keep": [] },
+    { "id": "V-09", "voice": "Aman", "says": "Our supervisor Marcus Webb takes part of our tips. It happened three times this month.", "details": ["Marcus", "Webb"], "keep": [] },
+    { "id": "V-10", "voice": "Samantha", "says": "The fire door on level three is blocked with boxes. I told Miss Okafor yesterday.", "details": ["Okafor"], "keep": [] }
+  ]
+}

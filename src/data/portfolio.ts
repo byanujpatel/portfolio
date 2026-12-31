@@ -1,7 +1,8 @@
-import { reach, roles, site } from "./site";
+import type { Shelf } from "./articles";
+import { roles, site } from "./site";
 
 // The three role pages. These are positions Anuj is looking for.
-type Role = { slug: string; title: string; search?: string; intro: string; projects: string[]; proof: { q: string; a: string; link: string; href: string }[] };
+type Role = { slug: string; title: string; search?: string; intro: string; projects: string[]; reading?: Shelf["id"]; proof: { q: string; a: string; link: string; href: string }[] };
 export const applications: Role[] = [
   {
     slug: "founding-ai-engineer",
@@ -23,7 +24,7 @@ export const applications: Role[] = [
       },
       {
         q: "How do you check an AI answer?",
-        a: "I make it show where the answer came from. In Smriti, every answer gives the date of the note behind it.",
+        a: "I make it show where the answer came from. Smriti is told to give the date of the note behind each answer, or to say it has no record.",
         link: "See Smriti",
         href: "/projects/smriti/",
       },
@@ -61,6 +62,7 @@ export const applications: Role[] = [
     search: "Developer Advocate for Voice AI",
     intro: "I build with your product, make the demo and tell you where developers get stuck.",
     projects: ["awaaz", "vani", "trendchain-ai"],
+    reading: "devrel",
     proof: [
       {
         q: "Can you demo it live?",
@@ -76,7 +78,7 @@ export const applications: Role[] = [
       },
       {
         q: "Do people see what you post?",
-        a: `Yes. ${reach} impressions so far, on my own and clients’ accounts. One LinkedIn post in December 2026 reached 97K.`,
+        a: "Yes. One LinkedIn post in December 2026 reached 97K impressions. I also write on Medium and Substack.",
         link: "See my posts",
         href: "/guides/",
       },
@@ -116,7 +118,7 @@ export const collection = (name: string, path: string, items: string[][]) => ({
           "@type": "ListItem",
           position: i + 1,
           name,
-          url: site.url + path,
+          url: path.startsWith("/") ? site.url + path : path,
         })),
       },
     },

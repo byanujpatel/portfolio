@@ -6,7 +6,7 @@ import { parts } from "../data/parts";
 import { personId } from "../data/portfolio";
 import { findProject, projectPath } from "../data/projects";
 import { daily, go, site } from "../data/site";
-import { about, headline, locals, pagePath, type LocalLang } from "../i18n";
+import { about, headline, locals, pagePath, to, type LocalLang } from "../i18n";
 
 interface Props { lang: LocalLang }
 const { lang } = Astro.props;
@@ -15,10 +15,11 @@ const path = pagePath(lang, "home");
 const url = site.url + path;
 const out = { target: "_blank", rel: "noopener" };
 const services = [
-  { name: hire.name, text: home.line, href: pagePath(lang, "hire") },
-  { name: voice.name, text: hire.offers[0][1], href: pagePath(lang, "voice") },
-  { name: automation.name, text: hire.offers[1][1], href: pagePath(lang, "automation") },
-  { name: apps.name, text: hire.offers[3][1], href: pagePath(lang, "apps") },
+  { name: voice.name, text: hire.offers.voice[1], href: to(lang, "voice") },
+  { name: automation.name, text: hire.offers.automation[1], href: to(lang, "automation") },
+  { name: home.answers[0], text: home.answers[1], href: to(lang, "rag") },
+  { name: apps.name, text: hire.offers.agents[1], href: to(lang, "apps") },
+  { name: hire.name, text: home.line, href: to(lang, "hire") },
 ];
 const schema = {
   "@graph": [
@@ -40,7 +41,7 @@ const schema = {
         <p class="open-to"><a class="t" href={pagePath(lang, "hire")}>{ui.open}</a></p>
         <div class="act">
           <a class="btn sig" href={go("call")} {...out}>{ui.book}</a>
-          <a class="btn ghost" href={pagePath(lang, "hire") + "#work"}>{ui.see}</a>
+          <a class="btn ghost" href="#projects">{ui.demos}</a>
         </div>
         <p class="hi">{ui.hi} <a href={go("x")} {...out}>X</a> <a href={go("linkedin")} {...out}>LinkedIn</a></p>
       </div>
@@ -50,7 +51,7 @@ const schema = {
         <li style={`--dx:${p.shift};--i:${i}`}>
           <a href={"/projects/vani/#" + p.id} hreflang="en">
             <img src={`/art/part${i}.webp`} width="512" height="418" alt="" decoding="async" />
-            <b class="mono">{i ? p.name : home.micro}</b><span>{home.parts[i]}</span>
+            <b class="mono">{i ? p.name : home.micro}</b><span>{home.parts[p.id]}</span>
           </a>
         </li>
       ))}
@@ -80,7 +81,7 @@ const schema = {
   <section class="sec w two" id="daily">
     <h2 id="projects">{home.daily}</h2>
     <ul class="jobs">
-      {daily.map((d, i) => <li><a href={projectPath(d.slug)} hreflang="en"><span>{home.jobs[i]}</span> <b lang="en">{findProject(d.slug).name}</b></a></li>)}
+      {daily.map((d) => <li><a href={projectPath(d.slug)} hreflang="en"><span>{home.jobs[d.slug]}</span> <b lang="en">{findProject(d.slug).name}</b></a></li>)}
     </ul>
   </section>
 
@@ -91,7 +92,7 @@ const schema = {
         <img src="/shots/awaaz-talk.webp" width="724" height="430" alt={ui.mine.replace("{name}", "Awaaz")} loading="lazy" decoding="async" />
         <a class="play" href={go("awaaz-demo")} data-play="awaaz" {...out}><Icon name="play" />{ui.watch}</a>
       </div>
-      <div>{home.reasons.map(([name, text]) => <div><h3>{name}</h3><p>{text}</p></div>)}</div>
+      <div>{[home.reasons.quick, home.reasons.sources, hire.reasons.picked].map(([name, text]) => <div><h3>{name}</h3><p>{text}</p></div>)}</div>
     </div>
   </section>
 </Base>

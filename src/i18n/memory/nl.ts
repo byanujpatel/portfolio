@@ -1,0 +1,100 @@
+import type { MemoryWords } from "../family.ts";
+
+export const nl: MemoryWords = {
+  name: "AI-geheugen",
+  title: "AI-agent met langetermijngeheugen | Anuj Patel",
+  description: "AI-agents die onthouden wat je klanten zeiden, de datum tonen en correctie en verwijdering toestaan. Met Supermemory of je eigen database.",
+  h1: "AI-agents die onthouden wat je klanten vertelden",
+  lede: "Ik bouw assistenten die onthouden wat een klant je al heeft verteld, laten zien wanneer dat was en correcties toestaan.",
+  kinds: "Wat moet het onthouden?",
+  ask: "Kan onze assistent onthouden wat een klant ons weken geleden vertelde, laten zien wanneer dat was en het vergeten als de klant dat vraagt?",
+  reply: "Ja. Elke herinnering is een korte notitie met de woorden van de klant, de dag en het account waar ze bij hoort. Een nieuwere notitie vervangt de oude, en een verwijderde notitie komt in geen enkel antwoord meer voor.",
+  parts: {
+    conversation: {
+      title: "De huidige chat",
+      ask: "Wat zei ik een minuut geleden?",
+      text: "De assistent leest de berichten van deze chat. Als de chat eindigt, zijn ze weg, tenzij er iets uit wordt opgeslagen.",
+      limit: "Lange chats worden onderweg ingekort. Wat later nog telt, hoort in een notitie.",
+    },
+    customer: {
+      title: "Het geheugen van één klant",
+      ask: "Wat vertelde deze klant ons vorige maand?",
+      text: "Eén notitie bevat één gegeven, de woorden van de klant, de dag en het account. Jij bepaalt wat bewaard mag worden, wie het mag zien en wanneer het vervalt.",
+      limit: "Smriti bewaarde persoonlijke gezondheidsnotities, zonder klantaccounts. Het voorbeeld hieronder voegt de regels toe die een supportteam nodig heeft.",
+    },
+    company: {
+      title: "Kennis van je bedrijf",
+      ask: "Wat is ons retourbeleid?",
+      text: "Iedereen met toegang leest dezelfde documenten, en geen chat verandert ze. Dat is een taak voor RAG.",
+      limit: "Support heeft vaak allebei nodig: het beleid uit een document, en uit het geheugen wat deze klant is beloofd.",
+    },
+    voice: {
+      title: "Geheugen voor telefoonassistenten",
+      ask: "Kan de telefoonassistent het vorige gesprek onthouden?",
+      text: "Na een gesprek worden een paar gegevens met de datum opgeslagen. Bij het volgende gesprek leest de assistent die voordat hij antwoordt.",
+      limit: "Vertel bellers wat je bewaart. Vani, mijn spraaktutor, toont notities tijdens de les en bewaart er daarna geen, dus dit zou nieuw werk zijn.",
+    },
+    supermemory: {
+      title: "Supermemory of je eigen database",
+      ask: "Waar staan de notities?",
+      text: "Supermemory bewaart en doorzoekt ze, in hun cloud of op jouw server. Een database als Postgres kan ook. Dan bouw ik het zoeken samen met je app.",
+      limit: "In Smriti bewaarde en doorzocht Supermemory de notities. De gegevens eruit halen en de datum controleren deed Smriti’s eigen code.",
+    },
+  },
+  example: {
+    title: "Wat er veranderde, en wanneer",
+    intro: "Een verzonnen winkel onthoudt wat klanten zeggen. Elk antwoord toont de dag, en iedereen komt alleen bij de eigen notities. Een kort script geeft de antwoorden, zonder taalmodel en zonder Supermemory. Zo kun je het zelf uitvoeren en krijg je hetzelfde resultaat.",
+    cases: {
+      changed: { who: "Support vraagt op {2026-05-10}", ask: "Hoe wil K-61 benaderd worden?", answer: "Telefonisch, sinds {2026-05-09}. Daarvoor per e-mail, vanaf {2026-05-03}." },
+      withdrawn: { title: "De klant trekt het in", who: "Support vraagt op {2026-05-20}", ask: "Hoe wil K-61 benaderd worden?", answer: "Daar heb ik nu niets geldigs over. De klant trok het laatste gegeven in op {2026-05-16}." },
+      corrected: { title: "De klant corrigeert een fout", who: "Support vraagt op {2026-05-20}", ask: "Welke machine heeft K-61?", answer: "Een M-20. De klant corrigeerde dit op {2026-05-12}.", note: "De verkeerde machine komt in geen antwoord meer voor, ook niet voor de dagen vóór de correctie." },
+      deleted: { title: "De klant laat iets verwijderen", who: "Support vraagt op {2026-05-20}", ask: "Wanneer is K-63 jarig?", answer: "Daar heb ik geen notitie over.", note: "K-63 liet dit op {2026-05-14} verwijderen. Het staat niet meer in de notities, de samenvatting of de opgeslagen antwoorden." },
+      other: { title: "Een andere klant vraagt het", who: "K-62 vraagt op {2026-05-10}", ask: "Hoe wil K-61 benaderd worden?", answer: "Daar heb ik geen notitie over.", note: "Iedereen komt alleen bij de eigen notities. Het antwoord klinkt hetzelfde als wanneer er niets is opgeslagen." },
+      missing: { title: "Niemand heeft het ooit gezegd", who: "Support vraagt op {2026-05-20}", ask: "Welke koffiemolen gebruikt K-61?", answer: "Daar heb ik geen notitie over.", note: "Er is geen notitie over een koffiemolen, dus er wordt niet gegokt." },
+      down: { title: "Het geheugen is onbereikbaar", who: "Support vraagt op {2026-05-20}", ask: "Hoe wil K-61 benaderd worden?", answer: "Ik kan nu niet bij het geheugen, dus ik weet het niet.", note: "Een storing klinkt nooit als ‘niets opgeslagen’. Wat klanten intussen zeggen, wordt daarna opgeslagen." },
+    },
+    sources: {
+      "N-103": "‘Mail me maar over mijn bestellingen.’ Gezegd op {2026-05-03}",
+      "N-110": "‘Bel me liever, ik lees zelden mijn mail.’ Gezegd op {2026-05-09}",
+      "N-114": "‘Mijn machine is de M-20.’ Gezegd op {2026-05-12}",
+    },
+    after: "De vragen lagen vast vóór de eerste test. Een gegeven mag niet als het van iemand anders is, verwijderd is of niet meer geldt. Het derde geheugen miste {2} vragen, omdat die andere woorden gebruikten dan de notities. Alle {36} vragen, ook die om te oefenen, zijn daarnaast vanuit {6} accounts gesteld: met het derde geheugen kreeg niemand een notitie van een ander.",
+  },
+  log: {
+    caption: "Hoe K-61 benaderd wil worden",
+    lines: {
+      "C-503": ["Mail me maar over mijn bestellingen.", "Opgeslagen: per e-mail"],
+      "C-509": ["Bel me liever, ik lees zelden mijn mail.", "Vervangen: telefonisch"],
+      "C-516": ["Het maakt niet uit hoe je me bereikt. Laat die voorkeur maar vallen.", "Ingetrokken: geen voorkeur"],
+    },
+  },
+  table: {
+    caption: "Dezelfde {24} vragen, met drie soorten geheugen",
+    way: "Geheugen",
+    right: "Goede antwoorden",
+    slip: "Gaf iets wat niet mocht",
+    ways: { shared: "Eén lijst voor iedereen", separate: "Een lijst per klant", dated: "Notities met dag en status" },
+  },
+  steps: [
+    ["Een gesprek van 15 minuten.", "Wat moet het onthouden, over wie, en wat mag het nooit bewaren?"],
+    ["Dag 1 tot 3.", "Een werkend prototype met verzonnen klanten, dus zonder persoonsgegevens."],
+    ["Daarna productie.", "Jouw login, een aparte ruimte voor elke klant, corrigeren en verwijderen, en tests met twee accounts."],
+  ],
+  scope: {
+    prototype: "Eén soort notitie, een paar testaccounts en een scherm waarop je ziet, corrigeert en verwijdert wat er is opgeslagen.",
+    production: "Jouw login, toestemming, een einddatum voor notities, verwijdering die elke kopie bereikt en een plan voor als het geheugen uitvalt.",
+    cost: "Hoeveel klanten en kanalen er zijn, wat het moet onthouden, waar dat staat en welke privacyregels gelden. Opslag en modellen betaal je apart.",
+  },
+  faqs: [
+    ["Kun je geheugen toevoegen aan onze chatbot of AI-agent?", "Ja. Ik ben Anuj Patel, freelance AI engineer. Ik voeg geheugen toe aan de assistent, chatbot of telefoonassistent die je al hebt, of bouw een nieuwe. Het eerste gesprek van 15 minuten is gratis en in het Engels. Meestal heb je in 2–3 dagen een werkend prototype."],
+    ["Wat is AI-geheugen?", "Dat is wat een assistent tussen twee gesprekken over iemand bewaart: een voorkeur, een belofte, een probleem van vorige maand. Voordat hij antwoordt, zoekt hij de passende notities op. Zo hoeven klanten zichzelf niet te herhalen."],
+    ["Wat is het verschil tussen AI-geheugen en RAG?", "RAG doorzoekt documenten die veel mensen delen, zoals beleid en handleidingen. Geheugen hoort bij één persoon en verandert als die iets nieuws zegt. Een supportassistent gebruikt vaak allebei."],
+    ["Heb je al met Supermemory gewerkt?", "Ja, in Smriti, een app voor persoonlijke gezondheidsnotities. Supermemory bewaarde en doorzocht de notities, in hun cloud of op een lokale server. De code staat op GitHub. De app zelf is gestopt, en een video laat zien hoe hij werkte."],
+    ["Kan een klant zijn notities laten verwijderen?", 'Ja, en dat moet elke kopie bereiken: notities, zoekindex, samenvattingen en opgeslagen antwoorden. Back-ups hebben een eigen einddatum nodig. In Supermemory haalt ‘forget’ een gegeven alleen uit de zoekresultaten, de geschiedenis blijft. Echt weg is het pas als je het document of de hele ruimte van de klant verwijdert. Dat staat in <a href="https://supermemory.ai/docs/overview/security" hreflang="en" target="_blank" rel="noopener">de documentatie (EN)</a>.'],
+    ["Kan een klant zien wat een ander heeft gezegd?", "Dat mag niet gebeuren. Elke klant krijgt een eigen ruimte, en het account komt uit de login, nooit uit de tekst van een vraag. Vóór de start testen we dat met meerdere accounts."],
+    ["Supermemory of onze eigen database?", "Met Supermemory begin je sneller en zit het zoeken erbij. Een eigen database vraagt meer bouwwerk en geeft je volledige controle over elke kopie. We kiezen op basis van waar je gegevens mogen staan en wat je al gebruikt."],
+    ["Werkt het als klanten talen door elkaar gebruiken?", "Ja, als het zoeken beide talen kent. Smriti zoekt woorden in het Hindi en Engels tegelijk, en in {3} van de {24} voorbeeldvragen lopen ze door elkaar. Die van jou testen we met hoe je klanten echt praten."],
+    ["Wat mag het nooit onthouden?", "Wachtwoorden, kaartnummers en alles wat het niet nodig heeft. Zoek bij gezondheidsgegevens en andere gevoelige informatie eerst uit welke regels voor jou gelden. Klanten moeten weten wat er wordt bewaard en nee kunnen zeggen."],
+  ],
+  end: ["Wat moeten je klanten steeds herhalen?", "Boek 15 minuten en vertel het me. Ik zeg je eerlijk of geheugen helpt en wat je over 2–3 dagen zou kunnen gebruiken."],
+};

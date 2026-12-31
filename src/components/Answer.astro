@@ -1,0 +1,14 @@
+---
+// One question from an example, its answer and the record behind each statement.
+import type { Case } from "../i18n/family";
+import { whole } from "../i18n";
+// `paths` holds the way from the question to a source, where links led to it.
+interface Props { copy: Case; from: string[]; paths?: Record<string, string[] | undefined>; sources: Record<string, string>; label: string; question?: boolean; state?: string }
+const { copy, from, paths = {}, sources, label, question = true, state } = Astro.props;
+---
+{question && copy.who && <p class="who">{copy.who}</p>}
+{question && <p class="q">{whole(copy.ask)}</p>}
+<p class="a">{whole(copy.answer)}</p>
+{from.length > 0 && <ul class="from" aria-label={label}>{from.map((id) => <li><span class="chip">{whole(id)}</span> <span>{paths[id] && <span class="way">{paths[id].map((step, i) => (i ? "→ " : "") + whole(step)).join(" ")}</span>} {sources[id] && whole(sources[id])}</span></li>)}</ul>}
+{copy.note && <p class="note">{whole(copy.note)}</p>}
+{state && <p class="state">{state}</p>}

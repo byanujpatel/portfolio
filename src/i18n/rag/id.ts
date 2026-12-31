@@ -1,0 +1,90 @@
+import type { RagWords } from "../family.ts";
+
+export const id: RagWords = {
+  name: "Pengembangan RAG",
+  title: "Jasa Pengembangan RAG dari Berbagai Sumber | Anuj Patel",
+  description: "AI yang menjawab dari dokumen, tiket, dan basis data Anda, menunjukkan sumbernya, dan mematuhi hak akses. Versi pertama dalam 2–3 hari.",
+  h1: "Jasa pengembangan RAG untuk dokumen dan data Anda",
+  lede: "Saya membuat AI yang menjawab dari kontrak, tiket, dan basis data Anda. Setiap jawaban menunjukkan sumbernya, dan setiap orang hanya melihat yang boleh dibukanya.",
+  kinds: "Jenis RAG mana yang Anda butuhkan?",
+  ask: "Bisakah staf saya bertanya soal kontrak, tiket, dan basis data produk, melihat asal jawabannya, dan tetap dalam hak aksesnya?",
+  reply: "Bisa. Sistem memilih sumber yang bisa menjawab, memeriksa apa yang boleh dibuka orang itu, lalu menjawab dengan sumber di sampingnya. Jika sumbernya bertentangan atau tidak memuat apa-apa, sistem mengatakannya.",
+  parts: {
+    documents: {
+      title: "RAG untuk dokumen",
+      ask: "Apa isi kebijakan pengembalian kami, dan versi mana yang berlaku?",
+      text: "Jawaban mengutip pasal yang berlaku pada hari yang Anda tanyakan. Dalam contoh, pelanggan kini punya {30} hari (POL-R2.1), sedangkan pada Januari 2026 {14} hari (POL-R1.1).",
+      limit: "Di Infolanze, saya membuat asisten yang menjawab dari dokumen internal dan menyebut sumbernya. Asisten itu tidak dibuka untuk umum, jadi contoh ini memakai catatan rekaan.",
+    },
+    "multi-source": {
+      title: "RAG dari berbagai sumber",
+      ask: "Apakah pesanan ini masih bisa dikembalikan, menurut kebijakan dan janji tim dukungan?",
+      text: "Satu pertanyaan bisa memerlukan pesanan, kebijakan, dan tiket. Setiap sumber dicari sendiri-sendiri, dengan pemeriksaan hak aksesnya masing-masing. Ada yang menyebutnya multi-RAG.",
+      limit: "Jika kebijakan dan tiket bertentangan, Anda melihat keduanya, dan manusia yang memutuskan.",
+    },
+    "multi-agent": {
+      title: "RAG multi-agen",
+      ask: "Kapan beberapa agen ada gunanya?",
+      text: "Saat satu pertanyaan bisa dipecah menjadi tugas terpisah. Perencana memilih sumber, satu agen mencari di tiap sumber, pemeriksa mencocokkan setiap pernyataan dengan sumbernya, dan manusia menyelesaikan sisanya.",
+      limit: "Ini rancangan yang akan saya usulkan. Saya belum membuatnya sebagai produk. Setiap agen menambah panggilan model, waktu, dan biaya, jadi saya akan membandingkannya dulu dengan satu pencarian untuk pertanyaan yang sama. AlphaAudit menunjukkan pemeriksaan paralel dan percobaan ulang dalam alur kerja tetap.",
+    },
+    graph: {
+      title: "GraphRAG",
+      ask: "Kontrak mana yang terdampak jika ada perubahan di pemasok ini?",
+      text: "Jawabannya bergerak dari pemasok ke komponen, produk, lalu kontrak. Graf menyimpan hubungan itu, dan pencarian mengikutinya.",
+      limit: "Jika satu dokumen sudah memuat jawabannya, pencarian biasa sudah cukup.",
+    },
+    memory: {
+      title: "Memori AI",
+      ask: "Apa yang dikatakan pelanggan ini terakhir kali?",
+      text: "Dokumen dipakai bersama oleh semua orang yang boleh membacanya. Memori milik satu orang: apa yang ia katakan, dan pada hari apa.",
+      limit: "Memori butuh aturan sendiri untuk akses, koreksi, dan penghapusan.",
+    },
+  },
+  example: {
+    title: "Saat sumber bertentangan atau tidak memuat jawaban",
+    intro: "Sebuah toko rekaan menjual mesin kopi. Toko ini punya kebijakan, kontrak, pesanan, tiket, dan dua catatan yang hanya boleh dibuka manajer. Skrip pendek memberi jawabannya tanpa model bahasa, jadi Anda bisa menjalankannya dan mendapat hasil yang sama.",
+    cases: {
+      order: { who: "Tim dukungan bertanya", ask: "Apakah pesanan O-1042 masih bisa dikembalikan?", answer: "Bisa, sampai {2026-06-01}. Pesanan diterima pada {2026-05-02}, dan barang yang belum dipakai bisa dikembalikan dalam {30} hari." },
+      conflict: { who: "Tim dukungan bertanya", ask: "Apakah pesanan O-1048 masih bisa dikembalikan?", answer: "Sumbernya bertentangan. Kebijakan mengizinkan pengembalian sampai {2026-05-10}. Sebuah tiket menjanjikan {2026-06-09}. Manusia yang harus memutuskan." },
+      unknown: { who: "Pertanyaan dari situs", ask: "Apakah M-40 bisa dipakai di listrik 110 volt?", answer: "Saya tidak menemukannya di catatan yang boleh Anda buka.", note: "Tidak ada catatan tentang tegangannya, jadi sistem tidak menebak." },
+      closed: { who: "Tim dukungan bertanya", ask: "Berapa harga beli kita untuk M-40?", answer: "Saya tidak menemukannya di catatan yang boleh Anda buka.", note: "Harga itu ada di catatan untuk manajer. Jawabannya sama seperti untuk catatan yang tidak ada, jadi tidak ada yang tahu catatan itu ada." },
+    },
+    sources: {
+      "O-1042": "Pesanan, diterima pada {2026-05-02}",
+      "POL-R2.1": "Kebijakan pengembalian versi 2: barang yang belum dipakai, dalam {30} hari setelah diterima",
+      "O-1048": "Pesanan, diterima pada {2026-04-10}",
+      "T-301": "Tiket {2026-04-28}: tim dukungan menjanjikan {60} hari",
+    },
+    after: "Pertanyaannya ditetapkan sebelum percobaan pertama. Cara ketiga tetap salah {5} kali: {3} kali kata dalam pertanyaan berbeda dari kata dalam catatan, dan {2} kali sistem mengutip baris yang tidak menjawab pertanyaan. Dalam proyek nyata, pencarian berdasarkan makna dan pemeriksaan kedua menangani itu, lalu pertanyaan baru menunjukkan apakah berhasil.",
+  },
+  table: {
+    caption: "{24} pertanyaan yang sama, dicari dengan tiga cara",
+    way: "Pencarian",
+    right: "Jawaban benar",
+    slip: "Catatan terbatas ikut muncul",
+    ways: { plain: "Satu indeks untuk semua", filtered: "Satu indeks dengan hak akses", routed: "Sumber dipilih per pertanyaan" },
+  },
+  steps: [
+    ["Konsultasi 15 menit.", "Dokumen mana, siapa yang bertanya, dan seperti apa jawaban yang benar?"],
+    ["Hari 1–3.", "Prototipe yang berfungsi dengan beberapa dokumen asli Anda."],
+    ["Lalu produksi.", "Pengujian dengan pertanyaan yang jawabannya sudah Anda ketahui, hak akses, pemantauan, dan staf untuk kasus yang perlu diputuskan."],
+  ],
+  scope: {
+    prototype: "Satu atau dua sumber dan beberapa pertanyaan nyata. Setiap jawaban menunjukkan sumbernya, dan Anda melihat di mana sistem gagal.",
+    production: "Login dan hak akses, pembaruan saat dokumen berubah, pengujian dengan pertanyaan baru, dan log yang bisa dibaca tim Anda.",
+    cost: "Jumlah dan kondisi dokumen, jumlah sistem yang dihubungkan, hak akses, dan tempat sistem berjalan. Biaya model dan hosting terpisah.",
+  },
+  faqs: [
+    ["Bisakah saya menyewa Anda sebagai pengembang RAG freelance?", "Bisa. Saya Anuj Patel, freelance AI engineer, dan saya menerima proyek RAG untuk tim di seluruh dunia. Konsultasi pertama 15 menit gratis dan dalam bahasa Inggris. Biasanya dalam 2–3 hari Anda sudah punya prototipe yang berfungsi dengan dokumen Anda."],
+    ["Apa itu RAG?", "RAG adalah singkatan dari retrieval-augmented generation. Sebelum menjawab, AI mencari di dokumen Anda dan membaca bagian yang cocok. Jawabannya ditulis dari bagian itu, jadi Anda bisa membuka sumbernya dan memeriksa."],
+    ["Apa bedanya RAG berbagai sumber dan RAG multi-agen?", "RAG berbagai sumber mencari di beberapa tempat untuk satu pertanyaan, misalnya berkas, basis data, dan tiket. RAG multi-agen membagi pekerjaan ke beberapa agen AI, masing-masing dengan tugasnya. Anda bisa memakai salah satunya saja."],
+    ["Bagaimana mencegah chatbot RAG mengarang jawaban?", "Chatbot hanya boleh menjawab dari bagian yang ditemukannya, dan menunjukkan bagian mana. Jika tidak ada yang cocok, ia mengatakannya. Sebelum diluncurkan, kita mengujinya dengan pertanyaan yang jawabannya sudah Anda ketahui."],
+    ["Bagaimana hak akses ditangani?", "Pemeriksaan dilakukan sebelum pencarian, jadi dokumen terbatas tidak pernah sampai ke model. Jawabannya sama untuk dokumen terbatas dan dokumen yang tidak ada."],
+    ["Bisakah membaca hasil pindaian, foto, dan tabel?", "Bisa. OCR mengubahnya menjadi teks lebih dulu. Di 10x Impact Labs, saya mengekstrak data terstruktur dari hasil pindaian dokumen kesehatan dengan OCR dan model bahasa. Jika ada kolom yang tidak jelas, tim Anda memeriksanya."],
+    ["RAG atau fine-tuning?", "RAG jika faktanya berubah atau Anda perlu melihat sumbernya. Fine-tuning jika model harus mengikuti gaya atau format. Saya membandingkan keduanya dengan pertanyaan yang sama sebelum memilih."],
+    ["Bisakah RAG berjalan di server kami sendiri?", "Bisa. Dokumen, pencarian, dan modelnya bisa tetap di perangkat Anda. Aplikasi saya, Awaaz, menjalankan modelnya di sebuah Mac dalam jaringan lokal."],
+    ["Sistem RAG kami memberi jawaban salah. Bisakah Anda memperbaikinya?", "Bisa. Bawa pertanyaan yang jawabannya salah. Kita periksa tiga hal: apakah bagian yang tepat ditemukan, apakah dipakai, dan apakah dokumennya memang memuat jawabannya? Dari situ terlihat apa yang harus diubah lebih dulu."],
+  ],
+  end: ["Dokumen mana yang harus dibacanya lebih dulu?", "Pesan 15 menit dan bawa satu pertanyaan yang sering diajukan tim Anda. Saya akan jujur apakah RAG akan membantu, dan apa yang bisa Anda pakai dalam 2–3 hari."],
+};

@@ -1,0 +1,91 @@
+{
+  "about": "An invented company that builds coffee machines. Every supplier, part, product, contract and sentence in here is made up.",
+  "today": "2026-06-15",
+
+  "suppliers": [
+    { "id": "S-11", "list": "purchasing", "name": "Pumbrook", "registration": "R-7011" },
+    { "id": "S-12", "list": "purchasing", "name": "Vexholm", "registration": "R-7012" },
+    { "id": "S-13", "list": "purchasing", "name": "Glasquin", "registration": "R-7013" },
+    { "id": "S-14", "list": "purchasing", "name": "Cirvane", "registration": "R-7014" },
+    { "id": "S-15", "list": "purchasing", "name": "Boxwillow", "registration": "R-7015" },
+    { "id": "S-21", "list": "accounts", "name": "VEXHOLM LTD", "registration": "R-7012" },
+    { "id": "S-22", "list": "accounts", "name": "Cirvane Boards", "registration": null }
+  ],
+  "parts": [
+    { "id": "P-31", "name": "valve" },
+    { "id": "P-32", "name": "pump" },
+    { "id": "P-33", "name": "heating unit" },
+    { "id": "P-34", "name": "seal" },
+    { "id": "P-35", "name": "sensor" },
+    { "id": "P-36", "name": "hose" },
+    { "id": "P-37", "name": "filter" },
+    { "id": "P-38", "name": "display" },
+    { "id": "P-39", "name": "control board" }
+  ],
+  "products": [
+    { "id": "M-20", "name": "coffee machine for one cup" },
+    { "id": "M-30", "name": "coffee machine for the office" },
+    { "id": "M-40", "name": "espresso machine" },
+    { "id": "M-50", "name": "filter coffee machine" },
+    { "id": "M-60", "name": "coffee machine with a milk jug" },
+    { "id": "M-70", "name": "coffee machine with a screen" },
+    { "id": "M-80", "name": "coffee machine for hotels" }
+  ],
+  "contracts": [
+    { "id": "C-40", "name": "contract with a bakery" },
+    { "id": "C-41", "name": "contract with a hotel" },
+    { "id": "C-42", "name": "contract with an office" },
+    { "id": "C-43", "name": "contract with a school" },
+    { "id": "C-44", "name": "contract with a restaurant" },
+    { "id": "C-45", "name": "contract with a clinic" }
+  ],
+
+  "links": [
+    { "id": "L-01", "from": "S-12", "type": "SUPPLIES", "to": "P-31", "since": "2025-02-01", "readers": ["purchasing", "management"] },
+    { "id": "L-02", "from": "S-11", "type": "SUPPLIES", "to": "P-32", "since": "2024-06-01", "readers": ["purchasing", "management"] },
+    { "id": "L-03", "from": "S-12", "type": "SUPPLIES", "to": "P-34", "since": "2024-06-01", "until": "2026-03-31", "readers": ["purchasing", "management"] },
+    { "id": "L-04", "from": "S-13", "type": "SUPPLIES", "to": "P-34", "since": "2026-04-01", "readers": ["purchasing", "management"] },
+    { "id": "L-05", "from": "S-14", "type": "SUPPLIES", "to": "P-35", "since": "2025-01-01", "readers": ["purchasing", "management"] },
+    { "id": "L-06", "from": "S-21", "type": "SUPPLIES", "to": "P-37", "since": "2025-09-01", "readers": ["purchasing", "management"] },
+    { "id": "L-07", "from": "S-22", "type": "SUPPLIES", "to": "P-38", "since": "2025-09-01", "readers": ["purchasing", "management"] },
+    { "id": "L-08", "from": "S-12", "type": "SUPPLIES", "to": "P-39", "since": "2026-01-01", "readers": ["management"] },
+
+    { "id": "L-20", "from": "P-31", "type": "PART_OF", "to": "M-20", "since": "2024-06-01", "readers": ["everyone"] },
+    { "id": "L-21", "from": "P-31", "type": "PART_OF", "to": "P-33", "since": "2025-02-01", "readers": ["everyone"] },
+    { "id": "L-22", "from": "P-35", "type": "PART_OF", "to": "P-33", "since": "2025-02-01", "readers": ["everyone"] },
+    { "id": "L-23", "from": "P-33", "type": "PART_OF", "to": "M-30", "since": "2025-02-01", "readers": ["everyone"] },
+    { "id": "L-24", "from": "P-34", "type": "PART_OF", "to": "M-40", "since": "2024-06-01", "readers": ["everyone"] },
+    { "id": "L-25", "from": "P-36", "type": "PART_OF", "to": "M-50", "since": "2024-06-01", "readers": ["everyone"] },
+    { "id": "L-26", "from": "P-37", "type": "PART_OF", "to": "M-60", "since": "2025-09-01", "readers": ["everyone"] },
+    { "id": "L-27", "from": "P-38", "type": "PART_OF", "to": "M-70", "since": "2025-09-01", "readers": ["everyone"] },
+    { "id": "L-28", "from": "P-39", "type": "PART_OF", "to": "M-80", "since": "2026-01-01", "readers": ["everyone"] },
+    { "id": "L-29", "from": "P-32", "type": "PART_OF", "to": "M-30", "since": "2025-02-01", "readers": ["everyone"] },
+    { "id": "L-30", "from": "P-32", "type": "PART_OF", "to": "M-40", "since": "2024-06-01", "readers": ["everyone"] },
+    { "id": "L-31", "from": "P-32", "type": "PART_OF", "to": "M-60", "since": "2025-09-01", "readers": ["everyone"] },
+
+    { "id": "L-40", "from": "M-20", "type": "SOLD_UNDER", "to": "C-40", "since": "2024-07-01", "until": "2026-02-28", "readers": ["everyone"] },
+    { "id": "L-41", "from": "M-20", "type": "SOLD_UNDER", "to": "C-41", "since": "2025-01-01", "readers": ["everyone"] },
+    { "id": "L-42", "from": "M-30", "type": "SOLD_UNDER", "to": "C-42", "since": "2025-03-01", "readers": ["everyone"] },
+    { "id": "L-43", "from": "M-60", "type": "SOLD_UNDER", "to": "C-43", "since": "2025-10-01", "readers": ["everyone"] },
+    { "id": "L-44", "from": "M-40", "type": "SOLD_UNDER", "to": "C-44", "since": "2025-01-01", "readers": ["everyone"] },
+    { "id": "L-45", "from": "M-70", "type": "SOLD_UNDER", "to": "C-45", "since": "2025-10-01", "readers": ["everyone"] }
+  ],
+
+  "documents": [
+    { "id": "C-40.7", "of": "C-40", "title": "Contract C-40, clause 7", "text": "If a part can no longer be delivered, the customer is told within 3 days.", "since": "2024-07-01", "until": "2026-02-28", "readers": ["everyone"], "facts": { "notice_days": 3 } },
+    { "id": "C-41.2", "of": "C-41", "title": "Contract C-41, clause 2", "text": "The warranty runs for 24 months.", "since": "2025-01-01", "readers": ["everyone"] },
+    { "id": "C-41.7", "of": "C-41", "title": "Contract C-41, clause 7", "text": "If a part can no longer be delivered, the customer is told within 5 days.", "since": "2025-01-01", "readers": ["everyone"], "facts": { "notice_days": 5 } },
+    { "id": "C-42.4", "of": "C-42", "title": "Contract C-42, clause 4", "text": "If a part can no longer be delivered, the customer is told within 20 days.", "since": "2025-03-01", "until": "2026-03-31", "readers": ["everyone"], "facts": { "notice_days": 20 } },
+    { "id": "A-42.1", "of": "C-42", "title": "Amendment to contract C-42, clause 1", "text": "This replaces clause 4. If a part can no longer be delivered, the customer is told within 10 days.", "since": "2026-04-01", "readers": ["everyone"], "facts": { "notice_days": 10 } },
+    { "id": "C-43.2", "of": "C-43", "title": "Contract C-43, clause 2", "text": "The warranty runs for 36 months.", "since": "2025-10-01", "readers": ["everyone"] },
+    { "id": "C-43.5", "of": "C-43", "title": "Contract C-43, clause 5", "text": "Spare parts are available for 10 years.", "since": "2025-10-01", "readers": ["everyone"] },
+    { "id": "C-44.3", "of": "C-44", "title": "Contract C-44, clause 3", "text": "If a part can no longer be delivered, the customer is told within 7 days.", "since": "2025-01-01", "readers": ["everyone"], "facts": { "notice_days": 7 } },
+    { "id": "X-44.1", "of": "C-44", "title": "Annex to contract C-44, clause 1", "text": "The customer is told within 14 days when a part can no longer be delivered.", "since": "2025-01-01", "readers": ["everyone"], "facts": { "notice_days": 14 } },
+    { "id": "C-45.1", "of": "C-45", "title": "Contract C-45, clause 1", "text": "A technician comes to the customer within 2 days.", "since": "2025-10-01", "readers": ["everyone"] },
+    { "id": "POL-1.1", "title": "Purchasing policy, version 1, clause 1", "text": "A new supplier passes one quality test before the first delivery.", "since": "2024-01-01", "until": "2026-01-31", "readers": ["everyone"] },
+    { "id": "POL-2.1", "title": "Purchasing policy, version 2, clause 1", "text": "A new supplier passes two quality tests before the first delivery.", "since": "2026-02-01", "readers": ["everyone"] },
+    { "id": "POL-2.2", "title": "Purchasing policy, version 2, clause 2", "text": "Purchasing checks every supplier once a year.", "since": "2026-02-01", "readers": ["everyone"] },
+    { "id": "POL-2.3", "title": "Purchasing policy, version 2, clause 3", "text": "The account manager tells the customer in writing when a part is missing.", "since": "2026-02-01", "readers": ["everyone"] },
+    { "id": "N-1", "title": "Note for management", "text": "S-12 wants to stop making part P-31 in September.", "since": "2026-06-01", "readers": ["management"] }
+  ]
+}

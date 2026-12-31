@@ -33,7 +33,7 @@ const nav =
         ["Experience", "/#experience"],
         ["Writing", "/guides/"],
       ]
-    : (["hire", "voice", "automation", "apps"] as const).map((key, i) => [locals[lang].nav[i], pagePath(lang, key)]);
+    : (["hire", "voice", "automation", "apps"] as const).map((key) => [locals[lang].nav[key], pagePath(lang, key)]);
 // Words the scripts need, and the offer to switch for people whose browser is set to another language.
 const says = {
   lang,

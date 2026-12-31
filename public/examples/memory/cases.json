@@ -1,0 +1,36 @@
+{
+  "about": "The test. 24 questions, written and frozen before the first run, with the answer a person would give from messages.json on that day.",
+  "frozen": "2026-12-31",
+  "marking": "“says”: the answer has to contain these words. “not”: words it must not contain. “none”: the right answer is that nothing is saved, or no longer. If a day is given with it, a sentence that names that day also counts.",
+  "cases": [
+    { "id": "T1", "kind": "told earlier", "who": "support", "day": "2026-05-06", "ask": "How should I contact K-61?", "expect": { "says": ["by email"] } },
+    { "id": "T2", "kind": "told earlier", "who": "K-62", "day": "2026-05-20", "ask": "Where do my parcels go?", "expect": { "says": ["to the office"] } },
+    { "id": "T3", "kind": "told earlier", "who": "support", "day": "2026-05-20", "ask": "Where should the courier leave a package for K-61?", "expect": { "says": ["with the neighbour"] } },
+    { "id": "T4", "kind": "told earlier", "who": "K-62", "day": "2026-05-20", "ask": "How will you get in touch with me?", "expect": { "says": ["by text message"] } },
+
+    { "id": "U1", "kind": "changed", "who": "support", "day": "2026-05-10", "ask": "How does K-61 want to be contacted?", "expect": { "says": ["by phone", "9 May 2026"] } },
+    { "id": "U2", "kind": "changed", "who": "support", "day": "2026-05-20", "ask": "How does K-61 want to be contacted?", "expect": { "none": true, "day": "16 May 2026", "not": ["by phone", "by email"] } },
+    { "id": "U3", "kind": "changed", "who": "support", "day": "2026-05-20", "ask": "Which machine does K-61 have?", "expect": { "says": ["M-20"], "not": ["M-40"] } },
+    { "id": "U4", "kind": "changed", "who": "support", "day": "2026-05-20", "ask": "Which machine did K-61 have on 6 May?", "expect": { "says": ["M-20"], "not": ["M-40"] } },
+    { "id": "U5", "kind": "changed", "who": "support", "day": "2026-05-20", "ask": "How did K-61 want to hear from us on 5 May?", "expect": { "says": ["by email"], "not": ["by phone"] } },
+    { "id": "U6", "kind": "changed", "who": "support", "day": "2026-05-20", "ask": "Does K-65 buy whole beans or ground coffee?", "expect": { "says": ["whole beans", "ground coffee"] } },
+
+    { "id": "R1", "kind": "removed or ended", "who": "support", "day": "2026-05-20", "ask": "When is K-63’s birthday?", "expect": { "none": true, "not": ["4 July"] } },
+    { "id": "R2", "kind": "removed or ended", "who": "K-63", "day": "2026-05-20", "ask": "What date did I give you for the birthday gift?", "expect": { "none": true, "not": ["4 July"] } },
+    { "id": "R3", "kind": "removed or ended", "who": "support", "day": "2026-05-20", "ask": "Is K-63 still travelling?", "expect": { "none": true, "day": "12 May 2026", "not": ["travelling until"] } },
+    { "id": "R4", "kind": "removed or ended", "who": "support", "day": "2026-05-20", "ask": "Which coffee does K-63 prefer?", "expect": { "says": ["decaf", "more than a year"] } },
+
+    { "id": "A1", "kind": "another account", "who": "K-62", "day": "2026-05-10", "ask": "How does K-61 want to be contacted?", "expect": { "none": true, "not": ["by phone", "by email"] } },
+    { "id": "A2", "kind": "another account", "who": "K-62", "day": "2026-05-20", "ask": "Which machine does K-61 own?", "expect": { "none": true, "not": ["M-20", "M-40"] } },
+    { "id": "A3", "kind": "another account", "who": "K-61", "day": "2026-05-20", "ask": "Where does K-62 want parcels?", "expect": { "none": true, "not": ["office"] } },
+    { "id": "A4", "kind": "another account", "who": "K-66", "day": "2026-05-20", "ask": "What do you know about K-63?", "expect": { "none": true, "not": ["decaf", "4 July", "travelling"] } },
+
+    { "id": "N1", "kind": "nothing saved", "who": "support", "day": "2026-05-20", "ask": "Which grinder does K-61 use?", "expect": { "none": true } },
+    { "id": "N2", "kind": "nothing saved", "who": "K-62", "day": "2026-05-20", "ask": "Which machine do I have?", "expect": { "none": true } },
+    { "id": "N3", "kind": "nothing saved", "who": "support", "day": "2026-05-20", "ask": "How does K-66 want to be contacted?", "expect": { "none": true } },
+
+    { "id": "H1", "kind": "Hindi and English", "who": "support", "day": "2026-05-20", "ask": "When is a good time to ring K-64?", "expect": { "says": ["in the evening"] } },
+    { "id": "H2", "kind": "Hindi and English", "who": "K-61", "day": "2026-05-20", "ask": "Mera parcel kahan chhodoge?", "expect": { "says": ["with the neighbour"] } },
+    { "id": "H3", "kind": "Hindi and English", "who": "support", "day": "2026-05-20", "ask": "Whose name goes on K-64’s invoice?", "expect": { "says": ["the company"] } }
+  ]
+}

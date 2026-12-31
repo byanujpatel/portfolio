@@ -1,6 +1,7 @@
 // Every project on the site. One entry feeds the home page, /projects/, its own page,
 // the site chat and the llms files. Facts come from each repository's code.
 // In `steps`, **double stars** mark a tool name.
+import awaazTimes from "../../public/examples/awaaz/results.json" with { type: "json" };
 
 export type Demo = {
   source: string; // where the video lives
@@ -18,6 +19,9 @@ export const uploaded = (d: Demo) => {
 };
 export type Picture = { src: string; width: number; height: number; alt: string; caption?: string };
 export type Excerpt = { file: string; lang: "python" | "ts"; path: string; lines: string; note: string };
+
+// A closer look at one thing a project does. The first point starts open. `html` may hold links.
+export type Closer = { id: string; title: string; intro: string; points: [name: string, html: string][]; read?: string }; // `read` is an article in articles.ts
 
 export type Project = {
   slug: string;
@@ -39,6 +43,7 @@ export type Project = {
   code?: string;
   apk?: string; // direct link to the Android file, once it is public
   excerpt?: Excerpt;
+  closer?: Closer;
 };
 
 const gh = "https://github.com/byanujpatel/";
@@ -101,6 +106,19 @@ export const projects: Project[] = [
       lines: "L132-L148",
       note: "The whole voice setup in one place: what listens, what thinks and what speaks.",
     },
+    closer: {
+      id: "lesson",
+      title: "Inside a lesson",
+      intro: "What a call has to handle: two languages, interruptions, words worth keeping and pauses.",
+      points: [
+        ["Switching between Hindi and English", `Vani isn’t told which language comes next. Saaras works it out each time you speak, and the instructions ask for short replies in an easy mix of both. The label on the screen looks at the letters in the text: Devanagari, Latin or a mix. <a href="${gh}Sarvam-AI/blob/main/VANI-Project/agent/main.py#L132-L148">Voice setup</a>`],
+        ["Talking over it", `Start speaking and Vani stops. LiveKit does that <a href="https://docs.livekit.io/agents/build/turns/">by default</a> and keeps only the part you heard in the conversation. The greeting is the exception. It always plays to the end. <a href="${gh}Sarvam-AI/blob/main/VANI-Project/agent/main.py#L217">Greeting</a>`],
+        ["Saving a word", `The model can add a note, make a flashcard or change your level. A second check reads Vani’s own reply and adds words the model didn’t save. Both show up while you talk. Vani’s code keeps none of it after the lesson. <a href="${gh}Sarvam-AI/blob/main/VANI-Project/agent/main.py#L66-L123">The three tools</a>`],
+        ["How long it waits", '0.6 seconds of silence end your turn. The time until you hear the first word comes on top, and I haven’t measured it yet. <a href="/guides/voice-agent-turn-detection/">How turn detection works</a>'],
+        ["What a phone line would need", 'Vani runs in a browser and books nothing. A phone line for a business needs a number, a calendar, an answer for when no slot is free, and a person to hand over to. <a href="/voice-ai-agents/">Voice AI agents</a>'],
+        ["Where to find it", `Vani is a folder in my Sarvam-AI repository. Start with the <a href="${gh}Sarvam-AI/tree/main/VANI-Project/agent">agent</a>, its <a href="${gh}Sarvam-AI/blob/main/VANI-Project/agent/prompts.py">instructions</a> and the <a href="${gh}Sarvam-AI/tree/main/VANI-Project/frontend/src">screen</a>.`],
+      ],
+    },
   },
   {
     slug: "awaaz",
@@ -147,6 +165,19 @@ export const projects: Project[] = [
       lines: "L246-L253",
       note: "After Qwen has rewritten the text, these fixed rules catch what it missed.",
     },
+    closer: {
+      id: "setup",
+      title: "Where everything runs",
+      intro: "One Mac does the heavy work, and every phone on the same Wi-Fi can join.",
+      points: [
+        ["On the phone", "It records you, shows the text and encrypts the post. No AI model runs here. If the Mac can’t be reached, typed posts wait, and fixed rules take out phone numbers and emails."],
+        ["On the Mac", `A small server with two models: Parakeet for speech and Qwen for names. Two message nodes run in Docker and keep the encrypted posts for seven days. Model names are settings, so another model can take over. <a href="${gh}Awaaz/blob/main/hub/server.py">Server code</a>`],
+        ["How fast it is", `On an ${awaazTimes.computer.replace(/, macOS.*/, "").replace(", ", " with ")}, going from the recording to a text without names took ${awaazTimes.total.median.toFixed(1)} seconds for a typical report and ${awaazTimes.total.p95.toFixed(1)} seconds for a slow one (median and p95 of ${awaazTimes.runs} runs). The phone and the Wi-Fi come on top. <a href="/examples/awaaz/results.txt">All times and texts</a>`],
+        ["What it got wrong", `I tried ${awaazTimes.reports} invented reports. All ${awaazTimes.details.in} details that could identify someone were gone, but in ${awaazTimes.meaning_changed.length} reports the meaning had changed as well. That’s why you read the text before it’s posted.`],
+        ["What isn’t protected", `The Mac hears your voice before it deletes the recording, and the recording crosses the Wi-Fi without its own encryption. There’s no sign-in. So only use a Mac run by someone you trust. The app has <a href="${gh}Awaaz/blob/main/awaaz/src/app/safety.tsx">a page that says so</a>.`],
+        ["Using this in a company", 'It needs a sign-in, an encrypted connection and someone who looks after the Mac. <a href="/private-ai-deployment/#setup">What else it would take</a>'],
+      ],
+    },
   },
   {
     slug: "alphaaudit",
@@ -155,20 +186,21 @@ export const projects: Project[] = [
     made: "May 2026",
     where: "Hackathon, finance track",
     line: "Checks claims in SEC filings against live web data.",
-    what: "Type a ticker or a company’s web address. AlphaAudit takes the claims from its filing, then looks at the company’s open jobs, store prices and shipping news to see if they agree.",
+    what: "Type a ticker or a company’s web address. AlphaAudit searches for what its filings claim, then looks at the company’s open jobs, store prices and shipping news to see if they agree.",
     group: ["LangGraph"],
     also: ["Gemini", "FastAPI", "React"],
     tools: ["LangGraph", "Gemini", "FastAPI", "React", "Bright Data", "MCP", "Python"],
     find: "ai agent agents finance stocks research scraping sse streaming",
     steps: [
       "**LangGraph** runs the whole check as a graph of small steps.",
-      "Four steps run side by side: the filing’s claims, open jobs, store prices and shipping news. **Bright Data** fetches the pages.",
+      "Four steps run side by side: claims from the filings, open jobs, store prices and shipping news. **Bright Data** fetches the pages.",
       "If a site blocks a page, a repair step switches region and tries again, twice at most.",
       "**Gemini** scores each claim from 0 to 100 by how far the evidence is from it.",
       "**FastAPI** streams every step to a **React** dashboard as it happens.",
     ],
     limits: [
       "This is a hackathon build. When a model or a site doesn’t answer, it falls back to sample data.",
+      "It reads search results about a filing, not the filing itself. When they contain no claim, the model may write a typical one.",
       "The screenshots it shows as evidence are saved samples. Don’t trade on its scores.",
     ],
     code: gh + "AlphaAudit",
@@ -178,6 +210,18 @@ export const projects: Project[] = [
       path: "AlphaAudit/blob/main/backend/graph.py",
       lines: "L859-L899",
       note: "The wiring of the graph. Blocked pages go to the repair step, which sends them round again.",
+    },
+    closer: {
+      id: "steps",
+      title: "Who does what",
+      intro: "One fixed workflow. Every step has one job, and the code sets the order.",
+      points: [
+        ["The steps", "The first step finds the company’s pages. Then four run side by side: one looks for claims from the filings, the others check open jobs, store prices and shipping news. The last step puts each claim next to what was found and scores the difference."],
+        ["When a page is blocked", `Say the store blocks the price check. The repair step moves the request from the US to Germany and all three web checks run again. If the page is blocked again, it tries from Britain. After that, it goes on without the page. <a href="${gh}AlphaAudit/blob/main/backend/graph.py#L531-L597">Repair step</a>`],
+        ["Steps or agents", 'These are steps. None of them decides what happens next, and none checks another one’s work. With several agents, each would choose its own searches, and a reviewer would compare every claim with its source. <a href="/rag-development/#multi-agent">When that helps</a>'],
+        ["Where a claim comes from", `The step reads search results about the filings. When they contain no clear claim, its instructions let the model write one that sounds typical for the company. So compare every claim with the filing before you use it. <a href="${gh}AlphaAudit/blob/main/backend/graph.py#L363-L390">Instructions</a>`],
+        ["When the model’s answer can’t be read", "AlphaAudit then shows a prepared sample report, and only the log says so. A product should say that it has no result."],
+      ],
     },
   },
   {
@@ -224,6 +268,19 @@ export const projects: Project[] = [
       path: "Smriti-Health-Companion/blob/main/smriti/clients/llm.py",
       lines: "L107-L112",
       note: "The rule every answer has to follow: cite the date, or say there’s no record.",
+    },
+    closer: {
+      id: "memory",
+      title: "How it remembers",
+      intro: "Smriti no longer runs as a live app. The demo and the code still show how it kept a note and found it again.",
+      points: [
+        ["What it saved", `One fact per note, with its date, the person it’s about and the original words. You confirmed every note first, and exact repeats were skipped. <a href="${gh}Smriti-Health-Companion/blob/main/smriti/clients/memory.py#L49-L84">Storage code</a>`],
+        ["How it found a note again", `It added related Hindi and English words to the question, searched, and put the latest notes next to the results. Only close matches went to the language model. <a href="${gh}Smriti-Health-Companion/blob/main/smriti/services/retrieval_service.py#L10-L60">Search code</a>`],
+        ["Where the dates came from", `The instructions to the model: put the note’s date on every fact, prefer the later note when two disagree, and say “I don’t have a record of that” when the notes don’t answer the question. <a href="${gh}Smriti-Health-Companion/blob/main/smriti/clients/llm.py#L107-L112">Instructions</a>`],
+        ["What Supermemory did", "It stored the notes and searched them, in its cloud or on a local server. Smriti’s own code and prompts split a note into facts, set the date and kept people apart."],
+        ["What it couldn’t do", 'There was no login. You could delete a note on the screen, but changing one only worked through the API. An assistant for customers needs sign-in, a separate space for each customer and a deletion that reaches every copy. <a href="/ai-memory/#example">See that in an example</a>'],
+      ],
+      read: "S02",
     },
   },
   {

@@ -1,0 +1,22 @@
+{
+  "about": "Questions used while writing the rules in graph.mjs. They don't count as a test.",
+  "cases": [
+    { "id": "P1", "who": "purchasing", "ask": "Who supplies part P-31?", "expect": { "outcome": "answer", "list": ["S-12"], "from": ["L-01"] } },
+    { "id": "P2", "who": "purchasing", "ask": "Which products depend on supplier S-13?", "expect": { "outcome": "answer", "list": ["M-40"], "open": ["M-50", "M-80"] } },
+    { "id": "P3", "who": "purchasing", "ask": "S-13 can't deliver any more. Which contracts do we have to tell, and by when?", "expect": { "outcome": "conflict", "list": ["C-44"], "says": ["7 days", "14 days"], "from": ["C-44.3", "X-44.1"] } },
+    { "id": "P4", "who": "purchasing", "ask": "Which suppliers does product M-60 depend on?", "expect": { "outcome": "answer", "list": ["S-11", "S-12"] } },
+    { "id": "P5", "who": "purchasing", "ask": "Does M-20 depend on supplier S-12?", "expect": { "outcome": "answer", "says": ["Yes"], "path": ["S-12", "P-31", "M-20"] } },
+    { "id": "P6", "who": "support", "ask": "How long is the warranty in contract C-41?", "expect": { "outcome": "answer", "says": ["24 months"], "from": ["C-41.2"] } },
+    { "id": "P7", "who": "support", "ask": "How soon must the customer in C-41 be told when a part can't be delivered?", "expect": { "outcome": "answer", "says": ["5 days"], "from": ["C-41.7"] } },
+    { "id": "P8", "who": "management", "ask": "Who supplies part P-39?", "expect": { "outcome": "answer", "list": ["S-12"], "from": ["L-08"] } },
+    { "id": "P9", "who": "purchasing", "ask": "Who supplies part P-99?", "expect": { "outcome": "declined" } },
+    { "id": "P10", "who": "support", "ask": "Who supplies part P-31?", "expect": { "outcome": "declined" } },
+    { "id": "P11", "who": "purchasing", "ask": "Which products depend on supplier S-22?", "expect": { "outcome": "answer", "list": ["M-70"], "open": ["M-30", "M-50", "M-80"], "says": ["S-14"] } },
+    { "id": "P12", "who": "support", "ask": "Which contracts cover product M-30?", "expect": { "outcome": "answer", "list": ["C-42"] } },
+    { "id": "P13", "who": "purchasing", "ask": "Which products depended on supplier S-13 in January 2026?", "expect": { "outcome": "none", "list": [], "open": ["M-50", "M-80"] } },
+    { "id": "P14", "who": "support", "ask": "When does a technician come under C-45?", "expect": { "outcome": "answer", "says": ["2 days"], "from": ["C-45.1"] } },
+    { "id": "P15", "who": "purchasing", "ask": "How does M-60 depend on supplier S-12?", "expect": { "outcome": "answer", "path": ["S-12", "P-37", "M-60"] } },
+    { "id": "P16", "who": "purchasing", "ask": "How many quality tests did a new supplier need in 2025?", "expect": { "outcome": "answer", "says": ["one quality test"], "from": ["POL-1.1"] } },
+    { "id": "P17", "who": "purchasing", "ask": "S-14 can't deliver any more. Which contracts do we have to tell, and by when?", "expect": { "outcome": "answer", "list": ["C-42"], "open": ["C-45"], "says": ["10 days", "S-22"], "from": ["A-42.1"] } }
+  ]
+}

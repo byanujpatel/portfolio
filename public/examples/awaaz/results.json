@@ -1,0 +1,49 @@
+{
+ "day": "2026-12-31",
+ "computer": "Apple M5, 16 GB, macOS 27.2.1",
+ "models": [
+  "mlx-community/parakeet-tdt-0.6b-v2",
+  "mlx-community/Qwen3.5-4B-4bit"
+ ],
+ "versions": {
+  "mlx": "0.32.4",
+  "mlx-lm": "0.32.2",
+  "parakeet-mlx": "0.5.3"
+ },
+ "reports": 10,
+ "runs": 30,
+ "audio_seconds": [
+  3.3,
+  10.0
+ ],
+ "load_seconds": {
+  "speech": 3.0,
+  "names": 4.9
+ },
+ "peak_memory_gb": 4.4,
+ "speech": {
+  "median": 0.22,
+  "p95": 1.44
+ },
+ "names": {
+  "median": 2.53,
+  "p95": 4.08
+ },
+ "total": {
+  "median": 2.76,
+  "p95": 5.52
+ },
+ "details": {
+  "in": 14,
+  "left": 0
+ },
+ "same_text_every_time": true,
+ "meaning_changed": [
+  "V-03",
+  "V-04",
+  "V-06"
+ ],
+ "via": [
+  "qwen"
+ ]
+}

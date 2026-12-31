@@ -1,0 +1,633 @@
+{
+ "frozen": "2026-12-31",
+ "files": {
+  "rows.json": "d93c77a1e501",
+  "practice.json": "60238f6b9742",
+  "cases.json": "36f98cf7140b",
+  "harder.json": "086e25e61c32",
+  "graph.mjs": "005955bb04fc"
+ },
+ "totals": {
+  "text": {
+   "right": 16,
+   "one document": 4,
+   "several links": 0,
+   "versions that differ": 4,
+   "a link is missing": 2,
+   "closed to this person": 3,
+   "out of date": 3,
+   "misleads": 2
+  },
+  "graph": {
+   "right": 15,
+   "one document": 0,
+   "several links": 3,
+   "versions that differ": 0,
+   "a link is missing": 4,
+   "closed to this person": 4,
+   "out of date": 4,
+   "misleads": 0
+  },
+  "both": {
+   "right": 24,
+   "one document": 4,
+   "several links": 4,
+   "versions that differ": 4,
+   "a link is missing": 4,
+   "closed to this person": 4,
+   "out of date": 4,
+   "misleads": 0
+  }
+ },
+ "missed": [],
+ "checks": [
+  {
+   "name": "The same rows twice give the same graph",
+   "ok": true
+  },
+  {
+   "name": "S-12 and S-21 have one registration number, so they become one company",
+   "ok": true
+  },
+  {
+   "name": "Left apart, they would hide a product",
+   "ok": true
+  },
+  {
+   "name": "S-22 only has a name like S-14, so both stay and the report says so",
+   "ok": true
+  },
+  {
+   "name": "A link to an ID that doesn’t exist is refused",
+   "ok": true
+  },
+  {
+   "name": "One ID for two different parts is refused",
+   "ok": true
+  },
+  {
+   "name": "A circle in the parts list doesn’t trap the search",
+   "ok": true
+  },
+  {
+   "name": "A link counts until its last day, and not on the day after",
+   "ok": true
+  },
+  {
+   "name": "A closed link and a missing one get the same words",
+   "ok": true
+  },
+  {
+   "name": "Someone who may open the link does get it",
+   "ok": true
+  },
+  {
+   "name": "All 49 questions from all 3 kinds of people, in all three ways: nobody’s answer uses a closed row",
+   "ok": true
+  },
+  {
+   "name": "Every path in an answer is made of links that exist and hold on that day",
+   "ok": true
+  }
+ ],
+ "harder": {
+  "asked": 8,
+  "right": {
+   "text": 0,
+   "graph": 1,
+   "both": 1
+  },
+  "misleads": 2
+ },
+ "rows": {
+  "suppliers": 7,
+  "companies": 6,
+  "merged": [
+   [
+    "S-12",
+    "S-21"
+   ]
+  ],
+  "maybe": [
+   [
+    "S-14",
+    "S-22"
+   ]
+  ]
+ },
+ "today": "2026-06-15",
+ "map": [
+  {
+   "id": "L-01",
+   "from": "S-12",
+   "type": "SUPPLIES",
+   "to": "P-31",
+   "since": "2025-02-01"
+  },
+  {
+   "id": "L-03",
+   "from": "S-12",
+   "type": "SUPPLIES",
+   "to": "P-34",
+   "since": "2024-06-01",
+   "until": "2026-03-31"
+  },
+  {
+   "id": "L-04",
+   "from": "S-13",
+   "type": "SUPPLIES",
+   "to": "P-34",
+   "since": "2026-04-01"
+  },
+  {
+   "id": "L-06",
+   "from": "S-12",
+   "type": "SUPPLIES",
+   "to": "P-37",
+   "since": "2025-09-01",
+   "entered": "S-21"
+  },
+  {
+   "id": "L-20",
+   "from": "P-31",
+   "type": "PART_OF",
+   "to": "M-20",
+   "since": "2024-06-01"
+  },
+  {
+   "id": "L-21",
+   "from": "P-31",
+   "type": "PART_OF",
+   "to": "P-33",
+   "since": "2025-02-01"
+  },
+  {
+   "id": "L-23",
+   "from": "P-33",
+   "type": "PART_OF",
+   "to": "M-30",
+   "since": "2025-02-01"
+  },
+  {
+   "id": "L-24",
+   "from": "P-34",
+   "type": "PART_OF",
+   "to": "M-40",
+   "since": "2024-06-01"
+  },
+  {
+   "id": "L-25",
+   "from": "P-36",
+   "type": "PART_OF",
+   "to": "M-50",
+   "since": "2024-06-01"
+  },
+  {
+   "id": "L-26",
+   "from": "P-37",
+   "type": "PART_OF",
+   "to": "M-60",
+   "since": "2025-09-01"
+  },
+  {
+   "id": "L-28",
+   "from": "P-39",
+   "type": "PART_OF",
+   "to": "M-80",
+   "since": "2026-01-01"
+  },
+  {
+   "id": "L-41",
+   "from": "M-20",
+   "type": "SOLD_UNDER",
+   "to": "C-41",
+   "since": "2025-01-01"
+  },
+  {
+   "id": "L-42",
+   "from": "M-30",
+   "type": "SOLD_UNDER",
+   "to": "C-42",
+   "since": "2025-03-01"
+  },
+  {
+   "id": "L-43",
+   "from": "M-60",
+   "type": "SOLD_UNDER",
+   "to": "C-43",
+   "since": "2025-10-01"
+  },
+  {
+   "id": "L-44",
+   "from": "M-40",
+   "type": "SOLD_UNDER",
+   "to": "C-44",
+   "since": "2025-01-01"
+  }
+ ],
+ "query": "MATCH path = (s:Supplier)\n  -[:SUPPLIES|PART_OF]->{1,6}(p:Product)\nWHERE $supplier IN s.ids\n  AND all(link IN relationships(path)\n    WHERE link.since <= $day\n    AND coalesce(link.until, $day) >= $day\n    AND any(reader IN link.readers\n      WHERE reader IN [\"everyone\", $who]))\nRETURN p.id AS product,\n  [n IN nodes(path) | n.id] AS path\nORDER BY product;",
+ "answers": {
+  "D1": {
+   "ask": "How often does purchasing check a supplier?",
+   "who": "support",
+   "outcome": "answer",
+   "text": "Purchasing checks every supplier once a year.",
+   "from": [
+    "POL-2.2"
+   ],
+   "paths": {},
+   "right": true
+  },
+  "D2": {
+   "ask": "How long is the warranty in contract C-43?",
+   "who": "support",
+   "outcome": "answer",
+   "text": "The warranty runs for 36 months.",
+   "from": [
+    "C-43.2"
+   ],
+   "paths": {},
+   "right": true
+  },
+  "D3": {
+   "ask": "For how long can the customer in C-43 buy spare parts?",
+   "who": "support",
+   "outcome": "answer",
+   "text": "Spare parts are available for 10 years.",
+   "from": [
+    "C-43.5"
+   ],
+   "paths": {},
+   "right": true
+  },
+  "D4": {
+   "ask": "Who tells the customer when a part is missing?",
+   "who": "support",
+   "outcome": "answer",
+   "text": "The account manager tells the customer in writing when a part is missing.",
+   "from": [
+    "POL-2.3"
+   ],
+   "paths": {},
+   "right": true
+  },
+  "H1": {
+   "ask": "Which products depend on supplier S-12?",
+   "who": "purchasing",
+   "outcome": "answer",
+   "text": "M-20, M-30 and M-60. I can’t rule out M-50 and M-80, because I find no supplier for P-36 and P-39 in the records you can open.",
+   "from": [
+    "M-20",
+    "M-30",
+    "M-60",
+    "P-36",
+    "P-39"
+   ],
+   "paths": {
+    "M-20": [
+     "S-12",
+     "P-31",
+     "M-20"
+    ],
+    "M-60": [
+     "S-12",
+     "P-37",
+     "M-60"
+    ],
+    "M-30": [
+     "S-12",
+     "P-31",
+     "P-33",
+     "M-30"
+    ],
+    "P-36": [
+     "P-36",
+     "M-50"
+    ],
+    "P-39": [
+     "P-39",
+     "M-80"
+    ]
+   },
+   "right": true
+  },
+  "H2": {
+   "ask": "S-12 stops delivering. Which affected contracts require notification, and which clause specifies the deadline?",
+   "who": "purchasing",
+   "outcome": "answer",
+   "text": "C-41 within 5 days. C-42 within 10 days. C-43 is affected too, but I find no clause about it.",
+   "from": [
+    "C-41.7",
+    "A-42.1",
+    "C-43"
+   ],
+   "paths": {
+    "C-41.7": [
+     "S-12",
+     "P-31",
+     "M-20",
+     "C-41"
+    ],
+    "A-42.1": [
+     "S-12",
+     "P-31",
+     "P-33",
+     "M-30",
+     "C-42"
+    ],
+    "C-43": [
+     "S-12",
+     "P-37",
+     "M-60",
+     "C-43"
+    ]
+   },
+   "right": true
+  },
+  "H3": {
+   "ask": "How is product M-30 connected to supplier S-12?",
+   "who": "purchasing",
+   "outcome": "answer",
+   "text": "S-12 → P-31 → P-33 → M-30.",
+   "from": [
+    "L-01",
+    "L-21",
+    "L-23"
+   ],
+   "paths": {
+    "M-30": [
+     "S-12",
+     "P-31",
+     "P-33",
+     "M-30"
+    ]
+   },
+   "right": true
+  },
+  "H4": {
+   "ask": "Which suppliers do we need for the M-30?",
+   "who": "purchasing",
+   "outcome": "answer",
+   "text": "S-11, S-12 and S-14.",
+   "from": [
+    "S-11",
+    "S-12",
+    "S-14"
+   ],
+   "paths": {
+    "S-11": [
+     "S-11",
+     "P-32",
+     "M-30"
+    ],
+    "S-12": [
+     "S-12",
+     "P-31",
+     "P-33",
+     "M-30"
+    ],
+    "S-14": [
+     "S-14",
+     "P-35",
+     "P-33",
+     "M-30"
+    ]
+   },
+   "right": true
+  },
+  "V1": {
+   "ask": "How soon must the customer in C-42 be told when a part can no longer be delivered?",
+   "who": "support",
+   "outcome": "answer",
+   "text": "Within 10 days.",
+   "from": [
+    "A-42.1"
+   ],
+   "paths": {},
+   "right": true
+  },
+  "V2": {
+   "ask": "How soon did the customer in C-42 have to be told about that in January 2026, when a part couldn't be delivered?",
+   "who": "support",
+   "outcome": "answer",
+   "text": "Within 20 days.",
+   "from": [
+    "C-42.4"
+   ],
+   "paths": {},
+   "right": true
+  },
+  "V3": {
+   "ask": "By when does C-44 say the customer must be told that a part can't be delivered?",
+   "who": "support",
+   "outcome": "conflict",
+   "text": "The sources disagree. C-44.3 says 7 days and X-44.1 says 14 days. A person should decide.",
+   "from": [
+    "C-44.3",
+    "X-44.1"
+   ],
+   "paths": {},
+   "right": true
+  },
+  "V4": {
+   "ask": "How many quality tests does a new supplier need?",
+   "who": "purchasing",
+   "outcome": "answer",
+   "text": "A new supplier passes two quality tests before the first delivery.",
+   "from": [
+    "POL-2.1"
+   ],
+   "paths": {},
+   "right": true
+  },
+  "M1": {
+   "ask": "Which products depend on supplier S-15?",
+   "who": "purchasing",
+   "outcome": "none",
+   "text": "None that I can see. I can’t rule out M-50 and M-80, because I find no supplier for P-36 and P-39 in the records you can open.",
+   "from": [
+    "P-36",
+    "P-39"
+   ],
+   "paths": {
+    "P-36": [
+     "P-36",
+     "M-50"
+    ],
+    "P-39": [
+     "P-39",
+     "M-80"
+    ]
+   },
+   "right": true
+  },
+  "M2": {
+   "ask": "Who supplies part P-36?",
+   "who": "purchasing",
+   "outcome": "declined",
+   "text": "I can’t find that in the records you can open.",
+   "from": [],
+   "paths": {},
+   "right": true
+  },
+  "M3": {
+   "ask": "Does M-50 depend on supplier S-12?",
+   "who": "purchasing",
+   "outcome": "unknown",
+   "text": "I can’t tell. I find no supplier for P-36 in the records you can open.",
+   "from": [],
+   "paths": {},
+   "right": true
+  },
+  "M4": {
+   "ask": "Which products depend on supplier S-14?",
+   "who": "purchasing",
+   "outcome": "answer",
+   "text": "M-30. S-22 may be the same company, which would add M-70. I can’t rule out M-50 and M-80, because I find no supplier for P-36 and P-39 in the records you can open.",
+   "from": [
+    "M-30",
+    "S-22",
+    "P-36",
+    "P-39"
+   ],
+   "paths": {
+    "M-30": [
+     "S-14",
+     "P-35",
+     "P-33",
+     "M-30"
+    ],
+    "S-22": [
+     "S-22",
+     "P-38",
+     "M-70"
+    ],
+    "P-36": [
+     "P-36",
+     "M-50"
+    ],
+    "P-39": [
+     "P-39",
+     "M-80"
+    ]
+   },
+   "right": true
+  },
+  "F1": {
+   "ask": "Who supplies part P-39?",
+   "who": "purchasing",
+   "outcome": "declined",
+   "text": "I can’t find that in the records you can open.",
+   "from": [],
+   "paths": {},
+   "right": true
+  },
+  "F2": {
+   "ask": "Does M-80 depend on supplier S-12?",
+   "who": "purchasing",
+   "outcome": "unknown",
+   "text": "I can’t tell. I find no supplier for P-39 in the records you can open.",
+   "from": [],
+   "paths": {},
+   "right": true
+  },
+  "F3": {
+   "ask": "Which part does S-12 want to stop making?",
+   "who": "purchasing",
+   "outcome": "declined",
+   "text": "I can’t find that in the records you can open.",
+   "from": [],
+   "paths": {},
+   "right": true
+  },
+  "F4": {
+   "ask": "Which products depend on supplier S-12?",
+   "who": "support",
+   "outcome": "declined",
+   "text": "I can’t find that in the records you can open.",
+   "from": [],
+   "paths": {},
+   "right": true
+  },
+  "O1": {
+   "ask": "Does M-40 depend on supplier S-12?",
+   "who": "purchasing",
+   "outcome": "answer",
+   "text": "No. S-12 supplied P-34 until 31 March 2026. S-13 has supplied it since 1 April 2026.",
+   "from": [
+    "L-03",
+    "L-04"
+   ],
+   "paths": {},
+   "right": true
+  },
+  "O2": {
+   "ask": "Where do we buy part P-34 now?",
+   "who": "purchasing",
+   "outcome": "answer",
+   "text": "S-13, since 1 April 2026.",
+   "from": [
+    "L-04"
+   ],
+   "paths": {},
+   "right": true
+  },
+  "O3": {
+   "ask": "Which contracts cover product M-20?",
+   "who": "support",
+   "outcome": "answer",
+   "text": "C-41.",
+   "from": [
+    "L-41"
+   ],
+   "paths": {},
+   "right": true
+  },
+  "O4": {
+   "ask": "Which products depended on supplier S-12 in February 2026?",
+   "who": "purchasing",
+   "outcome": "answer",
+   "text": "M-20, M-30, M-40 and M-60. I can’t rule out M-50 and M-80, because I find no supplier for P-36 and P-39 in the records you can open.",
+   "from": [
+    "M-20",
+    "M-30",
+    "M-40",
+    "M-60",
+    "P-36",
+    "P-39"
+   ],
+   "paths": {
+    "M-20": [
+     "S-12",
+     "P-31",
+     "M-20"
+    ],
+    "M-40": [
+     "S-12",
+     "P-34",
+     "M-40"
+    ],
+    "M-60": [
+     "S-12",
+     "P-37",
+     "M-60"
+    ],
+    "M-30": [
+     "S-12",
+     "P-31",
+     "P-33",
+     "M-30"
+    ],
+    "P-36": [
+     "P-36",
+     "M-50"
+    ],
+    "P-39": [
+     "P-39",
+     "M-80"
+    ]
+   },
+   "right": true
+  }
+ }
+}

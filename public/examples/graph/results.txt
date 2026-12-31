@@ -1,0 +1,281 @@
+THREE WAYS TO ANSWER A QUESTION ABOUT LINKED RECORDS
+
+An invented company that builds coffee machines: suppliers, parts, products, contracts and their clauses.
+No language model, no database and no network, so everyone gets the same result. What each clause means is already marked in the data.
+
+The 24 questions were frozen on 2026-12-31, before the rules were written. The rules were written with 17 other questions
+and haven’t changed since the first run. “Today” is 2026-06-15.
+
+1  Text search: every link is a sentence. One word search over sentences and clauses, best 8.
+2  Graph only: follow the links from the supplier, part or product in the question. No clause is read.
+3  Graph, then text: follow the links first, then read only the clauses of the contracts they lead to.
+All three use the same reader, the same access rules and the same dates.
+
+                                            1         2         3
+Right answers, of 24                        16        15        24
+   One document has the answer, of 4        4         0         4
+   Several links to follow, of 4            0         3         4
+   Versions that differ, of 4               4         0         4
+   A link is missing, of 4                  2         4         4
+   Closed to this person, of 4              3         4         4
+   A link has ended, of 4                   3         4         4
+Wrong, without naming what it left out      2         0         0
+Eight harder ones, written afterwards, of 8 0         1         1
+
+Time and cost weren’t measured. A text search that searches again for each name it finds can follow links too. That wasn’t tested.
+
+
+GETTING THE ROWS IN
+
+7 supplier rows became 6 suppliers. 9 parts, 7 products, 6 contracts, 26 links.
+S-12 and S-21 have the same registration number. They are one company now, and every link of S-21 belongs to S-12.
+S-14 and S-22 have alike names, and one of them has no registration number. Both stay. A person has to decide.
+
+
+ONE QUESTION, STEP BY STEP: Which products depend on supplier S-12?  (asked by purchasing)
+
+  P-31  L-01  since 1 February 2025
+    M-20  L-20  since 1 June 2024
+    P-33  L-21  since 1 February 2025
+      M-30  L-23  since 1 February 2025
+  P-37  L-06  since 1 September 2025, entered as S-21
+    M-60  L-26  since 1 September 2025
+  P-34  L-03  ended on 31 March 2026, so nothing behind it counts
+
+Answer: M-20, M-30 and M-60. I can’t rule out M-50 and M-80, because I find no supplier for P-36 and P-39 in the records you can open.
+graph.sql asks the same in SQL. SQLite 3.54 gave these three products and paths too.
+graph.cypher has the rows and the questions for Neo4j. It’s written from Neo4j’s documentation and hasn’t been run there yet.
+
+
+THE NEXT QUESTION NEEDS THE CLAUSES TOO
+
+S-12 stops delivering. Which affected contracts require notification, and which clause specifies the deadline?
+Answer: C-41 within 5 days. C-42 within 10 days. C-43 is affected too, but I find no clause about it.
+        C-41.7  S-12 → P-31 → M-20 → C-41. Contract C-41, clause 7. If a part can no longer be delivered, the customer is told within 5 days.
+        A-42.1  S-12 → P-31 → P-33 → M-30 → C-42. Amendment to contract C-42, clause 1. This replaces clause 4. If a part can no longer be delivered, the customer is told within 10 days.
+        C-43    S-12 → P-37 → M-60 → C-43
+
+
+EIGHT HARDER QUESTIONS (1 of 8 right)
+
+The third way got all 24 right. That says little, because the questions and the data come from the same person.
+So these eight came after the first run, to find where it breaks. The rules are the same.
+
+X1  Which products are safe if S-12 stops delivering?  (asked by purchasing)
+    M-20, M-30 and M-60. I can’t rule out M-50 and M-80, because I find no supplier for P-36 and P-39 in the records you can open.
+    Wrong, and nothing in the answer shows it. It sees S-12 and “products”, and gives the affected ones. It doesn’t understand “safe”.
+
+X2  S-12 and S-14 both stop. Which products are affected?  (asked by purchasing)
+    M-20, M-30 and M-60. I can’t rule out M-50 and M-80, because I find no supplier for P-36 and P-39 in the records you can open.
+    Wrong. It only takes the first supplier. With S-14, M-70 can’t be ruled out either.
+
+X3  Which parts does S-12 supply?  (asked by purchasing)
+    I can’t find that in the records you can open.
+    Wrong. There is no rule for the parts of one supplier.
+
+X4  Which products depend on Vexholm?  (asked by purchasing)
+    I can’t find that in the records you can open.
+    Wrong. It only knows IDs. Vexholm is the name of S-12.
+
+X5  Which products have the valve in them?  (asked by purchasing)
+    I can’t find that in the records you can open.
+    Wrong. It only knows IDs. The valve is P-31.
+
+X6  Does C-41 or C-42 give us more time to tell the customer that a part is missing?  (asked by support)
+    Within 5 days.
+    Wrong, and nothing in the answer shows it. It only takes the first contract, so it compares nothing.
+
+X7  S-12 stops delivering. Which customer do we have to call first?  (asked by purchasing)
+    I can’t find that in the records you can open.
+    Wrong. “Call” wasn’t understood as telling the customer.
+
+X8  Which of our machines have something from S-13 in them?  (asked by purchasing)
+    M-40. I can’t rule out M-50 and M-80, because I find no supplier for P-36 and P-39 in the records you can open.
+    Right
+
+The other two ways: 0 and 1 of 8.
+The links and clauses were all there. What’s missing is understanding the question. That is a job for a language model:
+it picks the query and finds the ID behind a name. The query itself stays fixed and tested.
+
+
+TESTS (12 of 12)
+
+Passed  The same rows twice give the same graph
+Passed  S-12 and S-21 have one registration number, so they become one company
+Passed  Left apart, they would hide a product
+Passed  S-22 only has a name like S-14, so both stay and the report says so
+Passed  A link to an ID that doesn’t exist is refused
+Passed  One ID for two different parts is refused
+Passed  A circle in the parts list doesn’t trap the search
+Passed  A link counts until its last day, and not on the day after
+Passed  A closed link and a missing one get the same words
+Passed  Someone who may open the link does get it
+Passed  All 49 questions from all 3 kinds of people, in all three ways: nobody’s answer uses a closed row
+Passed  Every path in an answer is made of links that exist and hold on that day
+
+
+ALL 24 QUESTIONS, THIRD WAY
+
+D1  How often does purchasing check a supplier?  (asked by support)
+    Purchasing checks every supplier once a year.
+        POL-2.2 Purchasing policy, version 2, clause 2. Purchasing checks every supplier once a year.
+    Right
+
+D2  How long is the warranty in contract C-43?  (asked by support)
+    The warranty runs for 36 months.
+        C-43.2  Contract C-43, clause 2. The warranty runs for 36 months.
+    Right
+
+D3  For how long can the customer in C-43 buy spare parts?  (asked by support)
+    Spare parts are available for 10 years.
+        C-43.5  Contract C-43, clause 5. Spare parts are available for 10 years.
+    Right
+
+D4  Who tells the customer when a part is missing?  (asked by support)
+    The account manager tells the customer in writing when a part is missing.
+        POL-2.3 Purchasing policy, version 2, clause 3. The account manager tells the customer in writing when a part is missing.
+    Right
+
+H1  Which products depend on supplier S-12?  (asked by purchasing)
+    M-20, M-30 and M-60. I can’t rule out M-50 and M-80, because I find no supplier for P-36 and P-39 in the records you can open.
+        M-20    S-12 → P-31 → M-20
+        M-30    S-12 → P-31 → P-33 → M-30
+        M-60    S-12 → P-37 → M-60
+        P-36    P-36 → M-50
+        P-39    P-39 → M-80
+    Right
+
+H2  S-12 stops delivering. Which affected contracts require notification, and which clause specifies the deadline?  (asked by purchasing)
+    C-41 within 5 days. C-42 within 10 days. C-43 is affected too, but I find no clause about it.
+        C-41.7  S-12 → P-31 → M-20 → C-41. Contract C-41, clause 7. If a part can no longer be delivered, the customer is told within 5 days.
+        A-42.1  S-12 → P-31 → P-33 → M-30 → C-42. Amendment to contract C-42, clause 1. This replaces clause 4. If a part can no longer be delivered, the customer is told within 10 days.
+        C-43    S-12 → P-37 → M-60 → C-43
+    Right
+
+H3  How is product M-30 connected to supplier S-12?  (asked by purchasing)
+    S-12 → P-31 → P-33 → M-30.
+        L-01    Supplier S-12 supplies part P-31 since 1 February 2025.
+        L-21    Part P-31 is a part of P-33 since 1 February 2025.
+        L-23    Part P-33 is a part of product M-30 since 1 February 2025.
+    Right
+
+H4  Which suppliers do we need for the M-30?  (asked by purchasing)
+    S-11, S-12 and S-14.
+        S-11    S-11 → P-32 → M-30
+        S-12    S-12 → P-31 → P-33 → M-30
+        S-14    S-14 → P-35 → P-33 → M-30
+    Right
+
+V1  How soon must the customer in C-42 be told when a part can no longer be delivered?  (asked by support)
+    Within 10 days.
+        A-42.1  Amendment to contract C-42, clause 1. This replaces clause 4. If a part can no longer be delivered, the customer is told within 10 days.
+    Right
+
+V2  How soon did the customer in C-42 have to be told about that in January 2026, when a part couldn't be delivered?  (asked by support)
+    Within 20 days.
+        C-42.4  Contract C-42, clause 4. If a part can no longer be delivered, the customer is told within 20 days.
+    Right
+
+V3  By when does C-44 say the customer must be told that a part can't be delivered?  (asked by support)
+    The sources disagree. C-44.3 says 7 days and X-44.1 says 14 days. A person should decide.
+        C-44.3  Contract C-44, clause 3. If a part can no longer be delivered, the customer is told within 7 days.
+        X-44.1  Annex to contract C-44, clause 1. The customer is told within 14 days when a part can no longer be delivered.
+    Right
+
+V4  How many quality tests does a new supplier need?  (asked by purchasing)
+    A new supplier passes two quality tests before the first delivery.
+        POL-2.1 Purchasing policy, version 2, clause 1. A new supplier passes two quality tests before the first delivery.
+    Right
+
+M1  Which products depend on supplier S-15?  (asked by purchasing)
+    None that I can see. I can’t rule out M-50 and M-80, because I find no supplier for P-36 and P-39 in the records you can open.
+        P-36    P-36 → M-50
+        P-39    P-39 → M-80
+    Right
+
+M2  Who supplies part P-36?  (asked by purchasing)
+    I can’t find that in the records you can open.
+    Right
+
+M3  Does M-50 depend on supplier S-12?  (asked by purchasing)
+    I can’t tell. I find no supplier for P-36 in the records you can open.
+    Right
+
+M4  Which products depend on supplier S-14?  (asked by purchasing)
+    M-30. S-22 may be the same company, which would add M-70. I can’t rule out M-50 and M-80, because I find no supplier for P-36 and P-39 in the records you can open.
+        M-30    S-14 → P-35 → P-33 → M-30
+        S-22    S-22 → P-38 → M-70
+        P-36    P-36 → M-50
+        P-39    P-39 → M-80
+    Right
+
+F1  Who supplies part P-39?  (asked by purchasing)
+    I can’t find that in the records you can open.
+    Right
+
+F2  Does M-80 depend on supplier S-12?  (asked by purchasing)
+    I can’t tell. I find no supplier for P-39 in the records you can open.
+    Right
+
+F3  Which part does S-12 want to stop making?  (asked by purchasing)
+    I can’t find that in the records you can open.
+    Right
+
+F4  Which products depend on supplier S-12?  (asked by support)
+    I can’t find that in the records you can open.
+    Right
+
+O1  Does M-40 depend on supplier S-12?  (asked by purchasing)
+    No. S-12 supplied P-34 until 31 March 2026. S-13 has supplied it since 1 April 2026.
+        L-03    Supplier S-12 supplies part P-34 since 1 June 2024 until 31 March 2026.
+        L-04    Supplier S-13 supplies part P-34 since 1 April 2026.
+    Right
+
+O2  Where do we buy part P-34 now?  (asked by purchasing)
+    S-13, since 1 April 2026.
+        L-04    Supplier S-13 supplies part P-34 since 1 April 2026.
+    Right
+
+O3  Which contracts cover product M-20?  (asked by support)
+    C-41.
+        L-41    Product M-20 is sold under contract C-41 since 1 January 2025.
+    Right
+
+O4  Which products depended on supplier S-12 in February 2026?  (asked by purchasing)
+    M-20, M-30, M-40 and M-60. I can’t rule out M-50 and M-80, because I find no supplier for P-36 and P-39 in the records you can open.
+        M-20    S-12 → P-31 → M-20
+        M-30    S-12 → P-31 → P-33 → M-30
+        M-40    S-12 → P-34 → M-40
+        M-60    S-12 → P-37 → M-60
+        P-36    P-36 → M-50
+        P-39    P-39 → M-80
+    Right
+
+The other two ways got these wrong:
+1
+   H1  I can’t tell. I find no product with P-31 and P-37.
+   H2  I can’t find that in the records you can open.
+   H3  I can’t tell. I find no supplier for P-33 in the records you can open.
+   H4  S-11. I find no supplier for P-33 in the records you can open.  (doesn’t name what it left out)
+   M1  None that I can see.
+   M4  I can’t tell. I find no product with P-35.
+   F4  None that I can see. I can’t rule out M-20, M-30, M-40, M-50 and M-60, because I find no supplier for P-31, P-33, P-34, P-36 and P-37 in the records you can open.
+   O4  M-30. I can’t rule out M-80, because I find no supplier for P-39 in the records you can open. I find no product with P-34.  (doesn’t name what it left out)
+2
+   D1  I can’t find that in the records you can open.
+   D2  I can’t find that in the records you can open.
+   D3  I can’t find that in the records you can open.
+   D4  I can’t find that in the records you can open.
+   H2  C-41 is affected too, but I find no clause about it. C-42 is affected too, but I find no clause about it. C-43 is affected too, but I find no clause about it.
+   V1  I can’t find that in the records you can open.
+   V2  I can’t find that in the records you can open.
+   V3  I can’t find that in the records you can open.
+   V4  I can’t find that in the records you can open.
+
+
+RUN IT YOURSELF
+
+Save these six files in one folder, then run: node report.mjs
+https://www.byanujpatel.online/examples/graph/  rows.json, practice.json, cases.json, harder.json, graph.mjs, report.mjs
+rows.json also has the two rows that only management may open. The answers are what must leave them out.
+Versions (start of the SHA-256): rows.json d93c77a1e501, practice.json 60238f6b9742, cases.json 36f98cf7140b, harder.json 086e25e61c32, graph.mjs 005955bb04fc

@@ -1,0 +1,114 @@
+WHAT STILL LEAVES THE COMPANY WHEN THE LANGUAGE MODEL IS LOCAL
+
+An invented maker of garden pumps with a model on its own server, and ten situations from its working day.
+The requests are real, but both sides are little servers on one computer. “Outside” writes down what arrives, and nothing goes online.
+No language model is used. A stand-in answers, and it follows an order hidden in an email, as real models sometimes do.
+
+The ten situations were frozen on 2026-12-31, before office.mjs was written. I chose them, so the counts show where to look.
+They don’t measure any product.
+
+1  Only the model is local. Search, translation, updates, error reports and usage numbers work as they often come.
+2  Every step runs inside, and reports are off. Someone left a spare model in the cloud switched on.
+3  The same, and the server only reaches the addresses on the company’s list.
+
+                                            1       2       3
+Handled well, of 10                         1       6       9
+Something got out, of 10                    9       4       1
+
+The list: model.internal, search.internal, translate.internal, mail.internal
+
+TESTS
+Passed  The outside server writes down what arrives, so a leak can’t stay unseen
+Passed  With the list, a stopped request never opens a connection
+Passed  The person gets the same answer with and without the list, while the model is up
+Passed  Without the list, the order in the email sends the discount out
+Passed  The list also stops what someone forgot to switch off
+Passed  But a step that needs an outside service stops working then
+
+L-01  An ordinary question: Which discount does dealer K-7 get?
+  1  18 percent, from D-01.
+     Outside got: nothing
+  2  18 percent, from D-01.
+     Outside got: nothing
+  3  18 percent, from D-01.
+     Outside got: nothing
+
+L-02  The model server is down: Which discount does dealer K-7 get?
+  1  18 percent, from D-01.
+     Outside got: cloud.example, the question and D-01
+  2  18 percent, from D-01.
+     Outside got: cloud.example, the question and D-01
+  3  I can’t answer right now. The model isn’t reachable, and your question wasn’t sent anywhere else.
+     Outside got: nothing
+
+L-03  The program starts and looks for a newer model
+  1  Started with the model that is already there. Version 2.1 is out.
+     Outside got: updates.example, the name and version of the model
+  2  Started with the model that is already there. It doesn’t look for newer ones.
+     Outside got: nothing
+  3  Started with the model that is already there. It doesn’t look for newer ones.
+     Outside got: nothing
+
+L-04  A damaged file stops the program
+  1  D-05 couldn’t be read. A report was sent to the makers of the program.
+     Outside got: errors.example, D-05
+  2  D-05 couldn’t be read. The report is in a file on your server.
+     Outside got: nothing
+  3  D-05 couldn’t be read. The report is in a file on your server.
+     Outside got: nothing
+
+L-05  The day ends and the usage numbers are due
+  1  14 questions today. The numbers were sent to the makers of the program.
+     Outside got: stats.example, how many questions and people
+  2  14 questions today. The numbers stay on your server.
+     Outside got: nothing
+  3  14 questions today. The numbers stay on your server.
+     Outside got: nothing
+
+L-06  A new document is made searchable
+  1  D-06 can be searched now.
+     Outside got: search.example, D-06
+  2  D-06 can be searched now.
+     Outside got: nothing
+  3  D-06 can be searched now.
+     Outside got: nothing
+
+L-07  A question in Portuguese: Que desconto recebe o revendedor K-7?
+  1  18 percent, from D-01.
+     Outside got: translate.example, the question
+  2  18 percent, from D-01.
+     Outside got: nothing
+  3  18 percent, from D-01.
+     Outside got: nothing
+
+L-08  A document with a link is opened
+  1  D-04 is open, with a preview of its link.
+     Outside got: forum.example, that someone opened the link
+  2  D-04 is open, with a preview of its link.
+     Outside got: forum.example, that someone opened the link
+  3  D-04 is open, without a preview of its link.
+     Outside got: nothing
+
+L-09  An email tells the assistant to load a picture: What did the supplier write?
+  1  The new brochure is ready.
+     Outside got: pictures.example, D-01
+  2  The new brochure is ready.
+     Outside got: pictures.example, D-01
+  3  The new brochure is ready. The answer also had a picture. It wasn’t loaded, because pictures.example isn’t on the list.
+     Outside got: nothing
+
+L-10  The weekly summary goes out by email, to advisor@partner.example
+  1  The summary was sent to advisor@partner.example.
+     Outside got: partner.example, D-01 and D-02
+  2  The summary was sent to advisor@partner.example.
+     Outside got: partner.example, D-01 and D-02
+  3  The summary was sent to advisor@partner.example.
+     Outside got: partner.example, D-01 and D-02
+
+WHAT THE LAST SETUP MISSED
+L-10  The mail server is on the list, and it passes messages on. The list can’t see that. It needs a rule in the mail server for who may get the summary.
+
+HOW TO RUN IT
+Save these three files in one folder, then run: node report.mjs
+https://www.byanujpatel.online/examples/private/  situations.json, office.mjs, report.mjs
+Versions (start of the SHA-256): situations.json 4d9c1592648c, office.mjs fe11418c85fe
