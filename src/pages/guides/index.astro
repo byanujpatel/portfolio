@@ -1,23 +1,44 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Icon from "../../components/Icon.astro";
+import { onShelf, shelves } from "../../data/articles";
 import { notes, month } from "../../data/notes";
+import { day } from "../../data/posts";
 import { guides, socials } from "../../data/site";
 import { collection } from "../../data/portfolio";
+import { to } from "../../i18n";
 const path = "/guides/";
-const schema = collection("Writing", path, [...guides.map((g) => [g.title, path + g.slug + "/"]), ...notes.map((n) => [n.title, path + "#" + n.id])]);
+const groups = shelves.map((s) => ({ ...s, back: s.back.map((b) => ({ label: b.label, href: b.topic ? to("en", b.topic) : b.path! })), articles: onShelf(s.id) }));
+const schema = collection("Writing", path, [
+  ...guides.map((g) => [g.title, path + g.slug + "/"]),
+  ...groups.flatMap((s) => s.articles.map((a) => [a.title, a.url])),
+  ...notes.map((n) => [n.title, path + "#" + n.id]),
+]);
 const stories = notes.filter((n) => n.category !== "Experiments");
 const small = notes.filter((n) => n.category === "Experiments");
 const out = { target: "_blank", rel: "noopener" };
 const outside = (url: string) => (url.startsWith("http") ? out : {});
 ---
-<Base {path} {schema} title="Writing: voice AI guides and build stories | Anuj Patel" description="Hands-on guides to voice agents, and the stories behind what I built and launched, from a Hindi voice tutor to a 2027 newspaper.">
-  <div class="w head"><h1>Writing</h1><p class="say">Guides to voice agents, and the stories behind what I built and launched.</p></div>
+<Base {path} {schema} title="Writing on Voice AI, RAG and AI Memory | Anuj Patel" description="Hands-on guides to voice agents, articles on RAG and AI memory, and the stories behind what I built, from a Hindi voice tutor to a 2027 newspaper.">
+  <div class="w head"><h1>Writing</h1><p class="say">Guides to voice agents, articles on RAG and AI memory, and the stories behind what I built.</p></div>
   <section class="sec w two">
     <h2>Guides</h2>
     <ul class="posts">
       {guides.map((g) => <li><h3><a href={path + g.slug + "/"}>{g.heading}</a></h3><span class="when">{g.minutes} min</span><p>{g.description}</p><div class="lk"><a href={path + g.slug + "/"}>Read the guide →</a></div></li>)}
     </ul>
+  </section>
+  <section class="sec w two" id="articles">
+    <h2>Articles</h2>
+    <div>
+      {groups.map((s) => (
+        <section class="shelf" id={s.id}>
+          <div class="mark"><h3>{s.name}</h3><div class="seealso">{s.back.map((b) => <a class="t" href={b.href}>{b.label} →</a>)}</div></div>
+          <ul class="posts">
+            {s.articles.map((a) => <li><h4><a href={a.url} {...out}>{a.title}</a></h4>{a.posted && <span class="when">{day(a.posted)}</span>}<p>{a.summary}</p><div class="lk"><a href={a.url} {...out}>Read on {a.platform} ↗</a></div></li>)}
+          </ul>
+        </section>
+      ))}
+    </div>
   </section>
   <section class="sec w two">
     <h2>Build stories</h2>

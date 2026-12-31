@@ -2,7 +2,9 @@
 import Base from "../../layouts/Base.astro";
 import Experience from "../../components/Experience.astro";
 import ProjectRow from "../../components/ProjectRow.astro";
+import { onShelf } from "../../data/articles";
 import { applications, rolePath, crumbs, personId } from "../../data/portfolio";
+import { day } from "../../data/posts";
 import { findProject } from "../../data/projects";
 import { site, socials, go } from "../../data/site";
 export function getStaticPaths() {
@@ -31,6 +33,12 @@ const schema = { "@graph": [{ "@type": "WebPage", name: title, url: site.url + p
       <div class="top"><h2>Projects to look at first</h2><a class="t" href="/projects/">All projects by stack</a></div>
       <div class="near">{job.projects.map(findProject).map((p) => <ProjectRow {p} />)}</div>
     </section>
+    {job.reading && (
+      <section class="sec w two">
+        <h2>What I wrote about it</h2>
+        <ul class="latest">{onShelf(job.reading).map((a) => <li><a href={a.url} target="_blank" rel="noopener"><b>{a.title}</b> <span>{a.platform}{a.posted && ", " + day(a.posted)}</span></a></li>)}</ul>
+      </section>
+    )}
     <section class="sec w two"><h2>Experience</h2><div><Experience brief /></div></section>
   </article>
 </Base>

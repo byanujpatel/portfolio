@@ -9,6 +9,7 @@ const site = "https://www.byanujpatel.online";
 
 // Puts the day each page's words last changed into the sitemap. Google and Bing use these dates only while they are true,
 // so a page gets a new one when its text differs from the last build. Commit src/data/changed.json with your change.
+// The other languages of a page go in too, so Google learns about them before it has read every page again.
 const pageDates = {
   name: "page-dates",
   hooks: {
@@ -29,7 +30,10 @@ const pageDates = {
           .replace(/\s+/g, " ");
         const print = createHash("sha256").update(words).digest("hex").slice(0, 12);
         after[path] = { on: before[path]?.print === print ? before[path].on : today, print };
-        return `${loc}<lastmod>${after[path].on}</lastmod>`;
+        const languages = [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)]
+          .map(([, lang, href]) => `<xhtml:link rel="alternate" hreflang="${lang}" href="${href}"/>`)
+          .join("");
+        return `${loc}<lastmod>${after[path].on}</lastmod>${languages}`;
       });
       writeFileSync(map, dated);
       writeFileSync(saved, JSON.stringify(after, null, 2) + "\n");

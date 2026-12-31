@@ -28,24 +28,28 @@ Astro site (not Next.js), deployed on Vercel. Pages are static; only `src/pages/
 - English, German (Sie), French (vous), Spanish (tú), Italian (tu), Dutch (je), Brazilian Portuguese (você), Japanese, Korean and Indonesian (Anda). No Arabic and no Chinese (Anuj, 2026-12-30).
 - Five pages in each: home, hire, voice, automation and apps. My story, the guides, the projects and the role pages stay in English.
 - The words are in `src/i18n/<language>.ts`, one file a language with the same shape (`words.ts`). When you change one of these pages, change it in all ten. English pages keep their words in `src/pages/`, except the hiring page (`en.ts`).
-- Addresses are in `slugs` in `src/i18n/index.ts`. Once live, an address only changes with a redirect in `vercel.json`.
-- `{reach}` becomes the impressions number the way that language writes it. In Japanese headlines `|` marks where a line may break. `headline()` turns a headline into HTML, and `bare()` cleans text for titles, descriptions and schema.
+- Addresses are in `src/i18n/routes.ts`. Link with `to(lang, topic)`: it goes to the topic’s own page once `published` says that page is live, and to a section of an older page until then. Once live, an address only changes with a redirect in `vercel.json`.
+- Offers, sections, reasons and projects have a name (`hire.offers.memory`, `automation.sections.graph`), never a position in a list. The check stops the build check when one language lacks one.
+- In Japanese headlines `|` marks where a line may break. `headline()` turns a headline into HTML, and `bare()` cleans text for titles, descriptions and schema.
 - Titles are 62 characters at most and descriptions 162. A Japanese or Korean character counts as two.
 - `/` always serves the English default. The five multilingual pages offer a matching translation based on an explicit selection (cookie `lang`) or browser preference. English-only pages label the destinations as homepages. Keep this behavior when adding languages.
 - Calls and messages are in English, and every hiring page says so.
-- To add a language: a file in `src/i18n/`, its lines in `src/i18n/index.ts`, its pages in `public/llms.txt`, then `npm run art:share` and the page count in `scripts/check-portfolio.mjs`.
+- To add a language: a file in `src/i18n/`, its lines in `src/i18n/index.ts` and `routes.ts`, its answers in `src/data/answers.ts`, its pages in `public/llms.txt` and `scripts/routes.txt`, then `npm run art:share`.
 
 ## How the site is put together
-- **Projects live in `src/data/projects.ts`.** One entry feeds the home page (the first four, then a button for the rest, so the order in the file matters), `/projects/` (sorted by stack, with the filter), its own page, the chat, `/llms-full.txt` and the `/go/<slug>-demo|code/` links. Facts come from each repository's code. To add one: add the entry, a screenshot in `public/shots/`, an excerpt in `src/excerpts/`, a card in `scripts/social.mjs`, and its line in `public/llms.txt`; then raise the page count in `scripts/check-portfolio.mjs`.
+- **Projects live in `src/data/projects.ts`.** One entry feeds the home page (the first four, then a button for the rest, so the order in the file matters), `/projects/` (sorted by stack, with the filter), its own page, the chat, `/llms-full.txt` and the `/go/<slug>-demo|code/` links. Facts come from each repository's code. To add one: add the entry, a screenshot in `public/shots/`, an excerpt in `src/excerpts/`, a card in `scripts/social.mjs`, and its line in `public/llms.txt`; then its address in `scripts/routes.txt` and its services in `src/components/ProjectNext.astro`.
 - Say "code on GitHub", not "open source": the project repositories have no licence file.
 - The translation platform is private client work: its numbers are fine, its code and how it works are not. No résumé on the site.
 - Smriti has no live link. The Daily You launch giveaway is closed.
 - Awaaz: set `apk` on its entry once the Android file is public on GitHub. The buttons and install steps change by themselves.
-- All 69 pages share `src/layouts/Base.astro` and `src/styles/site.css`. Role pages are in `src/data/portfolio.ts`.
+- All pages share `src/layouts/Base.astro` and `src/styles/site.css`. Role pages are in `src/data/portfolio.ts`.
 - "Latest posts" on the home page (`src/data/posts.ts`) shows three: the newest guide, then the newest posts from `src/data/notes.ts` and Substack. To add a post, add a note with the link and the day it went out.
 - Experience: `short` is the home and role page line, `text` the full one on `/my-story/`. Both say what he did.
 - Phones and iPads: a stand-alone link needs a 44px tap area. Small ones get it from the `::after` rule in the `(max-width: 960px), (pointer: coarse)` block of `site.css`. The header folds into a Menu button at 1080px, because German and French words are longer.
-- The impressions number is `reach` in `site.ts`. The everyday uses on the home page are `daily` in the same file.
-- The chat (`src/pages/api/ask.ts`) answers in the visitor's language. It gets the approved sentence about the translation platform from `hire.jobs[0]`, and keeps the tools he offers apart from past work. Try a few questions after changing its rules.
-- Run `npm run art:share` after changing share titles or pictures (`npm run art:share -- de- vani` redraws only those), then `npm run build` and `npm run check:portfolio`.
+- No impressions or follower numbers on the site: the 350K+ had no evidence on file and is gone (2026-12-31). The LinkedIn post with 97K stays on the Developer Advocate page. The everyday uses on the home page are `daily` in `site.ts`.
+- Every project and offer shows what is public (`workStatus` in `src/data/hire.ts`): demo, code, private team work, or an offer without a public project. Change the status when the proof changes, never before.
+- Articles on Medium and Substack are in `src/data/articles.ts`. A service shows two at most.
+- The chat (`src/pages/api/ask.ts`) answers in the visitor's language. It gets the approved sentence about the translation platform from `hire.jobs[0]`, and keeps the tools he offers apart from past work. Ten sensitive questions (private clients, government, cost, what a project really does) get a checked answer from `src/data/answers.ts` without asking the model. Run `npm run check:chat` after changing either file.
+- Run `npm run art:share` after changing share titles or pictures (`npm run art:share -- de- vani` redraws only those), then `npm run build` and the checks.
+- Checks, each on the last build: `check:portfolio` (addresses, languages, schema, links, compared with the list in `scripts/routes.txt`, which is written by hand), `check:chat`, `check:posts`, `check:journeys` (clicks from home to the call in every language) and `check:screens` (five widths, keyboard, no JavaScript, no pictures). `npm run serve` shows the last build, `npm run lab -- <file.csv>` measures speed on a slow phone.
 - Local review: `npm run dev -- --host 127.0.0.1 --port 4321`. Keep publishing, Git pushes and IndexNow submissions separate from local review.

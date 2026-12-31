@@ -28,7 +28,7 @@ const code = (file) => ({ code: file });
 const cards = {
   home: ["I build voice agents and<br>automate workflows.", "", { row: true }],
   projects: ["Projects by stack", "Find the tool you use. The code is on GitHub.", { row: true }],
-  guides: ["Writing", "Guides to voice agents, and build stories.", part(2)],
+  guides: ["Writing", "Voice agents, RAG, AI memory and build stories.", part(2)],
   "my-story": ["My story", "How I got from agriculture to AI.", { photo: "/images/desk-in-the-mountains.webp" }],
   vani: ["Vani", "A Hindi-English voice tutor built with LiveKit and Sarvam AI.", "vani"],
   awaaz: ["Awaaz", "Report a problem by voice, without giving your name.", { photo: "/shots/awaaz-talk.webp", at: "56% 0" }],
@@ -56,7 +56,7 @@ const cards = {
 const whole = (t) => t.replaceAll("|", "<wbr>").replace(/\S+-\S+/g, '<span class="nb">$&</span>');
 for (const lang of localLangs) {
   const { ui, home, hire, voice, automation, apps } = locals[lang];
-  const quick = home.reasons[0][1]; // "A working prototype in 2–3 days."
+  const quick = home.reasons.quick[1]; // "A working prototype in 2–3 days."
   const add = (key, ...card) => (cards[shareName(lang, key)] = [...card, about[lang].html]);
   add("home", whole(home.h1), "", { row: true });
   add("hire", whole(hire.h1), ui.open, { photo: "/shots/awaaz-talk.webp", at: "56% 0" });

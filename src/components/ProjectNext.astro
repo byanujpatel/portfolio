@@ -1,27 +1,29 @@
 ---
+// Below each project: the service it shows, and how to hire him for one like it.
 import { go } from "../data/site";
+import { pagePath, to, type Topic } from "../i18n";
 const { slug } = Astro.props as { slug: string };
-const services: Record<string, [string, string]> = {
-  vani: ["Build a voice agent", "/voice-ai-agents/"],
-  smriti: ["Search private documents with RAG", "/ai-automation/#rag"],
-  awaaz: ["Run AI on your own hardware", "/ai-automation/#private-ai"],
-  alphaaudit: ["Build an agent workflow", "/ai-mvp-development/#agents"],
-  "the-daily-you": ["Build a website", "/ai-mvp-development/#websites"],
-  avsar: ["Develop a web app", "/ai-mvp-development/#websites"],
-  "jan-aushadhi-sugam": ["Build an AI app", "/ai-mvp-development/"],
-  "ingredient-analyser": ["Build an AI app", "/ai-mvp-development/"],
-  healthlabel: ["Extract data from documents", "/ai-automation/"],
-  "content-repurposing-engine": ["Automate a workflow", "/ai-automation/"],
-  "trendchain-ai": ["Automate a workflow", "/ai-automation/"],
+const services: Record<string, [label: string, topic: Topic][]> = {
+  vani: [["Build a voice agent", "voice"]],
+  smriti: [["Build an assistant that remembers", "memory"], ["Search private documents with RAG", "rag"]],
+  awaaz: [["Run AI on your own hardware", "private-ai"]],
+  alphaaudit: [["Build an agent workflow", "agents"]],
+  "the-daily-you": [["Build a website", "websites"]],
+  avsar: [["Develop a web app", "websites"]],
+  "jan-aushadhi-sugam": [["Build an AI app", "apps"]],
+  "ingredient-analyser": [["Build an AI app", "apps"]],
+  healthlabel: [["Extract data from documents", "automation"]],
+  "content-repurposing-engine": [["Automate a workflow", "automation"]],
+  "trendchain-ai": [["Automate a workflow", "automation"]],
 };
-const [label, href] = services[slug];
+if (!services[slug]) throw new Error(`Say which service ${slug} shows, in ProjectNext.astro.`);
 ---
 <nav class="build-next" aria-label="Related services">
   {slug === "vani" && <h2>Need a Hindi-English voice agent?</h2>}
   <div class="seealso">
-    <a class="t" href={href}>{label}</a>
+    {services[slug].map(([label, topic]) => <a class="t" href={to("en", topic)}>{label}</a>)}
     {slug === "vani" && <a class="t" href="/guides/voice-ai-agents-indian-languages/">How Vani switches languages</a>}
-    <a class="t" href="/freelance-ai-engineer/">Hire me</a>
+    <a class="t" href={pagePath("en", "hire")}>Hire me</a>
     {slug === "vani" && <a class="t" href={go("call")} target="_blank" rel="noopener">Book a free 15-minute call</a>}
   </div>
 </nav>

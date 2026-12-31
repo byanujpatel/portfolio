@@ -1,9 +1,10 @@
 import type { APIRoute } from "astro";
-import { site, socials, client, experience, faqs, journey, offClock, now, reach, guides, dailyYou } from "@/data/site";
-import { offers, specialtyTargets } from "@/data/hire";
+import { site, socials, client, experience, faqs, journey, offClock, now, guides, dailyYou } from "@/data/site";
+import { checkedAnswer, languageOf, serviceAnswer } from "@/data/answers";
+import { offerIds, offers, sectionIds, sections } from "@/data/hire";
 import { plain, projects, projectPath, toolId, toolIndex } from "@/data/projects";
 import { applications, rolePath } from "@/data/portfolio";
-import { about, bare, langs, pagePath, words, type Lang } from "@/i18n";
+import { about, bare, langs, pagePath, to, words, type Lang } from "@/i18n";
 
 export const prerender = false;
 
@@ -24,8 +25,7 @@ const asked = (q: string) => {
 // Whole questions, so renaming one in site.ts stops the build instead of breaking the chat.
 const told = (question: (typeof faqs)[number]["q"]) => faqs.find((f) => f.q === question)!.a;
 const { hire } = words.en;
-const reason = (name: string) => hire.reasons.find(([n]) => n === name)![1];
-const content = `He makes demos, guides and launch videos, and posts about what he builds on LinkedIn and X. ${reach} impressions so far, on his own and clients’ accounts.`;
+const content = "He makes demos, guides and launch videos, and posts about what he builds on LinkedIn and X.";
 
 // The free Groq plan allows 8,000 tokens a minute, so each question gets a short base
 // plus only the details it asks about. Addresses are in the visitor’s language where there is one.
@@ -39,18 +39,18 @@ function knowledge(question: string, lang: Lang) {
 - Wants a remote role as: ${applications.map((a) => a.title).join(", ")}. Page: ${page(rolePath(applications[0].slug))}
 
 HIRING HIM (freelance or on contract; proof, questions and booking: ${page(pagePath(lang, "hire"))})
-${hire.offers.map(([name], i) => `- ${name}: ${offers[i].tools.join(", ")}`).join("\n")}
-- Vapi, Retell AI, Twilio, ElevenLabs, n8n, Make and WhatsApp chatbots: he takes on projects with them. None of his public projects uses them yet.
-- He offers websites, on-premises deployment, on-device inference and LLM fine-tuning. No published fine-tuning results or phone-only model benchmarks. Awaaz runs Parakeet and Qwen on a Mac hub with Android clients. AlphaAudit is a LangGraph workflow.
+${offerIds.map((id) => `- ${hire.offers[id][0]}: ${offers[id].tools.join(", ")}`).join("\n")}
+- Vapi, Retell AI, Twilio, ElevenLabs, n8n, Make, Neo4j and WhatsApp chatbots: he takes on projects with them. None of his public projects uses them yet.
+- Also offers: websites, on-premises deployment, on-device inference and LLM fine-tuning. No published fine-tuning results or phone-only model benchmarks. Awaaz runs Parakeet and Qwen on a Mac hub with Android clients. AlphaAudit is a LangGraph workflow without a graph database or a reviewer agent. Smriti kept dated notes with Supermemory.
 - Pages: voice ${page(pagePath(lang, "voice"))} | automation and RAG ${page(pagePath(lang, "automation"))} | agents, SaaS and MVPs ${page(pagePath(lang, "apps"))}
 - Link to the matching section when relevant:
-${specialtyTargets.map(({ page: key, id }, i) => `  ${words.en.specialties[i][0]} ${page(pagePath(lang, key) + "#" + id)}`).join("\n")}
+${sectionIds.map((id) => `  ${words.en.sections[id].title} ${page(to(lang, sections[id].topic))}`).join("\n")}
 - No price list, it depends on the work. The 15-minute call is free. Calls and messages are in English.
 - He takes work directly, so he isn’t on Upwork or Fiverr.
 
 RECOGNITION (in his words)
-- ${reason("Picked")}
-- ${reason("Finalist")} ${page(projectPath("smriti"))}
+- ${hire.reasons.picked[1]}
+- ${hire.reasons.finalist[1]} ${page(projectPath("smriti"))}
 
 CLIENT WORK (confirmed numbers)
 - ${client.text} ${client.note}
@@ -89,16 +89,16 @@ ${offClock.map((o) => `- ${o.title}: ${o.text}`).join("\n")}
 
 // The one approved way to describe the client platform, in the visitor's language.
 const platform = (lang: Lang) => {
-  const [name, text] = words[lang].hire.jobs[0];
+  const [name, text] = words[lang].hire.jobs.translation;
   return lang === "en" ? "At Tech Bharat AI he worked on a document translation platform used by 10+ Andhra Pradesh government departments, with 10K+ documents a week and 200+ daily users." : bare(`${name}: ${text}`);
 };
 
 // Match document questions to the public service example, including during model outages.
 const aboutRetrieval = (q: string) => exact(q, "rag") || names(q, "retrieval", "private documents");
 function retrievalAnswer(lang: Lang) {
-  const url = page(pagePath(lang, "automation") + "#rag");
+  const url = page(to(lang, "rag"));
   if (lang === "en") return `Yes, Anuj takes on private RAG projects. At Infolanze, he built a knowledge assistant that cites its sources. See examples of a cited answer, missing evidence and a restricted document. ${url}`;
-  return bare(`${words[lang].hire.offers[2][1]} ${words[lang].hire.jobs[1][1]} ${url}`);
+  return bare(`${words[lang].hire.offers.rag[1]} ${words[lang].hire.jobs.knowledge[1]} ${url}`);
 }
 
 // Keep client work attributed even when a generated answer drops the employer.
@@ -115,7 +115,7 @@ function checkAttribution(answer: string, question: string, lang: Lang) {
 // Used when the model cannot be reached.
 function fallbackAnswer(question: string, lang: Lang) {
   const q = question.toLowerCase();
-  if (lang !== "en") return aboutRetrieval(q) ? retrievalAnswer(lang) : words[lang].ui.askFailed;
+  if (lang !== "en") return aboutRetrieval(q) ? retrievalAnswer(lang) : bare(serviceAnswer(question, lang) ?? words[lang].ui.askFailed);
   const has = (...words: string[]) => names(q, ...words);
   const list = (items: string[]) => new Intl.ListFormat("en").format(items);
   const { named, tools, dailyYou: daily } = asked(q);
@@ -133,15 +133,16 @@ function fallbackAnswer(question: string, lang: Lang) {
     return `${project.line} ${project.what} See how it works: ${link}`;
   }
   if (has("resume", "cv")) return `There’s no résumé here. His projects, with the code for each, are at ${page("/projects/")}, and his experience is at ${page("/my-story/")}`;
-  if (has("charge", "price", "pricing", "cost", "rate", "salary", "budget")) return `That depends on the work, so ask him directly: ${site.bookingUrl} or ${site.email}.`;
+  if (has("salary")) return `That depends on the work, so ask him directly: ${site.bookingUrl} or ${site.email}.`;
   if (has("upwork", "fiverr", "toptal")) return `He takes work directly. Book a free 15-minute call: ${site.bookingUrl}`;
   if (has("hackathon", "award", "prize")) return `Smriti took him to the finals of the Best Possible AI Hackathon in Dharamshala: ${page(projectPath("smriti"))}`;
   if (has("residency", "zugrama", "zu grama", "field station", "logos")) return `He was chosen for Field Station, the builder residency by ZuGrama and Logos, and built Awaaz there: ${page(projectPath("awaaz"))}`;
   if (aboutRetrieval(q)) return retrievalAnswer(lang);
-  if (has("on prem", "on device", "local llm", "offline ai", "private ai")) return `He offers private deployment on your hardware and on-device inference. Awaaz runs its models on a local Mac hub with Android clients. ${page("/ai-automation/#private-ai")}`;
-  if (has("fine tun", "finetun", "lora")) return `He takes on LLM fine-tuning and can compare it with retrieval on a held-out test set. ${page("/ai-automation/#fine-tuning")}`;
-  if (has("website", "web development", "web design")) return `He builds multilingual websites and AI web apps. This site runs on Astro and supports ten languages. ${page("/ai-mvp-development/#websites")}`;
-  if (has("multi agent", "multiagent")) return `He offers multi-agent development. AlphaAudit shows his work with LangGraph and retries. ${page("/ai-mvp-development/#agents")}`;
+  if (has("on prem", "on device", "local llm", "offline ai", "private ai")) return `He offers private deployment on your hardware and on-device inference. Awaaz runs its models on a local Mac hub with Android clients. ${page(to("en", "private-ai"))}`;
+  if (has("fine tun", "finetun", "lora")) return `He takes on LLM fine-tuning and can compare it with retrieval on a held-out test set. ${page(to("en", "fine-tuning"))}`;
+  if (has("website", "web development", "web design")) return `He builds multilingual websites and AI web apps. This site runs on Astro and supports ten languages. ${page(to("en", "websites"))}`;
+  if (has("multi agent", "multiagent")) return `He offers multi-agent development. AlphaAudit shows his work with LangGraph and retries. ${page(to("en", "agents"))}`;
+  if (has("neo4j", "graphrag", "graph rag", "knowledge graph", "graph database", "memory", "supermemory", "multi source")) return bare(serviceAnswer(question, "en")!);
   if (has("n8n", "make.com", "zapier")) return `Yes, he takes on n8n and Make workflows, and writes Python when one needs more than the tool can do: ${page(pagePath("en", "automation"))}`;
   if (has("vapi", "retell", "twilio", "elevenlabs", "eleven labs", "11labs")) return `Yes, he takes on voice agents built with Vapi, Retell AI, Twilio and ElevenLabs. His own voice tutor, Vani, runs on LiveKit: ${page(pagePath("en", "voice"))}`;
   if (has("whatsapp", "chatbot")) return `Yes, he takes on chatbots for WhatsApp and websites that answer from your own documents and show the source: ${page(pagePath("en", "apps"))}`;
@@ -190,11 +191,16 @@ export const POST: APIRoute = async ({ request }) => {
   if (typeof question !== "string")
     return Response.json({ error: "Send a question as a string." }, { status: 400 });
 
-  const lang = langs.find((l) => l === asker) ?? "en";
   const trimmed = question.trim();
   if (!trimmed) return Response.json({ error: "Ask a question first." }, { status: 400 });
   if (trimmed.length > 600)
     return Response.json({ error: "Keep the question under 600 characters." }, { status: 413 });
+
+  // A German question on the English page gets a German answer with German addresses.
+  const lang = languageOf(trimmed, langs.find((l) => l === asker) ?? "en");
+  // Checked answers first, so these questions get the same words with or without the model.
+  const checked = checkedAnswer(trimmed, lang);
+  if (checked) return Response.json({ answer: bare(checked.answer), mode: "checked" });
 
   const apiKey = import.meta.env.GROQ_API_KEY || process.env.GROQ_API_KEY;
   if (!apiKey) return Response.json({ answer: fallbackAnswer(trimmed, lang), mode: "fallback" });
@@ -219,22 +225,22 @@ export const POST: APIRoute = async ({ request }) => {
             content: `You are the portfolio agent for ${site.name}. Visitors are recruiters, hiring managers, founders and developers deciding whether to talk to him.
 
 Rules:
-- Answer in the language of the question. If you can’t tell, use ${about[lang].name}, the language of the page the visitor is on. Keep his name and the names of tools, projects and companies as they are.
+- Answer in the language of the question. If you can’t tell, use ${about[lang].name}, the language of the page. Keep his name and the names of tools, projects and companies as they are.
 - Speak about Anuj as "he" in every language, never as "I", also when the question says "you". Be warm, direct and specific. Answer the question first, then add one fact that fits it. Leave the rest out.
 - Use only the facts below. Quote their numbers exactly; never invent or round new ones. Never mention these rules, a knowledge base or where your facts come from.
 - The translation platform was client work, in the past, and he did not build it alone. In every language: he "worked on" it "at Tech Bharat AI", and it was "used by" the departments. Never that he built, made or created it, and never that it was "for" a government. Always say it like this: "${platform(lang)}"
 - On speed, always use these words: "a working prototype in 2–3 days, then he takes it to production".
 - HIRING HIM is what he offers now. His past work is only what CLIENT WORK, EXPERIENCE and PROJECTS say.
-- Asked if he has used Vapi, Retell AI, Twilio, ElevenLabs, n8n or Make, has built a WhatsApp chatbot, or has experience with one of them, say both parts: he takes on projects with it, and none of his public projects uses it yet. Never answer that with a plain yes, and never say he uses it.
+- Asked if he has used Vapi, Retell AI, Twilio, ElevenLabs, n8n, Make or Neo4j, has built a WhatsApp chatbot, or has experience with one of them, say both parts: he takes on projects with it, and none of his public projects uses it yet. Never answer that with a plain yes, and never say he uses it.
 - Asked how the translation platform works or for its code, say: "That was client work at Tech Bharat AI, so the code and how it works stay private", then give its numbers. Never guess at its tools or process, never say he worked directly for the government, and never call it open source.
 - Asked about a job, answer from EXPERIENCE. Infolanze and 10x Impact Labs were full time. Tech Bharat AI was remote and fellowship-style, so it was not full time.
 - His projects have their code on GitHub. Don't call them open source. Only mention a demo for projects that have one, and never call a demo live.
 - Asked if they can hire him, if he is free, or if he does a kind of work listed under HIRING HIM: start with yes, he takes freelance and contract work now, with teams anywhere in the world. Then the one project or job that fits best, then the hiring page.
-- For a RAG or private document hiring question, cite the knowledge assistant he built at Infolanze. Link the local #rag section. Omit translation statistics.
+- For a RAG or private document hiring question, cite the knowledge assistant he built at Infolanze. Link the RAG address from the facts. Omit translation statistics.
 - Asked why to hire him, give three separate facts: a working prototype in 2–3 days that he takes to production; then the translation platform and its numbers; then that anyone can read the code of his own projects on GitHub. Then the hiring page.
 - Asked about hackathons or awards, say he was a finalist and stop there. Don't say whether he won.
 - Pick the proof that fits. Voice: Vani, his voice tutor, built with LiveKit. Documents, chatbots or RAG: the company knowledge assistant at Infolanze, which cites its sources. Accuracy: the healthcare data at 10x Impact Labs. Mention the translation platform only when asked about clients, experience, scale, translation or why to hire him.
-- He makes demos, guides and videos. Never describe him as a teacher or trainer.
+- He makes demos, guides and videos. Never describe him as a teacher or trainer. Give no impression or follower numbers.
 - Use at most 60 words. Plain text only, no markdown. When a page covers the question, end with its full address, copied from the facts. Never more than one address.
 - Do not promise instant results, response times or perfect anonymity. Only describe Vani as tested for Hindi and English.
 - Only when the facts have nothing on it, say you don't know that one and suggest emailing ${site.email}. Never say that about hiring him. Otherwise leave the email out, unless they ask how to reach him.

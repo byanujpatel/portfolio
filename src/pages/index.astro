@@ -8,10 +8,10 @@ import ProjectList from "../components/ProjectList.astro";
 import Story from "../components/Story.astro";
 import { parts } from "../data/parts";
 import { findProject, projectPath, stamp } from "../data/projects";
-import { site, go, projects, daily, dailyYou, reach } from "../data/site";
+import { site, go, projects, daily, dailyYou } from "../data/site";
 import { latestPosts } from "../data/posts";
 import { personId } from "../data/portfolio";
-import { pagePath } from "../i18n";
+import { pagePath, to, words } from "../i18n";
 import changed from "../data/changed.json";
 const out = { target: "_blank", rel: "noopener" };
 const posts = await latestPosts();
@@ -30,12 +30,12 @@ const schema = {
   <section class="hero w">
     <h1>I build voice agents and automate workflows.</h1>
     <div class="lead">
-      <div class="focus"><p>{site.intro}</p><nav class="seealso" aria-label="AI services"><a class="t" href="/voice-ai-agents/">Voice AI</a><a class="t" href="/ai-automation/">Automation</a><a class="t" href="/ai-automation/#rag">RAG</a><a class="t" href="/ai-mvp-development/">Apps &amp; websites</a></nav></div>
+      <div class="focus"><p>{site.intro}</p><nav class="seealso" aria-label="AI services"><a class="t" href={to("en", "voice")}>Voice AI</a><a class="t" href={to("en", "automation")}>Automation</a><a class="t" href={to("en", "rag")}>RAG &amp; memory</a><a class="t" href={to("en", "apps")}>Apps &amp; websites</a></nav></div>
       <div>
         <p class="open-to"><a class="t" href={pagePath("en", "hire")}>{site.availability}</a></p>
         <div class="act">
           <a class="btn sig" href={go("call")} {...out}>Book a 15-minute call</a>
-          <a class="btn ghost" href="#projects">See my projects</a>
+          <a class="btn ghost" href="#projects">{words.en.ui.demos}</a>
         </div>
         <p class="hi">Or say hi on <a href={go("x")} {...out}>X</a> <a href={go("linkedin")} {...out}>LinkedIn</a></p>
       </div>
@@ -78,7 +78,7 @@ const schema = {
       <div>
         <div><h3>Quick</h3><p>A working prototype in <span class="nb">2–3 days.</span></p></div>
         <div><h3>Answers you can check</h3><p>My document assistant shows the source behind each answer.</p></div>
-        <div><h3>Visible</h3><p>{reach} impressions on my own and clients’ accounts.</p></div>
+        <div><h3>Picked</h3><p>Chosen for the Field Station residency, where I built Awaaz.</p></div>
         <a class="t onward" href={pagePath("en", "hire") + "#why"}>More reasons to hire me →</a>
       </div>
     </div>

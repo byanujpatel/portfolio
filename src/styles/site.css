@@ -314,8 +314,15 @@ html:not(.js) #show-all { display: none; }
 .use-cases { display: grid; gap: 32px; }
 .example > p { max-width: 39em; margin: 7px 0; color: var(--muted); font-size: 18px; line-height: 1.5; }
 .example:target h3 { text-decoration: underline; text-decoration-color: var(--signal); text-underline-offset: 5px; }
-.proof-link { display: inline-block; padding: 6px 0; }
-.proof-link + .proof-link { margin-left: 20px; }
+.example .asked { color: var(--ink); font-weight: 500; }
+.example p b { color: var(--ink); font-weight: 600; }
+/* The work that shows an offer, and how far it got */
+.shown { align-items: center; }
+.shown span, .state { color: var(--muted); font-size: 16px; }
+.state { display: block; margin-top: 2px; }
+.cards .shown { font-size: 17px; }
+.scope { margin-top: 22px; border-top: 1px solid var(--rule); }
+.faq.scope details:first-child summary { padding-top: 17px; }
 .sample h4 { margin-bottom: 10px; }
 .build-next { margin: 30px 0; padding: 18px 0; border-block: 1px solid var(--rule); }
 .build-next .seealso { margin-top: 4px; }
@@ -462,11 +469,17 @@ html:not(.js) .partnote .keys { display: none; }
 /* Writing */
 .posts > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 32px; padding: 26px 0; border-top: 1px solid var(--rule); }
 .posts > li:first-child { border-top: 0; padding-top: 4px; }
-.posts h3 { font-size: 24px; }
-.posts h3 a:hover { color: var(--signal-text); }
+.posts :is(h3, h4) { font-size: 24px; line-height: 1.3; letter-spacing: -0.02em; }
+.posts :is(h3, h4) a:hover { color: var(--signal-text); }
 .posts p { color: var(--muted); font-size: 18px; line-height: 1.5; max-width: 40em; }
 .posts .when { color: var(--muted); }
 .posts .lk { grid-column: 1; }
+/* Articles on other sites, by topic, each with the way back to the service or project it belongs to */
+.shelf + .shelf { margin-top: 34px; }
+.shelf .mark { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 24px; border-bottom: 1px solid var(--ink); }
+.shelf .mark h3 { font-size: 18px; }
+.shelf .posts > li:first-child { padding-top: 18px; }
+.shelf .posts > li:last-child { padding-bottom: 8px; }
 .posts li:target { background: linear-gradient(#fff, #fff) no-repeat -16px 0 / calc(100% + 32px) 100%; box-shadow: -16px 0 #fff, 16px 0 #fff; }
 
 /* Android steps */
@@ -605,10 +618,10 @@ dialog::backdrop { background: #0e1528c7; }
 /* Phones and tablets: small links look the same but take a tap from 44px */
 @media (max-width: 960px), (pointer: coarse) {
   .lk a, .lk button, .end .roles a, .far a { min-height: 44px; }
-  .chip, .crumb a, .top > .t, .open-to .t, .cards h3 a, .rows h3 a, .posts h3 a, .x h3 a, .offer-list h3 a, .reasons .t, .quote .t, .sources .t, .end .mail a, .story figcaption .t { position: relative; }
-  .chip::after, .crumb a::after, .top > .t::after, .open-to .t::after, .cards h3 a::after, .rows h3 a::after, .posts h3 a::after, .x h3 a::after, .offer-list h3 a::after, .reasons .t::after, .quote .t::after, .sources .t::after, .end .mail a::after, .story figcaption .t::after { content: ""; position: absolute; inset: -10px -6px; }
+  .chip, .crumb a, .top > .t, .open-to .t, .cards h3 a, .rows h3 a, .posts :is(h3, h4) a, .x h3 a, .offer-list h3 a, .reasons .t, .quote .t, .sources .t, .end .mail a, .story figcaption .t, .cards .shown .t, .cap .t { position: relative; }
+  .chip::after, .crumb a::after, .top > .t::after, .open-to .t::after, .cards h3 a::after, .rows h3 a::after, .posts :is(h3, h4) a::after, .x h3 a::after, .offer-list h3 a::after, .reasons .t::after, .quote .t::after, .sources .t::after, .end .mail a::after, .story figcaption .t::after, .cards .shown .t::after, .cap .t::after { content: ""; position: absolute; inset: -10px -6px; }
   .chip::after { inset: -6px -4px; }
-  .quote .t::after, .open-to .t::after, :lang(ja) .x h3 a::after { inset: -12px -6px; }
+  .quote .t::after, .open-to .t::after, .cap .t::after, :lang(ja) .x h3 a::after { inset: -12px -6px; }
   .chips, .g > .stack { row-gap: 10px; }
   .rows h3 a, .sources .t { display: inline-block; }
   span.chip::after { content: none; }

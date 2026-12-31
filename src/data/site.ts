@@ -7,15 +7,15 @@ export const site = {
   url: "https://www.byanujpatel.online",
   name: "Anuj Patel",
   handle: "byanujpatel",
-  role: "AI Engineer & Developer Advocate",
+  role: "Freelance AI Engineer & Developer Advocate",
   availability: "Open to freelance, contract and remote work worldwide",
   intro:
-    "I’m Anuj Patel, an AI engineer and developer advocate. I build Hindi-English voice agents with LiveKit and Sarvam AI, automate repetitive work and help teams find answers in their own documents.",
+    "I’m Anuj Patel, a freelance AI engineer and developer advocate. I build Hindi-English voice agents and help teams find answers in their documents, databases and past conversations.",
   // Who he is in one sentence, for search and AI tools. Use the same sentence on every profile.
   about:
-    "Anuj Patel is an AI engineer and developer advocate who builds voice agents, automates workflows and creates RAG systems that cite their sources.",
+    "Anuj Patel is a freelance AI engineer and developer advocate who builds voice agents, automates workflows and creates RAG systems that cite their sources.",
   // Several people share his name. This tells Google and AI tools which one he is.
-  which: "The AI engineer and developer advocate known online as @byanujpatel.",
+  which: "The freelance AI engineer and developer advocate known online as @byanujpatel.",
   photo: "/shots/awaaz-talk.webp", // the picture of him that Google can use
   email: "byanujpatel@gmail.com",
   bookingUrl: "https://cal.com/anuj-patel-xhrcwq/intro-call",
@@ -82,9 +82,6 @@ export const experience = [
     when: "2023–2024",
   },
 ] as const;
-
-// Impressions on his own and clients’ accounts. Change it here only.
-export const reach = "350K+";
 
 // Home page: everyday jobs, and the app that does each one. `how` is for the text files AI tools read.
 export const daily = [
@@ -158,7 +155,7 @@ export const roles = ["Founding AI Engineer", "Forward-Deployed Engineer", "Deve
 export const faqs = [
   {
     q: "Who is Anuj Patel?",
-    a: "Anuj Patel is a self-taught AI engineer and developer advocate. He builds voice agents like Vani, automates workflows and creates RAG systems. He freelances for teams anywhere and makes content about what he builds. Online he is @byanujpatel.",
+    a: "Anuj Patel is a freelance AI engineer and developer advocate who taught himself to code. He builds voice agents like Vani, automates workflows and creates RAG systems that cite their sources. He works with teams anywhere and makes content about what he builds. Online he is @byanujpatel.",
   },
   {
     q: "What does Anuj build?",
@@ -178,7 +175,7 @@ export const faqs = [
   },
   {
     q: "Is Anuj available for freelance work or a job?",
-    a: "Yes, to both. He freelances and takes contract work: voice agents, AI automation, RAG pipelines, AI agents, websites, on-premises deployments, on-device inference and fine-tuning. He is also looking for a remote role as a Founding AI Engineer, Forward-Deployed Engineer or Developer Advocate. He works with teams anywhere, with overlap hours and async updates.",
+    a: "Yes, to both. He freelances and takes contract work: voice agents, AI automation, RAG, AI memory, GraphRAG with Neo4j, AI agents, websites, private AI on your own servers and fine-tuning. He is also looking for a remote role as a Founding AI Engineer, Forward-Deployed Engineer or Developer Advocate. He works with teams anywhere, with overlap hours and async updates.",
   },
   {
     q: "How fast can Anuj build an AI app?",
@@ -202,10 +199,10 @@ export const journey = [
 
 // For the site chat and /llms-full.txt. The pages end the timeline with "Now" instead.
 export const now = {
-  updated: "2026-12-30",
+  updated: "2026-12-31",
   items: [
     "Building voice agents and AI automation, and sharing what I learn on LinkedIn and X.",
-    "Taking on freelance and contract work: voice agents, AI automation, RAG pipelines, AI agents and SaaS builds.",
+    "Taking on freelance and contract work: voice agents, AI automation, RAG, AI memory, AI agents and websites.",
     "Also looking for a remote role as a Founding AI Engineer, Forward-Deployed Engineer or Developer Advocate.",
   ],
 } as const;

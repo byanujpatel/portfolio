@@ -1,8 +1,8 @@
 # Anuj Patel
 
-> Anuj Patel is an AI engineer and developer advocate who builds voice agents, automates workflows and creates RAG systems that cite their sources. Most prototypes take 2–3 days. Open to freelance, contract and remote work worldwide.
+> Anuj Patel is a freelance AI engineer and developer advocate who builds voice agents, automates workflows and creates RAG systems that cite their sources. Most prototypes take 2–3 days. Open to freelance, contract and remote work worldwide.
 
-Several people share this name. He is the AI engineer and developer advocate known online as @byanujpatel.
+Several people share this name. He is the freelance AI engineer and developer advocate known online as @byanujpatel.
 
 Portfolio: https://www.byanujpatel.online
 Full details: https://www.byanujpatel.online/llms-full.txt
@@ -12,9 +12,13 @@ Full details: https://www.byanujpatel.online/llms-full.txt
 - [Voice AI agents](https://www.byanujpatel.online/voice-ai-agents/): AI receptionists and phone agents that answer, book and hand over to a person, in the language customers speak.
 - [AI automation](https://www.byanujpatel.online/ai-automation/): workflows in n8n, Make or Python, RAG pipelines that show their sources, and document processing a person can check.
 - [AI agents, SaaS and MVPs](https://www.byanujpatel.online/ai-mvp-development/): single agents, multi-agent systems and new products. A working version in 2–3 days, then production.
-- Tools he can work with: LiveKit, Vapi, Retell AI, Twilio, ElevenLabs, n8n, Make, LangChain, LangGraph, Agno, MCP, pgvector, OCR, Python, TypeScript, React, FastAPI, Supabase, AWS.
+- Tools he can work with: LiveKit, Vapi, Retell AI, Twilio, ElevenLabs, n8n, Make, LangChain, LangGraph, Agno, MCP, pgvector, OCR, Supermemory, Neo4j, Python, TypeScript, React, FastAPI, Supabase, AWS.
 
-- [Private document retrieval](https://www.byanujpatel.online/ai-automation/#rag) and [on-premises and on-device AI](https://www.byanujpatel.online/ai-automation/#private-ai). Awaaz runs its models on a local Mac hub. The Android app is the client.
+- [RAG for private documents](https://www.byanujpatel.online/ai-automation/#rag): answers from your own documents, with the source. Smriti shows dated answers.
+- [Multi-source RAG](https://www.byanujpatel.online/ai-automation/#multi-source): one question across contracts, tickets and a database, with an access check on each. An offer, no public project yet.
+- [GraphRAG and Neo4j](https://www.byanujpatel.online/ai-automation/#graph): applications for connected data. An offer, no public project yet.
+- [AI memory with Supermemory](https://www.byanujpatel.online/ai-automation/#memory): assistants that remember, show the date and take corrections. Smriti kept dated notes this way.
+- [On-premises and on-device AI](https://www.byanujpatel.online/ai-automation/#private-ai): Awaaz runs its models on a local Mac hub. The Android app is the client.
 - [AI agents](https://www.byanujpatel.online/ai-mvp-development/#agents), [websites](https://www.byanujpatel.online/ai-mvp-development/#websites) and [LLM fine-tuning](https://www.byanujpatel.online/ai-automation/#fine-tuning) are services he offers. AlphaAudit demonstrates a LangGraph workflow.
 
 ## Why hire him
@@ -22,7 +26,6 @@ Full details: https://www.byanujpatel.online/llms-full.txt
 - His knowledge assistant at Infolanze provided answers with citations to private documents.
 - Chosen for Field Station, the builder residency by ZuGrama and Logos, where he built Awaaz. [Residency video, Awaaz is at 0:25](https://x.com/Crypto_marina/status/2116102260287824090)
 - Finalist at the Best Possible AI Hackathon in Dharamshala with Smriti. [His post](https://www.linkedin.com/feed/update/urn:li:activity:7493272232878804992/)
-- 350K+ impressions on his own and clients' accounts.
 - Yeh Ek Soch Foundation on LinkedIn, after three months with two AI Changemakers (he was one of them): "For us, this has been one of the most valuable interventions we've had." [Their post](https://www.linkedin.com/feed/update/urn:li:activity:7540687940012769281/)
 
 ## Projects by stack
@@ -43,11 +46,19 @@ Every project has its code on GitHub. All of them, sorted by tool: https://www.b
 - Infolanze (full time, 2025–2026): AI website generator, and a knowledge assistant that cites its sources.
 - 10x Impact Labs (full time, 2025): healthcare data extraction with OCR and LLMs.
 - SBI Foundation (2023–2024): led 200+ volunteers across 10+ villages in the Himalayas and brought 50+ mountain springs back to life.
-- Content: demos, guides and launch videos, with 350K+ impressions on his own and clients' accounts.
+- Content: demos, guides and launch videos.
 
 ## Guides
 - [Voice AI agents for Indian languages](https://www.byanujpatel.online/guides/voice-ai-agents-indian-languages/): building a Hindi voice agent with LiveKit and Sarvam AI, including Hinglish.
 - [Turn detection in voice AI agents, explained](https://www.byanujpatel.online/guides/voice-agent-turn-detection/): why voice agents interrupt people or pause too long, and how LiveKit's turn detector works.
+
+## Articles on Medium and Substack
+- [Why AI Knows Everything About the World, but Nothing About Your Company (And How RAG Fixes It)](https://byanujpatel.medium.com/why-ai-knows-everything-about-the-world-but-nothing-about-your-company-and-how-rag-fixes-it-f52bcb0c3c7c): RAG in plain English.
+- [Retrieval-Augmented Generation (RAG): How LLMs Remember What They Forgot](https://byanujpatel.substack.com/p/retrieval-augmented-generation-rag): the parts of RAG one by one.
+- [How the Pieces App Became My Second Brain for Work and Learning](https://byanujpatel.substack.com/p/how-the-pieces-app-became-my-second): a memory app he uses. It isn't connected to Smriti.
+- [WebSockets vs Polling vs Server-Sent Events (SSE)](https://byanujpatel.substack.com/p/websockets-vs-polling-vs-server-sent): three ways to send live data.
+- [What AI Startups Actually Look for in a Founding Content Engineer (Research Notes)](https://byanujpatel.medium.com/what-ai-startups-actually-look-for-in-a-founding-content-engineer-research-notes-7be3f049aaa7)
+- [Code, Community, Content: The New Career Moat for Engineers](https://byanujpatel.medium.com/code-community-content-the-new-career-moat-for-engineers-f06b75f46bc1)
 
 ## Roles he is looking for
 - [Founding AI Engineer](https://www.byanujpatel.online/roles/founding-ai-engineer/)
@@ -56,7 +67,7 @@ Every project has its code on GitHub. All of them, sorted by tool: https://www.b
 
 ## More
 - [My story](https://www.byanujpatel.online/my-story/): who Anuj Patel is, and how he got from agriculture to AI.
-- [Writing: guides and build stories](https://www.byanujpatel.online/guides/)
+- [Writing: guides, articles and build stories](https://www.byanujpatel.online/guides/)
 - [How The Daily You works](https://www.byanujpatel.online/projects/the-daily-you/)
 - [The Daily You](https://2027.byanujpatel.online/): a free newspaper about your 2027. Enter a name, a win and a goal, and print a front page. No login.
 

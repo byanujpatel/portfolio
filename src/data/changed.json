@@ -1,83 +1,83 @@
 {
   "/": {
-    "on": "2026-12-30",
-    "print": "afc9eae6729b"
+    "on": "2026-12-31",
+    "print": "57da2c73fc6f"
   },
   "/ai-automation/": {
     "on": "2026-12-31",
-    "print": "231757078f46"
+    "print": "427bbc1f9797"
   },
   "/ai-mvp-development/": {
     "on": "2026-12-31",
-    "print": "579a3466c94a"
+    "print": "c8e97a0fd60e"
   },
   "/de/": {
-    "on": "2026-12-30",
-    "print": "c913938209b8"
+    "on": "2026-12-31",
+    "print": "e35a80e5a616"
   },
   "/de/ki-agenten-und-apps/": {
     "on": "2026-12-31",
-    "print": "04409047e2d3"
+    "print": "dffaab6eb079"
   },
   "/de/ki-automatisierung/": {
-    "on": "2026-12-30",
-    "print": "b3db5aad760e"
+    "on": "2026-12-31",
+    "print": "e3ef46228f78"
   },
   "/de/ki-freelancer/": {
-    "on": "2026-12-30",
-    "print": "879822fd5d60"
+    "on": "2026-12-31",
+    "print": "a816f268e39c"
   },
   "/de/ki-telefonassistent/": {
-    "on": "2026-12-30",
-    "print": "7e8842eff59d"
+    "on": "2026-12-31",
+    "print": "d40018b29c6c"
   },
   "/es/": {
-    "on": "2026-12-30",
-    "print": "9817ed33274a"
+    "on": "2026-12-31",
+    "print": "b9bf1741525b"
   },
   "/es/agente-de-voz-ia/": {
-    "on": "2026-12-30",
-    "print": "56c4c23d458c"
+    "on": "2026-12-31",
+    "print": "deae4305bca3"
   },
   "/es/agentes-y-apps-de-ia/": {
     "on": "2026-12-31",
-    "print": "681125fa48f7"
+    "print": "f7dc656ec3e9"
   },
   "/es/automatizacion-con-ia/": {
-    "on": "2026-12-30",
-    "print": "351b237c55b6"
+    "on": "2026-12-31",
+    "print": "86a30b60c1fc"
   },
   "/es/desarrollador-ia-freelance/": {
-    "on": "2026-12-30",
-    "print": "fb07fa2413f3"
+    "on": "2026-12-31",
+    "print": "30673b2d9b17"
   },
   "/fr/": {
-    "on": "2026-12-30",
-    "print": "ac3fffdbb9d1"
+    "on": "2026-12-31",
+    "print": "3baee153d5bc"
   },
   "/fr/agent-vocal-ia/": {
-    "on": "2026-12-30",
-    "print": "c3c97af67ba7"
+    "on": "2026-12-31",
+    "print": "fde2e02d9123"
   },
   "/fr/agents-et-applications-ia/": {
     "on": "2026-12-31",
-    "print": "efed2c5d563b"
+    "print": "1c8f8f3fecef"
   },
   "/fr/automatisation-ia/": {
-    "on": "2026-12-30",
-    "print": "d23f6712d138"
+    "on": "2026-12-31",
+    "print": "a7dfa3d5a0de"
   },
   "/fr/ingenieur-ia-freelance/": {
-    "on": "2026-12-30",
-    "print": "e3c6c8cdaea2"
+    "on": "2026-12-31",
+    "print": "f08315699bde"
   },
   "/freelance-ai-engineer/": {
-    "on": "2026-12-30",
-    "print": "284b5af9affc"
+    "on": "2026-12-31",
+    "print": "02658d0c3397"
   },
   "/guides/": {
-    "on": "2026-12-29",
-    "print": "fd3d60fc6667"
+    "on": "2026-12-31",
+    "print": "75e1aab5f835"
   },
   "/guides/voice-agent-turn-detection/": {
     "on": "2026-12-29",
@@ -88,108 +88,108 @@
     "print": "cdd85d5220bb"
   },
   "/id/": {
-    "on": "2026-12-30",
-    "print": "bded24138ad2"
+    "on": "2026-12-31",
+    "print": "7957476dfcbd"
   },
   "/id/ai-voice-agent/": {
-    "on": "2026-12-30",
-    "print": "f40456ed1404"
+    "on": "2026-12-31",
+    "print": "1f06e13f62cc"
   },
   "/id/freelance-ai-engineer/": {
-    "on": "2026-12-30",
-    "print": "63f6b954b1e1"
+    "on": "2026-12-31",
+    "print": "9622a82000e5"
   },
   "/id/jasa-ai-agent/": {
     "on": "2026-12-31",
-    "print": "3b49c1f3d954"
+    "print": "3afa8e2176c9"
   },
   "/id/otomatisasi-ai/": {
-    "on": "2026-12-30",
-    "print": "f21049d6ba38"
+    "on": "2026-12-31",
+    "print": "dccfb7c958cb"
   },
   "/it/": {
-    "on": "2026-12-30",
-    "print": "856062abb5ea"
+    "on": "2026-12-31",
+    "print": "ca64eb1a46eb"
   },
   "/it/agenti-e-app-ai/": {
     "on": "2026-12-31",
-    "print": "34d1b311842b"
+    "print": "f0a9df49eafc"
   },
   "/it/agenti-vocali-ai/": {
-    "on": "2026-12-30",
-    "print": "66f05e6d18d7"
+    "on": "2026-12-31",
+    "print": "deb008c50402"
   },
   "/it/ai-engineer-freelance/": {
-    "on": "2026-12-30",
-    "print": "b777462bfe62"
+    "on": "2026-12-31",
+    "print": "0877266209ad"
   },
   "/it/automazione-ai/": {
-    "on": "2026-12-30",
-    "print": "2b14ddd4611b"
+    "on": "2026-12-31",
+    "print": "bcd8d0783630"
   },
   "/ja/": {
-    "on": "2026-12-30",
-    "print": "0f20254ba582"
+    "on": "2026-12-31",
+    "print": "87935d826b66"
   },
   "/ja/ai-agents-and-apps/": {
     "on": "2026-12-31",
-    "print": "c48c32f994fc"
+    "print": "901e89d46d67"
   },
   "/ja/ai-automation/": {
-    "on": "2026-12-30",
-    "print": "ea744062cc69"
+    "on": "2026-12-31",
+    "print": "eccd2bf7ac89"
   },
   "/ja/ai-phone-agent/": {
-    "on": "2026-12-30",
-    "print": "15943968c134"
+    "on": "2026-12-31",
+    "print": "c669037317c0"
   },
   "/ja/freelance-ai-engineer/": {
-    "on": "2026-12-30",
-    "print": "d1916795ac1e"
+    "on": "2026-12-31",
+    "print": "b8a95ea1d29d"
   },
   "/ko/": {
-    "on": "2026-12-30",
-    "print": "40f0abcfe3f8"
+    "on": "2026-12-31",
+    "print": "c61d6c071aae"
   },
   "/ko/ai-agents-and-apps/": {
     "on": "2026-12-31",
-    "print": "cc93511e22b6"
+    "print": "3d0a10aafe93"
   },
   "/ko/ai-automation/": {
-    "on": "2026-12-30",
-    "print": "060c0fc85975"
+    "on": "2026-12-31",
+    "print": "42a700bd9db3"
   },
   "/ko/ai-phone-agent/": {
-    "on": "2026-12-30",
-    "print": "a138a064b1f5"
+    "on": "2026-12-31",
+    "print": "abd90a4ead9a"
   },
   "/ko/freelance-ai-engineer/": {
-    "on": "2026-12-30",
-    "print": "7029afdbaba7"
+    "on": "2026-12-31",
+    "print": "8c7de1389dc7"
   },
   "/my-story/": {
-    "on": "2026-12-30",
-    "print": "34631601adc5"
+    "on": "2026-12-31",
+    "print": "8c92077430de"
   },
   "/nl/": {
-    "on": "2026-12-30",
-    "print": "2b696dac72c9"
+    "on": "2026-12-31",
+    "print": "da153e915576"
   },
   "/nl/ai-agents-en-apps/": {
     "on": "2026-12-31",
-    "print": "f7998064ad81"
+    "print": "2e40a3883cdf"
   },
   "/nl/ai-automatisering/": {
-    "on": "2026-12-30",
-    "print": "d2838dc05c11"
+    "on": "2026-12-31",
+    "print": "bbdb4a348226"
   },
   "/nl/ai-telefoonassistent/": {
-    "on": "2026-12-30",
-    "print": "a28493bf2522"
+    "on": "2026-12-31",
+    "print": "4efd57b5f134"
   },
   "/nl/freelance-ai-engineer/": {
-    "on": "2026-12-30",
-    "print": "34b62360517b"
+    "on": "2026-12-31",
+    "print": "314de3c7b4aa"
   },
   "/projects/": {
     "on": "2026-12-30",
@@ -224,8 +224,8 @@
     "print": "da493f85c51a"
   },
   "/projects/smriti/": {
-    "on": "2026-12-30",
-    "print": "33e8d192ef6e"
+    "on": "2026-12-31",
+    "print": "7a8fc50c4a52"
   },
   "/projects/the-daily-you/": {
     "on": "2026-12-30",
@@ -240,39 +240,39 @@
     "print": "a8404ca2b56e"
   },
   "/pt/": {
-    "on": "2026-12-30",
-    "print": "0b49a1e8e8a8"
+    "on": "2026-12-31",
+    "print": "4a7837d0a932"
   },
   "/pt/agentes-e-apps-de-ia/": {
     "on": "2026-12-31",
-    "print": "e5aeaedcf0f3"
+    "print": "3e5b3232a7f1"
   },
   "/pt/atendimento-com-ia/": {
-    "on": "2026-12-30",
-    "print": "75b71739ffbd"
+    "on": "2026-12-31",
+    "print": "3407f91d30c0"
   },
   "/pt/automacao-com-ia/": {
-    "on": "2026-12-30",
-    "print": "322039a78ec4"
+    "on": "2026-12-31",
+    "print": "df0af93c420d"
   },
   "/pt/engenheiro-de-ia-freelancer/": {
-    "on": "2026-12-30",
-    "print": "f6a801e7c3ca"
+    "on": "2026-12-31",
+    "print": "774a0ebcea6a"
   },
   "/roles/developer-advocate/": {
-    "on": "2026-12-29",
-    "print": "3ebecaee4930"
+    "on": "2026-12-31",
+    "print": "3a3caa2fb5ee"
   },
   "/roles/forward-deployed-engineer/": {
     "on": "2026-12-29",
     "print": "0f3bf608c193"
   },
   "/roles/founding-ai-engineer/": {
-    "on": "2026-12-30",
-    "print": "09d1cca110a0"
+    "on": "2026-12-31",
+    "print": "f5060336a4a0"
   },
   "/voice-ai-agents/": {
-    "on": "2026-12-30",
-    "print": "53c722fc9ea8"
+    "on": "2026-12-31",
+    "print": "ce8cb313277a"
   }
 }

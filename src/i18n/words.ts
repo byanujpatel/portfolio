@@ -1,5 +1,23 @@
-// The shape of one language file. TypeScript complains when a language leaves something out.
+// The shape of one language file. TypeScript complains when a language leaves something out or invents a name,
+// so every list that belongs to other data (tools, links, dates) is a record with fixed names, never a numbered list.
 export type Item = [title: string, text: string];
+
+// The sections of the automation and apps pages. The names are also the #fragments in their addresses.
+export type SectionId = "rag" | "multi-source" | "graph" | "memory" | "private-ai" | "fine-tuning" | "agents" | "websites";
+export type Section = {
+  title: string;
+  ask: string; // a question a buyer would really ask
+  text: string;
+  limit: string; // where it stops
+};
+export type OfferId = "voice" | "automation" | "rag" | "memory" | "graph" | "private" | "agents" | "apps" | "team";
+export type WorkId = "translation" | "knowledge" | "healthcare" | "ngo" | "vani" | "awaaz" | "smriti" | "alphaaudit";
+export type ReasonId = "quick" | "sources" | "picked" | "finalist";
+export type ScopeId = "prototype" | "production" | "cost";
+export type PartId = "microphone" | "livekit" | "silero" | "saaras" | "sarvam" | "bulbul"; // the ids in ../data/parts.ts
+export type DailyId = "vani" | "healthlabel" | "jan-aushadhi-sugam" | "smriti" | "avsar" | "awaaz"; // the slugs of `daily` in ../data/site.ts
+// How far something got. `offer` means he takes the work on and has no public project to show for it yet.
+export type Status = "demo" | "code" | "retired" | "live" | "team" | "offer" | "example";
 
 export type Service = {
   name: string; // short name for links, menus and share pictures
@@ -16,9 +34,10 @@ export type Words = {
   examples: string;
   sampleAnswers: string;
   roles: string;
-  specialties: [Item, Item, Item, Item, Item]; // Same order as specialtyTargets in data/hire.ts.
-  voiceExample: Item;
-  retrieval: [Item, Item, Item]; // Cited, unknown, restricted.
+  sections: Record<SectionId, Section>;
+  voiceExample: Omit<Section, "ask">;
+  retrieval: Record<"cited" | "unknown" | "restricted", Item>;
+  status: Record<Status, string>;
   ui: {
     skip: string;
     home: string;
@@ -28,6 +47,7 @@ export type Words = {
     offer: string; // shown on a page in another language: "This site is also in …"
     call: string; // short button in the header
     book: string;
+    demos: string; // "See the demos"
     hi: string; // "Or say hi on"
     x: string;
     linkedin: string;
@@ -46,6 +66,7 @@ export type Words = {
     can: string; // heading over the cards on a service page
     how: string; // heading over the three steps
     steps: [Item, Item, Item];
+    limit: string; // "Good to know"
     tools: string; // "Tools I can work with"
     see: string; // "See projects"
     mine: string; // "{name}, one of my projects."
@@ -69,14 +90,15 @@ export type Words = {
     h1: string;
     lede: string;
     does: string; // heading
-    offers: [Item, Item, Item, Item, Item, Item]; // same order as `offers` in ../data/hire.ts
+    offers: Record<OfferId, Item>; // the tools and links are in ../data/hire.ts
     work: string; // heading
-    jobs: [Item, Item, Item, Item, Item, Item, Item, Item]; // same order as `work` in ../data/hire.ts
+    jobs: Record<WorkId, Item>; // the years and links are in ../data/hire.ts
     why: string; // heading
-    reasons: [Item, Item, Item, Item, Item];
+    reasons: Record<ReasonId, Item>;
     video: string;
     post: string;
     said: string; // who said the quote below, and about what
+    scope: Record<ScopeId, Item>;
     faqs: Item[];
     end: Item;
   };
@@ -84,25 +106,26 @@ export type Words = {
 
 // Every language but English also has these pages here. The English ones are in ../pages.
 export type Local = Words & {
-  nav: [string, string, string, string]; // header: hire, voice, automation, apps. Keep them short.
+  nav: Record<"hire" | "voice" | "automation" | "apps", string>; // the header. Keep them short.
   home: {
     title: string;
     description: string;
     h1: string;
     intro: string;
-    parts: [string, string, string, string, string, string]; // what each part of Vani does
+    parts: Record<PartId, string>; // what each part of Vani does
     micro: string; // the first part’s name
     cap: string;
     code: string;
     services: string; // heading
+    answers: Item; // the RAG and memory row in that list
     line: string; // one line for the hiring page in the list of services
     client: string; // heading
     clientHtml: string;
     clientNote: string;
     daily: string; // heading
-    jobs: [string, string, string, string, string, string]; // same order as `daily` in ../data/site.ts
+    jobs: Record<DailyId, string>;
     why: string; // heading
-    reasons: [Item, Item, Item];
+    reasons: Record<"quick" | "sources", Item>;
     end: Item;
   };
   voice: Service;
