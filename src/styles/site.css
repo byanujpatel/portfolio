@@ -356,9 +356,39 @@ html:not(.js) #show-all { display: none; }
 .counts thead th { color: var(--muted); font-size: 16px; font-weight: 400; vertical-align: bottom; }
 .counts td { font: 500 18px var(--code); }
 .counts th:not(:first-child) { width: 29%; }
+.counts.grid thead th:not(:first-child) { width: 20%; }
+.counts.grid .sum > * { font-weight: 600; }
+.way { font: 500 0.93em/1.5 var(--code); letter-spacing: -0.03em; color: var(--ink); }
+.from .way { display: block; }
+/* A picture of linked records, with its key beside it on a wide screen */
+.map { margin-bottom: 34px; }
+.map figure { display: grid; gap: 14px 44px; margin: 16px 0 22px; }
+.map svg { width: 100%; max-width: 420px; height: auto; }
+.map svg text { font: 500 14px var(--code); letter-spacing: -0.03em; text-anchor: middle; fill: var(--ink); }
+.map .line { fill: none; stroke: var(--edge); stroke-width: 1.4; }
+.map .line.ended { stroke: var(--muted); stroke-dasharray: 4 4; }
+.map .line.hit { stroke: var(--signal); stroke-width: 2; }
+.map marker { fill: #8d9bb1; }
+.map marker.ended { fill: var(--muted); }
+.map marker.hit { fill: var(--signal); }
+.map rect { fill: #fff; stroke: var(--edge); }
+.map .node.hit rect { fill: var(--ink); stroke: var(--ink); }
+.map .node.start rect { fill: var(--signal-text); stroke: var(--signal-text); }
+.map .node.hit text { fill: #fff; }
+.map svg .gap { font-size: 17px; font-weight: 600; fill: var(--muted); }
+.map figcaption { color: var(--muted); font-size: 17px; line-height: 1.45; }
+.key { display: grid; gap: 6px; margin-bottom: 10px; color: var(--ink); }
+.key li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; align-items: center; }
+.key li::before { content: ""; border-top: 2px solid var(--signal); }
+.key .ended::before { border-top: 2px dashed var(--muted); }
+.key .gap::before { content: "?"; border: 0; font: 600 17px/1 var(--code); text-align: center; color: var(--muted); }
+.links td { font: 400 16px/1.4 var(--sans); }
+.map .code { margin-top: 14px; }
+@media (min-width: 700px) { .map figure { grid-template-columns: minmax(0, 400px) minmax(0, 1fr); align-items: center; } }
 @media (max-width: 480px) { .counts :is(th, td) { padding-right: 10px; } }
 .intro q { font-weight: 600; }
 q:lang(fr) { quotes: "«\a0" "\a0»"; }
+q:is(:lang(es), :lang(it)) { quotes: "«" "»"; }
 .after { margin: 18px 0 10px; max-width: 39em; color: var(--muted); font-size: 18px; line-height: 1.5; }
 
 /* Lists of links: role proof, services, related pages */

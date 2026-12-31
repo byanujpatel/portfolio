@@ -1,5 +1,6 @@
 // What stands behind each page about one service: the work that shows each part, the example and its files.
 // The words are in ../i18n/<family>/, under the same names. The numbers come from the example’s own results.
+import graphResults from "../../public/examples/graph/results.json" with { type: "json" };
 import memoryResults from "../../public/examples/memory/results.json" with { type: "json" };
 import ragResults from "../../public/examples/rag/results.json" with { type: "json" };
 import type { Topic } from "../i18n/routes.ts";
@@ -7,21 +8,26 @@ import type { Status, WorkId } from "../i18n/words.ts";
 
 // `topic` leads to the page about it, `project` or `job` to work that shows it. `status` is for a part without either.
 export type Part = { topic?: Topic; project?: string; job?: WorkId; status?: Status };
-type Result = { ask: string; who: string; day?: string; outcome: string; text: string; from: string[]; right: boolean };
-type Data = {
+type Result = { ask: string; who: string; day?: string; outcome: string; text: string; from: string[]; paths?: Record<string, string[] | undefined>; right: boolean };
+// One link between two records. `entered` is another ID the same company had in one of the lists.
+export type Link = { id: string; from: string; type: string; to: string; since: string; until?: string; entered?: string };
+export type Data = {
   service: string; // for search engines
   tools: string[];
   parts: Record<string, Part>;
   cases: Record<string, Result>; // the first one is at the top of the page
-  table: { way: string; right: number; slip: number }[]; // `slip` counts what must never happen
+  table?: { way: string; right: number; slip: number }[]; // `slip` counts what must never happen
+  grid?: { kind: string; right: number[] }[]; // right answers of each way, by kind of question
+  map?: { today: string; start: string; links: Link[]; query: string };
   log?: { id: string; day: string }[]; // what someone said, one line a day
   folder: string;
   files: { data: string; code: string };
   related: Topic[];
 };
 
-const rag = ragResults.answers, memory = memoryResults.answers;
+const rag = ragResults.answers, memory = memoryResults.answers, graph = graphResults.answers;
 const { plain, filtered, routed } = ragResults.totals, { shared, separate, dated } = memoryResults.totals;
+const { right: rightAnswers, misleads, ...kindsOfQuestion } = graphResults.totals.both, { text, graph: linksOnly, both } = graphResults.totals;
 export const families = {
   rag: {
     service: "Retrieval-augmented generation (RAG) development",
@@ -57,6 +63,25 @@ export const families = {
     folder: "/examples/memory/",
     files: { data: "messages.json", code: "memory.mjs" },
     related: ["hire", "automation", "private-ai"],
+  },
+  graph: {
+    service: "Neo4j and GraphRAG development",
+    tools: ["Neo4j", "Cypher", "Python", "Postgres"],
+    parts: {
+      neo4j: { status: "example" },
+      graphrag: { topic: "rag", status: "example" },
+      data: {},
+    },
+    cases: { notify: graph.H2, products: graph.H1, ended: graph.O1, closed: graph.F1, double: graph.M4, conflict: graph.V3 },
+    grid: [
+      ...(Object.keys(kindsOfQuestion) as (keyof typeof kindsOfQuestion)[]).map((kind) => ({ kind, right: [text[kind], linksOnly[kind], both[kind]] })),
+      { kind: "all", right: [text.right, linksOnly.right, both.right] },
+      { kind: "harder", right: [graphResults.harder.right.text, graphResults.harder.right.graph, graphResults.harder.right.both] },
+    ],
+    map: { today: graphResults.today, start: "S-12", links: graphResults.map, query: graphResults.query },
+    folder: "/examples/graph/",
+    files: { data: "rows.json", code: "graph.mjs" },
+    related: ["hire", "automation", "apps", "private-ai"],
   },
 } satisfies Record<string, Data>;
 export const ragTotals = ragResults.totals;

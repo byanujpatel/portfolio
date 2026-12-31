@@ -73,8 +73,8 @@ for (const lang of localLangs) {
 // The pages about one service each: the question at the top of the page, its answer and where it comes from
 for (const lang of langs)
   for (const key of liveFamilies) {
-    const { h1, example } = familyWords(key, lang), [[name, { from }]] = Object.entries(families[key].cases);
-    cards[shareName(lang, key)] = [whole(h1), words[lang].ui.open, { answer: example.cases[name], from, sources: example.sources }, about[lang].html];
+    const { h1, example } = familyWords(key, lang), [[name, { from, paths }]] = Object.entries(families[key].cases);
+    cards[shareName(lang, key)] = [whole(h1), words[lang].ui.open, { answer: example.cases[name], from, paths, sources: example.sources }, about[lang].html];
   }
 
 const names = process.argv.slice(2);
@@ -85,10 +85,12 @@ const picture = async (p) => {
   if (p.row) return `<div class="row">${[0, 1, 2, 3, 4, 5].map((n) => `<img src="${pub}/art/part${n}.webp">`).join("")}</div>`;
   if (typeof p.part === "number") return `<img class="part" src="${pub}/art/part${p.part}.webp">`;
   if (p.code) return `<div class="shot"><pre>${text(await readFile("src/excerpts/" + p.code, "utf8"))}</pre></div>`;
-  if (p.answer) return `<div class="shot said"><b>${codes(text(p.answer.ask))}</b><i>${codes(text(p.answer.answer))}</i>${p.from.map((id) => `<span><em>${id}</em> ${codes(text(p.sources[id]))}</span>`).join("")}</div>`;
+  if (p.answer) return `<div class="shot said"><b>${codes(text(p.answer.ask))}</b><i>${codes(text(p.answer.answer))}</i>${p.from.map((id) => `<span><em>${id}</em> ${codes(text(p.paths?.[id]?.join(" → ") ?? p.sources[id]))}</span>`).join("")}</div>`;
   const { photo, at = "0 0" } = typeof p === "string" ? { photo: `/shots/${p}.webp` } : p;
   return `<div class="shot"><img src="${pub}${photo}" style="object-position:${at}"></div>`;
 };
+// The card's font has no sign for "don't break here", so a code like C-41 and a word like e-mail are held together with a span
+const still = (t) => bare(t.replace(/[\p{Script=Latin}\d.–〜~\u2060-]*\u2060[\p{Script=Latin}\d.–〜~-]*/gu, '<span class="nb">$&</span>'));
 const size = (t) => (t.length > 22 ? 76 : t.length > 12 ? 84 : Math.max(...t.split(" ").map((w) => w.length)) > 9 ? 92 : 104);
 const html = async ([title, line, pic, lang = "en"]) => `<meta charset="utf-8"><style>
 @font-face{font-family:"Geist Mono";src:url("${pub}/type/geist-mono.woff2");font-weight:100 900}
@@ -168,7 +170,7 @@ try {
   };
   for (const [key, card] of chosen) {
     const file = join(work, key + ".html");
-    await writeFile(file, `<!doctype html><html lang="${card[3] ?? "en"}"><title>${key}</title>` + bare(await html(card)));
+    await writeFile(file, `<!doctype html><html lang="${card[3] ?? "en"}"><title>${key}</title>` + still(await html(card)));
     await send("Page.navigate", { url: "file://" + file }, sessionId);
     for (let tries = 0; !(await evaluate(`document.title === ${JSON.stringify(key)} && document.readyState === "complete"`).catch(() => false)); tries++) {
       if (tries > 300) throw new Error(key + " did not load.");

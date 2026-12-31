@@ -8,6 +8,20 @@ import type { Item, ScopeId, Section } from "./words.ts";
 export type Case = { title?: string; who?: string; ask: string; answer: string; note?: string };
 // The results of the example: right answers, and `slip`, the thing that must never happen
 type Table<Way extends string> = { caption: string; way: string; right: string; slip: string; ways: Record<Way, string> };
+// Right answers by kind of question, for three ways to answer
+type Grid<Way extends string, Kind extends string> = { caption: string; question: string; ways: Record<Way, string>; kinds: Record<Kind, string>; all: string; harder: string };
+// The links in the example as a picture and as a table, and the query that follows them. In `since` and `until`, % is the day.
+type LinkMap = {
+  title: string;
+  alt: string; // the picture in words
+  key: [affected: string, ended: string, unknown: string];
+  letters: string; // what the letters in the IDs stand for
+  table: [summary: string, link: string, meaning: string, days: string];
+  types: Record<"SUPPLIES" | "PART_OF" | "SOLD_UNDER", string>;
+  since: string;
+  until: string;
+  query: [summary: string, text: string];
+};
 // What someone said, one line a day. The days come from the example.
 type Log<Id extends string> = { caption: string; lines: Record<Id, [said: string, then: string]> };
 type Page<Part extends string, Name extends string, Source extends string> = {
@@ -24,7 +38,7 @@ type Page<Part extends string, Name extends string, Source extends string> = {
     title: string;
     intro: string;
     cases: Record<Name, Case>; // the first one is at the top of the page
-    sources: Record<Source, string>; // one line for each record an answer cites
+    sources: Record<Source, string>; // one line for each record an answer cites, unless its path says enough
     after: string;
   };
   steps: [Item, Item, Item];
@@ -38,5 +52,9 @@ export type MemoryWords = Page<"conversation" | "customer" | "company" | "voice"
   log: Log<"C-503" | "C-509" | "C-516">;
   table: Table<"shared" | "separate" | "dated">;
 };
+export type GraphWords = Page<"neo4j" | "graphrag" | "data", "notify" | "products" | "ended" | "closed" | "double" | "conflict", "C-41.7" | "A-42.1" | "C-43" | "M-60" | "P-36" | "P-39" | "L-03" | "L-04" | "S-22" | "C-44.3" | "X-44.1"> & {
+  map: LinkMap;
+  grid: Grid<"text" | "graph" | "both", "one document" | "several links" | "versions that differ" | "a link is missing" | "closed to this person" | "out of date">;
+};
 // Any of them
-export type FamilyWords = Page<string, string, string> & { table?: Table<string>; log?: Log<string> };
+export type FamilyWords = Page<string, string, string> & { table?: Table<string>; log?: Log<string>; map?: LinkMap; grid?: Grid<string, string> };

@@ -180,6 +180,10 @@ for (const lang of order) {
     for (const href of ["/projects/smriti/", "/projects/vani/", "/examples/memory/results.txt", rag, voice, own, automation]) needs(page("memory", lang), href);
     needs(voice, page("memory", lang) + "#voice");
   }
+  if (page("graph", lang)) {
+    for (const href of ["/projects/alphaaudit/", ...["results.txt", "rows.json", "graph.mjs", "graph.cypher", "graph.sql"].map((name) => "/examples/graph/" + name), rag, own, automation, apps]) needs(page("graph", lang), href);
+    needs(apps, page("graph", lang) + "#neo4j");
+  }
   needs(voice, "/projects/vani/");
   needs(voice, "https://github.com/byanujpatel/Sarvam-AI/tree/main/VANI-Project");
   needs(apps, "/projects/alphaaudit/");

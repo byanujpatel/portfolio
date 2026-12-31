@@ -1,0 +1,14 @@
+{
+  "about": "Eight harder questions, written after the first run to find where the rules break. The rules weren't changed for them.",
+  "frozen": "2026-12-31",
+  "cases": [
+    { "id": "X1", "who": "purchasing", "ask": "Which products are safe if S-12 stops delivering?", "expect": { "outcome": "answer", "list": ["M-40", "M-70"], "open": ["M-50", "M-80"] } },
+    { "id": "X2", "who": "purchasing", "ask": "S-12 and S-14 both stop. Which products are affected?", "expect": { "outcome": "answer", "list": ["M-20", "M-30", "M-60"], "open": ["M-50", "M-70", "M-80"] } },
+    { "id": "X3", "who": "purchasing", "ask": "Which parts does S-12 supply?", "expect": { "outcome": "answer", "list": ["P-31", "P-37"] } },
+    { "id": "X4", "who": "purchasing", "ask": "Which products depend on Vexholm?", "expect": { "outcome": "answer", "list": ["M-20", "M-30", "M-60"], "open": ["M-50", "M-80"] } },
+    { "id": "X5", "who": "purchasing", "ask": "Which products have the valve in them?", "expect": { "outcome": "answer", "list": ["M-20", "M-30"] } },
+    { "id": "X6", "who": "support", "ask": "Does C-41 or C-42 give us more time to tell the customer that a part is missing?", "expect": { "outcome": "answer", "says": ["C-42"] } },
+    { "id": "X7", "who": "purchasing", "ask": "S-12 stops delivering. Which customer do we have to call first?", "expect": { "outcome": "answer", "list": ["C-41"] } },
+    { "id": "X8", "who": "purchasing", "ask": "Which of our machines have something from S-13 in them?", "expect": { "outcome": "answer", "list": ["M-40"], "open": ["M-50", "M-80"] } }
+  ]
+}

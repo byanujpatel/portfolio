@@ -31,8 +31,9 @@ interface Props {
   cta: { heading: string; text: string };
 }
 const { lang = "en", page, title, description, heading, lede, serviceName, serviceType, blocks, faqs, cta } = Astro.props;
-// Someone who wants a phone agent often asks next whether it remembers the last call.
-const related = [...(Astro.props.related ?? []), ...(page === "voice" ? [{ label: familyWords("memory", lang).parts.voice.title, href: to(lang, "voice-memory") }] : [])];
+// Someone who wants a phone agent often asks next whether it remembers the last call. An app often starts from linked records.
+const next = { voice: [familyWords("memory", lang).parts.voice.title, to(lang, "voice-memory")], apps: [familyWords("graph", lang).parts.neo4j.title, to(lang, "neo4j")] };
+const related = [...(Astro.props.related ?? []), ...(page === "automation" ? [] : [{ label: next[page][0], href: next[page][1] }])];
 const { ui, hire, examples, retrieval, sampleAnswers, status, voiceExample } = words[lang];
 const note = lang === "en" ? "" : " (EN)";
 const path = pagePath(lang, page);

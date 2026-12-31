@@ -11,7 +11,7 @@ export type PageKey = "home" | "hire" | "voice" | "automation" | "apps" | Family
 
 // A family gets its page once its words, example and share pictures are ready in all ten languages.
 // Until then nothing can link to it: its topics lead to the section that covers them.
-export const published: Record<Family, boolean> = { rag: true, memory: true, graph: false, private: false };
+export const published: Record<Family, boolean> = { rag: true, memory: true, graph: true, private: false };
 const isLive = (key: PageKey) => published[key as Family] ?? true;
 const allKeys: PageKey[] = ["home", "hire", "voice", "automation", "apps", "rag", "memory", "graph", "private"];
 export const pageKeys = allKeys.filter(isLive);

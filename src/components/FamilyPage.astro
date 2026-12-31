@@ -3,8 +3,9 @@
 // and how a project goes. The words are in ../i18n/<family>/, the links and results in ../data/families.ts.
 import Base from "../layouts/Base.astro";
 import Answer from "./Answer.astro";
+import Links from "./Links.astro";
 import { readings } from "../data/articles";
-import { families, type Part } from "../data/families";
+import { families, type Data, type Part } from "../data/families";
 import { progress, workStatus } from "../data/hire";
 import { faqSchema, personId, plain, trail } from "../data/portfolio";
 import { dailyYou, findProject, projectPath } from "../data/projects";
@@ -17,8 +18,7 @@ interface Props { family: Written; lang?: Lang }
 const { family, lang = "en" } = Astro.props;
 const copy: FamilyWords = familyWords(family, lang);
 const { ui, hire, status, family: labels, sections } = words[lang];
-const { service, tools, parts, cases, table, folder, files, related } = families[family];
-const said = "log" in families[family] ? families.memory.log : [];
+const { service, tools, parts, cases, table = [], grid = [], map, log: said = [], folder, files, related }: Data = families[family];
 const note = lang === "en" ? "" : " (EN)";
 const path = pagePath(lang, family);
 const url = site.url + path;
@@ -69,7 +69,7 @@ const schema = {
           <a class="btn ghost" href="#example">{labels.see}</a>
         </div>
       </div>
-      <div class="answer"><Answer copy={copy.example.cases[top[0]]} from={top[1].from} sources={copy.example.sources} label={labels.sources} state={status.example} /></div>
+      <div class="answer"><Answer copy={copy.example.cases[top[0]]} from={top[1].from} paths={top[1].paths} sources={copy.example.sources} label={labels.sources} state={status.example} /></div>
     </div>
 
     <section class="sec w two" aria-labelledby="kinds">
@@ -82,7 +82,7 @@ const schema = {
               <h3>{title}</h3>
               <p class="asked"><q>{whole(ask)}</q></p>
               <p>{whole(text)}</p>
-              <p><b>{ui.limit}</b> {limit}</p>
+              <p><b>{ui.limit}</b> {whole(limit)}</p>
               {(own || more || work) && (
                 <div class="seealso shown">
                   {own && <span>{own}</span>}
@@ -114,15 +114,16 @@ const schema = {
             </ol>
           </div>
         )}
+        {copy.map && map && <Links copy={copy.map} {map} files={["graph.cypher", "graph.sql"].map((name) => ({ name: name + note, href: folder + name }))} {lang} />}
         <div class="faq cases">
-          {others.map(([name, { from }], i) => {
+          {others.map(([name, { from, paths }], i) => {
             const { title, who, ask } = copy.example.cases[name];
             return (
               <details open={i === 0}>
-                <summary>{title ?? whole(ask)}</summary>
+                <summary>{whole(title ?? ask)}</summary>
                 <div>
                   {!title && who && <p class="who">{who}</p>}
-                  <Answer copy={copy.example.cases[name]} {from} sources={copy.example.sources} label={labels.sources} question={Boolean(title)} />
+                  <Answer copy={copy.example.cases[name]} {from} {paths} sources={copy.example.sources} label={labels.sources} question={Boolean(title)} />
                 </div>
               </details>
             );
@@ -133,6 +134,13 @@ const schema = {
             <caption>{copy.table.caption}</caption>
             <thead><tr><th scope="col">{copy.table.way}</th><th scope="col">{copy.table.right}</th><th scope="col">{copy.table.slip}</th></tr></thead>
             <tbody>{table.map(({ way, right, slip }) => <tr><th scope="row">{copy.table!.ways[way]}</th><td>{right}</td><td>{slip}</td></tr>)}</tbody>
+          </table>
+        )}
+        {copy.grid && (
+          <table class="counts grid">
+            <caption>{copy.grid.caption}</caption>
+            <thead><tr><th scope="col">{copy.grid.question}</th>{Object.values(copy.grid.ways).map((way) => <th scope="col">{way}</th>)}</tr></thead>
+            <tbody>{grid.map(({ kind, right }) => <tr class:list={{ sum: kind === "all" }}><th scope="row">{kind === "all" ? copy.grid!.all : kind === "harder" ? copy.grid!.harder : copy.grid!.kinds[kind]}</th>{right.map((n) => <td>{n}</td>)}</tr>)}</tbody>
           </table>
         )}
         <p class="after">{copy.example.after}</p>

@@ -1,0 +1,74 @@
+---
+// The links of an example: a picture of what hangs on one supplier, the same links as a table, and the query that follows them.
+// The links come from the example's own results. Places are fixed by hand, so a record without a place stops the build.
+import { Code } from "astro:components";
+import type { Link } from "../data/families";
+import { whole, type Lang } from "../i18n";
+import type { FamilyWords } from "../i18n/family";
+import { dateIn } from "../i18n/ready";
+interface Props { copy: NonNullable<FamilyWords["map"]>; map: { today: string; start: string; links: Link[]; query: string }; files: { name: string; href: string }[]; lang: Lang }
+const { copy, map: { today, start, links, query }, files, lang } = Astro.props;
+
+const column = (n: number) => 29 + n * 58.4, rows = { supplier: 20, part: 112, unit: 196, product: 280, contract: 366 };
+const places: Record<string, [column: number, row: keyof typeof rows]> = {
+  "S-12": [1, "supplier"], "S-13": [3, "supplier"],
+  "P-31": [0, "part"], "P-37": [2, "part"], "P-34": [3, "part"], "P-36": [4, "part"], "P-39": [5, "part"], "P-33": [1, "unit"],
+  "M-20": [0, "product"], "M-30": [1, "product"], "M-60": [2, "product"], "M-40": [3, "product"], "M-50": [4, "product"], "M-80": [5, "product"],
+  "C-41": [0, "contract"], "C-42": [1, "contract"], "C-43": [2, "contract"], "C-44": [3, "contract"],
+};
+const at = (id: string) => {
+  if (!places[id]) throw new Error(`${id} has no place in the picture in src/components/Links.astro`);
+  return { x: column(places[id][0]), y: rows[places[id][1]] };
+};
+const ended = (link: Link) => Boolean(link.until && link.until < today);
+// Everything that can be reached from the supplier along links that still hold
+const hit = new Set([start]);
+for (const id of hit) for (const link of links) if (link.from === id && !ended(link)) hit.add(link.to);
+const ids = [...new Set(links.flatMap(({ from, to }) => [from, to]))];
+const lone = ids.filter((id) => id.startsWith("P-") && !links.some((link) => link.to === id));
+const line = (a: { x: number; y: number }, b: { x: number; y: number }) => `M${a.x} ${a.y + 15}L${b.x} ${b.y - 24}`;
+const kind = (link: Link) => (ended(link) ? "ended" : hit.has(link.from) ? "hit" : "other");
+const days = ({ since, until }: Link) => (until ? copy.until.replace("%", dateIn(lang, until)) : copy.since.replace("%", dateIn(lang, since)));
+---
+<div class="map">
+  <h3>{whole(copy.title)}</h3>
+  <figure>
+    <svg viewBox="0 0 350 384" role="img" aria-label={copy.alt}>
+      <defs>
+        {["hit", "ended", "other"].map((name) => <marker id={"to-" + name} class={name} viewBox="0 0 8 8" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8Z" /></marker>)}
+      </defs>
+      {[...links].sort((a, b) => Number(kind(a) === "hit") - Number(kind(b) === "hit")).map((link) => <path class={"line " + kind(link)} d={line(at(link.from), at(link.to))} marker-end={`url(#to-${kind(link)})`} />)}
+      {lone.map((id) => <><path class="line other" d={line({ x: at(id).x, y: 62 }, at(id))} marker-end="url(#to-other)" /><text class="gap" x={at(id).x} y="68">?</text></>)}
+      {ids.map((id) => <g class:list={["node", { hit: hit.has(id), start: id === start }]}><rect x={at(id).x - 25} y={at(id).y - 15} width="50" height="30" rx="8" /><text x={at(id).x} y={at(id).y + 5}>{id}</text></g>)}
+    </svg>
+    <figcaption>
+      <ul class="key">
+        <li class="hit">{whole(copy.key[0])}</li>
+        <li class="ended">{copy.key[1]}</li>
+        <li class="gap">{copy.key[2]}</li>
+      </ul>
+      <p>{copy.letters}</p>
+    </figcaption>
+  </figure>
+  <div class="faq">
+    <details>
+      <summary>{copy.table[0]}</summary>
+      <div>
+        <table class="counts links">
+          <thead><tr>{copy.table.slice(1).map((name) => <th scope="col">{name}</th>)}</tr></thead>
+          <tbody>{links.map((link) => <tr><th scope="row"><span class="way">{whole(link.from)}{link.entered && ` (${whole(link.entered)})`} → {whole(link.to)}</span></th><td>{copy.types[link.type as keyof typeof copy.types]}</td><td>{days(link)}</td></tr>)}</tbody>
+        </table>
+      </div>
+    </details>
+    <details>
+      <summary>{copy.query[0]}</summary>
+      <div>
+        <p>{copy.query[1]}</p>
+        <div class="code">
+          <div class="bar">{files.map(({ name, href }) => <a {href} hreflang="en">{name}</a>)}</div>
+          <Code code={query} lang="cypher" theme="css-variables" />
+        </div>
+      </div>
+    </details>
+  </div>
+</div>
