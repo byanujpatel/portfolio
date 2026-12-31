@@ -553,6 +553,7 @@ html:not(.js) .partnote .keys { display: none; }
 .shelf .mark h3 { font-size: 18px; }
 .shelf .posts > li:first-child { padding-top: 18px; }
 .shelf .posts > li:last-child { padding-bottom: 8px; }
+.shelf ~ .after { margin-top: 28px; }
 .posts li:target { background: linear-gradient(#fff, #fff) no-repeat -16px 0 / calc(100% + 32px) 100%; box-shadow: -16px 0 #fff, 16px 0 #fff; }
 
 /* Android steps */

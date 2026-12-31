@@ -211,6 +211,14 @@ for (const [slug, ...hrefs] of [
 // Contact works from everywhere: the call, and an address that needs no provider
 for (const path of expected) for (const href of ["/go/call/", email]) needs(path, href);
 assert(read("/go/call/index.html").includes(call), "/go/call/ leads somewhere else");
+// Beside an article on another site there is always a way to hire him, and a service shows two articles at most
+for (const path of expected) {
+  const main = read(path + "index.html").match(/<main[\s\S]*<\/main>/)[0];
+  const away = new Set([...main.matchAll(/href="(https:\/\/byanujpatel\.(?:medium|substack)\.com\/[^"#?]+)"/g)].map((m) => m[1]));
+  if (!away.size) continue;
+  assert(/href="[^"]*(?:\/go\/call\/|\/freelance-ai-engineer\/)"/.test(main), path + " links to an article and has no way back to hiring");
+  if (!/^\/(?:guides\/|my-story\/)?$/.test(path)) assert(away.size <= 2, `${path} links to ${away.size} articles`);
+}
 // Nobody can only be reached by switching language. Somebody in the same language has to link here.
 const folder = (path) => path.match(/^\/([a-z]{2})\//)?.[1] ?? "en";
 const plain = (href) => href.split(/[?#]/)[0];
