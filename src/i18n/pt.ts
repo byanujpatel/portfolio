@@ -73,7 +73,9 @@ export const pt: Local = {
     team: "Trabalho privado em equipe",
     offer: "Serviço disponível, ainda sem projeto público",
     example: "Exemplo com dados inventados",
+    proposed: "Uma proposta, ainda não construída",
   },
+  family: { see: "Ver um exemplo", sources: "Fontes", results: "Todos os resultados em texto", data: "Os dados", code: "O código" },
   ui: {
     skip: "Ir para o conteúdo",
     home: "Início",

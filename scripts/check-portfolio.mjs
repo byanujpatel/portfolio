@@ -173,7 +173,9 @@ for (const lang of order) {
   }
   for (const own of [...families.values()].map((paths) => paths[order.indexOf(lang)])) if (own !== hire) needs(own, hire);
   needs(automation, "/projects/smriti/");
-  needs(page("rag", lang) ?? automation, "/projects/awaaz/#android");
+  needs(automation, "/projects/awaaz/#android");
+  // The pages about one service: the work behind them, the example to run again and the guide
+  if (page("rag", lang)) for (const href of ["/projects/smriti/", "/projects/alphaaudit/", "/guides/rag-evidence-and-retries/", "/examples/rag/results.txt", graph, memory, own, automation, apps]) needs(page("rag", lang), href);
   needs(voice, "/projects/vani/");
   needs(voice, "https://github.com/byanujpatel/Sarvam-AI/tree/main/VANI-Project");
   needs(apps, "/projects/alphaaudit/");

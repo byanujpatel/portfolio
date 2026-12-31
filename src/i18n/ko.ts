@@ -73,7 +73,9 @@ export const ko: Local = {
     team: "비공개 팀 작업",
     offer: "의뢰 가능, 공개 사례는 아직 없음",
     example: "가상 데이터로 만든 예시",
+    proposed: "설계안, 아직 만들지 않음",
   },
+  family: { see: "예시 보기", sources: "출처", results: "전체 결과(텍스트)", data: "데이터", code: "코드" },
   ui: {
     skip: "본문으로 이동",
     home: "홈",

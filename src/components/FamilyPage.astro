@@ -1,0 +1,149 @@
+---
+// One page about one service, in every language: what a buyer asks, which kind fits, an example anyone can run again,
+// and how a project goes. The words are in ../i18n/<family>/, the links and results in ../data/families.ts.
+import Base from "../layouts/Base.astro";
+import Answer from "./Answer.astro";
+import { readings } from "../data/articles";
+import { families, ragTotals, type Part } from "../data/families";
+import { progress, workStatus } from "../data/hire";
+import { faqSchema, personId, plain, trail } from "../data/portfolio";
+import { dailyYou, findProject, projectPath } from "../data/projects";
+import { go, guides, site } from "../data/site";
+import { about, headline, pagePath, to, whole, words, type Lang, type Topic } from "../i18n";
+import { familyWords, type FamilyWords, type Written } from "../i18n/families";
+import type { RagWords } from "../i18n/family";
+
+interface Props { family: Written; lang?: Lang }
+const { family, lang = "en" } = Astro.props;
+const copy: FamilyWords = familyWords(family, lang);
+const { ui, hire, status, family: labels, sections } = words[lang];
+const { service, tools, parts, cases, folder, files, related } = families[family];
+const note = lang === "en" ? "" : " (EN)";
+const path = pagePath(lang, family);
+const url = site.url + path;
+const out = { target: "_blank", rel: "noopener" };
+const [top, ...others] = Object.entries(cases);
+const table = family === "rag" ? (copy as FamilyWords & Pick<RagWords, "table">).table : undefined;
+
+// The parts of the page. A part links to its own page, to the work that shows it, or to the hiring page.
+const kinds = Object.entries(parts as Record<string, Part>).map(([id, { topic, project, job, status: own }]) => ({
+  id,
+  ...copy.parts[id],
+  more: topic && { label: copy.parts[id].title, href: to(lang, topic) },
+  work: project
+    ? { label: (project === dailyYou.slug ? dailyYou : findProject(project)).name + note, href: projectPath(project), english: true, status: status[progress[project]] }
+    : job && { label: hire.jobs[job][0], href: pagePath(lang, "hire") + "#work", english: false, status: status[workStatus(job)] },
+  own: own && status[own],
+}));
+const labelOf = (topic: Topic) => (topic === "hire" ? hire.name : topic === "private-ai" ? sections["private-ai"].title : hire.offers[topic as "automation"][0]);
+const schema = {
+  "@graph": [
+    { "@type": "WebPage", "@id": `${url}#webpage`, url, name: copy.title, description: copy.description, inLanguage: about[lang].html, isPartOf: { "@id": `${site.url}/#website` }, about: { "@id": `${url}#service` }, author: personId },
+    {
+      "@type": "Service",
+      "@id": `${url}#service`,
+      name: copy.name,
+      serviceType: service,
+      description: copy.description,
+      url,
+      provider: personId,
+      hasOfferCatalog: { "@type": "OfferCatalog", name: copy.kinds, itemListElement: kinds.map(({ id, title, text }) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: title, description: text, url: `${url}#${id}` } })) },
+      areaServed: "Worldwide",
+      availableChannel: { "@type": "ServiceChannel", serviceUrl: site.bookingUrl, name: "15-minute intro call", availableLanguage: "en" },
+    },
+    faqSchema(copy.faqs.map(([q, html]) => ({ q, a: plain(html) }))),
+    trail([[ui.home, pagePath(lang, "home")], [copy.name, path]]),
+  ],
+};
+---
+<Base title={copy.title} description={copy.description} {path} {schema} {lang} page={family} end={{ heading: copy.end[0], text: copy.end[1] }}>
+  <article>
+    <div class="w head long split">
+      <div>
+        <h1 set:html={headline(copy.h1)} />
+        <p class="say">{copy.lede}</p>
+        <div class="act">
+          <a class="btn sig" href={go("call")} {...out}>{ui.book}</a>
+          <a class="btn ghost" href="#example">{labels.see}</a>
+        </div>
+      </div>
+      <div class="answer"><Answer copy={copy.example.cases[top[0]]} from={top[1].from} sources={copy.example.sources} label={labels.sources} state={status.example} /></div>
+    </div>
+
+    <section class="sec w two" aria-labelledby="kinds">
+      <h2 id="kinds">{copy.kinds}</h2>
+      <div>
+        <p class="intro"><q>{copy.ask}</q><br />{copy.reply}</p>
+        <div class="use-cases">
+          {kinds.map(({ id, title, ask, text, limit, more, work, own }) => (
+            <div class="example" id={id}>
+              <h3>{title}</h3>
+              <p class="asked"><q>{whole(ask)}</q></p>
+              <p>{whole(text)}</p>
+              <p><b>{ui.limit}</b> {limit}</p>
+              <div class="seealso shown">
+                {own && <span>{own}</span>}
+                {more && <a class="t" href={more.href}>{more.label} →</a>}
+                {work && <><a class="t" href={work.href} hreflang={work.english ? "en" : undefined}>{work.label} →</a> <span>{work.status}</span></>}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="sec w two" id="example">
+      <h2>{copy.example.title}</h2>
+      <div>
+        <p class="intro">{copy.example.intro}</p>
+        <div class="faq cases">
+          {others.map(([name, got], i) => (
+            <details open={i === 0}>
+              <summary>{whole(copy.example.cases[name].ask)}</summary>
+              <div>
+                {copy.example.cases[name].who && <p class="who">{copy.example.cases[name].who}</p>}
+                <Answer copy={copy.example.cases[name]} from={got.from} sources={copy.example.sources} label={labels.sources} question={false} />
+              </div>
+            </details>
+          ))}
+        </div>
+        {table && (
+          <table class="counts">
+            <caption>{table.caption}</caption>
+            <thead><tr><th scope="col">{table.way}</th><th scope="col">{table.right}</th><th scope="col">{table.cameUp}</th></tr></thead>
+            <tbody>{(["plain", "filtered", "routed"] as const).map((way) => <tr><th scope="row">{table.ways[way]}</th><td>{ragTotals[way].right}</td><td>{ragTotals[way].cameUp}</td></tr>)}</tbody>
+          </table>
+        )}
+        <p class="after">{copy.example.after}</p>
+        <div class="seealso">
+          <a class="t" href={folder + "results.txt"} hreflang="en">{labels.results}{note}</a>
+          <a class="t" href={folder + files.data} hreflang="en">{labels.data}{note}</a>
+          <a class="t" href={folder + files.code} hreflang="en">{labels.code}{note}</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec w two" id="how">
+      <h2>{ui.how}</h2>
+      <div>
+        <ol class="setup">{copy.steps.map(([name, text]) => <li><strong>{name}</strong> {text}</li>)}</ol>
+        <div class="faq scope">{(["prototype", "production", "cost"] as const).map((id) => <details><summary>{hire.scope[id][0]}</summary><div>{copy.scope[id]}</div></details>)}</div>
+        <div class="chips"><span class="made">{ui.tools}</span>{tools.map((tool) => <span class="chip">{tool}</span>)}</div>
+      </div>
+    </section>
+
+    <section class="sec w two">
+      <h2>{ui.questions}</h2>
+      <div class="faq">{copy.faqs.map(([q, html]) => <details><summary>{q}</summary><div set:html={html} /></details>)}</div>
+    </section>
+
+    <nav class="sec w two" aria-labelledby="also">
+      <h2 id="also">{ui.related}</h2>
+      <div class="seealso">
+        {related.map((topic) => <a class="t" href={to(lang, topic)}>{labelOf(topic)}</a>)}
+        {guides.filter((g) => g.service === family).map((g) => <a class="t" href={`/guides/${g.slug}/`} hreflang="en">{g.title}{note}</a>)}
+        {readings(family === "rag" ? "rag" : "hire").map((a) => <a class="t" href={a.url} hreflang="en" {...out}>{a.platform}: {a.title}{note} ↗</a>)}
+      </div>
+    </nav>
+  </article>
+</Base>

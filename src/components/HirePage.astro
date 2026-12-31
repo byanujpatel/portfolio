@@ -3,7 +3,7 @@
 // The words are in ../i18n, the tools, links and years in ../data/hire.ts, both under the same names. English lives at /freelance-ai-engineer/.
 import Base from "../layouts/Base.astro";
 import Icon from "./Icon.astro";
-import { offerIds, offers, progress, proof, quote, sectionIds, sections, work, workIds, workStatus } from "../data/hire";
+import { offerIds, offers, proof, quote, sectionIds, sections, statusOf, work, workIds, workStatus } from "../data/hire";
 import { applications, rolePath, faqSchema, personId, plain, trail } from "../data/portfolio";
 import { dailyYou, findProject, projectPath } from "../data/projects";
 import { go, site } from "../data/site";
@@ -18,9 +18,10 @@ const note = lang === "en" ? "" : " (EN)";
 const cards = offerIds.map((id) => {
   const { tools, topic, project, job } = offers[id];
   const [name, text] = hire.offers[id];
-  const shown = project
-    ? { label: (project === dailyYou.slug ? dailyYou : findProject(project)).name + note, href: projectPath(project), status: status[progress[project]] }
-    : job ? { label: hire.jobs[job][0], href: "#work", status: status[workStatus(job)] } : { status: status.offer };
+  const shown = {
+    ...(project ? { label: (project === dailyYou.slug ? dailyYou : findProject(project)).name + note, href: projectPath(project) } : job && { label: hire.jobs[job][0], href: "#work" }),
+    status: status[statusOf(offers[id])],
+  };
   return { name, text, tools, shown, href: topic ? to(lang, topic) : "#roles" };
 });
 // Services that no offer above leads to

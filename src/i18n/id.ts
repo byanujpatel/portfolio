@@ -73,7 +73,9 @@ export const id: Local = {
     team: "Pekerjaan tim, tertutup",
     offer: "Layanan tersedia, belum ada proyek publik",
     example: "Contoh dengan data rekaan",
+    proposed: "Rancangan, belum dibuat",
   },
+  family: { see: "Lihat contohnya", sources: "Sumber", results: "Semua hasil dalam teks", data: "Datanya", code: "Kodenya" },
   ui: {
     skip: "Langsung ke isi",
     home: "Beranda",

@@ -17,7 +17,7 @@ export type ScopeId = "prototype" | "production" | "cost";
 export type PartId = "microphone" | "livekit" | "silero" | "saaras" | "sarvam" | "bulbul"; // the ids in ../data/parts.ts
 export type DailyId = "vani" | "healthlabel" | "jan-aushadhi-sugam" | "smriti" | "avsar" | "awaaz"; // the slugs of `daily` in ../data/site.ts
 // How far something got. `offer` means he takes the work on and has no public project to show for it yet.
-export type Status = "demo" | "code" | "retired" | "live" | "team" | "offer" | "example";
+export type Status = "demo" | "code" | "retired" | "live" | "team" | "offer" | "example" | "proposed";
 
 export type Service = {
   name: string; // short name for links, menus and share pictures
@@ -38,6 +38,7 @@ export type Words = {
   voiceExample: Omit<Section, "ask">;
   retrieval: Record<"cited" | "unknown" | "restricted", Item>;
   status: Record<Status, string>;
+  family: Record<"see" | "sources" | "results" | "data" | "code", string>; // labels on the pages in ./family.ts
   ui: {
     skip: string;
     home: string;

@@ -10,6 +10,7 @@
     "astro": "ASTRO_TELEMETRY_DISABLED=1 astro",
     "serve": "node scripts/serve.mjs",
     "check:portfolio": "node scripts/check-portfolio.mjs",
+    "check:examples": "node scripts/check-examples.mjs",
     "check:posts": "node scripts/check-posts.mjs",
     "check:chat": "node scripts/check-chat.mjs",
     "check:journeys": "node scripts/check-journeys.mjs",

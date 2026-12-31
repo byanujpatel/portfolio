@@ -1,5 +1,6 @@
 // Everything on the site that isn't a project. Wording follows ../AGENT-CONTEXT.md.
 // Projects live in ./projects.ts.
+import type { Topic } from "../i18n/routes.ts";
 import { projects, dailyYou } from "./projects.ts";
 export { projects, dailyYou };
 
@@ -122,9 +123,24 @@ export type Guide = {
   updated: string; // YYYY-MM-DD
   minutes: number;
   topics: string[];
+  service: Topic; // the service it belongs to. Both link to each other
+  ask: string; // over the call button at the end
 };
 
 export const guides: Guide[] = [
+  {
+    slug: "rag-evidence-and-retries",
+    title: "RAG With Conflicting Sources: Evidence & Retries",
+    heading: "When RAG sources disagree: choosing evidence and retrying",
+    description:
+      "How a RAG system picks its sources, handles two that disagree, says when it found nothing, and retries with a limit. With code and a test you can run.",
+    published: "2026-12-31",
+    updated: "2026-12-31",
+    minutes: 6,
+    topics: ["RAG", "Conflicting sources", "Access rights", "Retries"],
+    service: "rag",
+    ask: "Want answers from your own documents?",
+  },
   {
     slug: "voice-ai-agents-indian-languages",
     title: "Voice AI Agents for Indian Languages: Hindi Guide",
@@ -135,6 +151,8 @@ export const guides: Guide[] = [
     updated: "2026-12-29",
     minutes: 8,
     topics: ["Voice AI", "Indian languages", "Sarvam AI", "LiveKit"],
+    service: "voice",
+    ask: "Building a voice agent?",
   },
   {
     slug: "voice-agent-turn-detection",
@@ -146,6 +164,8 @@ export const guides: Guide[] = [
     updated: "2026-12-29",
     minutes: 6,
     topics: ["Voice AI", "LiveKit", "Turn detection"],
+    service: "voice",
+    ask: "Building a voice agent?",
   },
 ];
 

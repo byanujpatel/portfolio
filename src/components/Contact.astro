@@ -3,6 +3,7 @@
 import { site, socials, go, services, dailyYou } from "../data/site";
 import { applications, rolePath } from "../data/portfolio";
 import { about, langs, locals, pagePath, words, type Lang, type PageKey } from "../i18n";
+import { familyWords, liveFamilies } from "../i18n/families";
 interface Props { end?: { heading: string; text: string }; lang: Lang; page?: PageKey }
 const { end = { heading: "Tell me what you’re building.", text: "Book 15 minutes to see if I can help. Nothing to build yet? Say hi anyway." }, lang, page } = Astro.props;
 const { ui, hire } = words[lang];
@@ -10,7 +11,9 @@ const out = { target: "_blank", rel: "noopener" };
 // Pages that exist only in English say so when the link is on a page in another language.
 const english = lang === "en" ? {} : { hreflang: "en" };
 const note = lang === "en" ? "" : " (EN)";
-const local = lang === "en" ? [] : (["voice", "automation", "apps"] as const).map((key) => [locals[lang][key].name, pagePath(lang, key)]);
+// The pages about one service each, once they are live
+const own = liveFamilies.map((key) => [familyWords(key, lang).name, pagePath(lang, key)]);
+const local = lang === "en" ? [] : [...(["voice", "automation", "apps"] as const).map((key) => [locals[lang][key].name, pagePath(lang, key)]), ...own];
 const roles = [[hire.name, pagePath(lang, "hire")], ...(lang === "en" ? applications.map((a) => [a.title, rolePath(a.slug)]) : local)];
 ---
 <footer class="end" id="contact">
@@ -34,7 +37,7 @@ const roles = [[hire.name, pagePath(lang, "hire")], ...(lang === "en" ? applicat
       <nav aria-label={ui.more}>
         <ul>
           <li><a href="/my-story/" {...english}>{ui.story}{note}</a></li>
-          {lang === "en" ? services.map((s) => <li><a href={`/${s.slug}/`}>{s.name}</a></li>) : (
+          {lang === "en" ? [...services.map((s) => [s.name, `/${s.slug}/`]), ...own].map(([label, href]) => <li><a href={href}>{label}</a></li>) : (
             <>
               <li><a href="/projects/" {...english}>{ui.projects}{note}</a></li>
               <li><a href="/guides/" {...english}>{ui.guides}{note}</a></li>

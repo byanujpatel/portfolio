@@ -1,17 +1,19 @@
 // Opens the last build in a headless browser and looks at it the way visitors do: npm run check:screens
 // Every page at five widths, then the harder cases on the pages that matter most: no JavaScript, no pictures,
 // reduced motion, a dark system theme and a keyboard only.
-// Pictures of a few pages:  npm run check:screens -- --photos <folder> /de/ /projects/vani/
+// A third of the pages, so three can run at the same time:  npm run check:screens -- 1/3
+// Pictures of a few pages:  npm run check:screens -- --photos <folder> /de/ /projects/vani/  (or 320,768 for other widths)
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { launch, share } from "./browser.mjs";
 import { serve } from "./serve.mjs";
 
 const args = process.argv.slice(2);
-const only = args.filter((a) => a.startsWith("/") && a !== args[args.indexOf("--photos") + 1]);
 const photos = args.includes("--photos") ? args[args.indexOf("--photos") + 1] : undefined;
+const only = args.filter((a) => a.startsWith("/") && a !== photos);
+const [part, parts] = args.find((a) => /^\d\/\d$/.test(a))?.split("/").map(Number) ?? [1, 1];
 const all = [...readFileSync("dist/client/sitemap-0.xml", "utf8").matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => new URL(url).pathname);
-const pages = only.length ? only : all;
+const pages = (only.length ? only : all).filter((_, i) => i % parts === part - 1);
 const widths = [320, 390, 768, 1024, 1440];
 const { address, close } = await serve();
 const browser = await launch();
@@ -67,7 +69,7 @@ const calm = () => document.fonts.ready.then(() => Promise.all([...document.imag
 
 if (photos) {
   mkdirSync(photos, { recursive: true });
-  await share(browser, pages.flatMap((path) => [390, 1440].map((width) => ({ path, width }))), async (tab, { path, width }) => {
+  await share(browser, pages.flatMap((path) => (args.find((a) => /^\d{3,4}(,\d{3,4})*$/.test(a))?.split(",").map(Number) ?? [390, 1440]).map((width) => ({ path, width }))), async (tab, { path, width }) => {
     await tab.size(width, width < 700 ? 844 : 900);
     await tab.run("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] });
     await tab.go(address + path);

@@ -7,7 +7,9 @@ import { existsSync } from "node:fs";
 import { mkdir, mkdtemp, readFile, rm, writeFile, copyFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { about, bare, localLangs, locals, shareName } from "../src/i18n/index.ts";
+import { families } from "../src/data/families.ts";
+import { familyWords, liveFamilies } from "../src/i18n/families.ts";
+import { about, bare, langs, localLangs, locals, shareName, whole as codes, words } from "../src/i18n/index.ts";
 
 const browser = [
   process.env.BROWSER_PATH,
@@ -24,7 +26,7 @@ const pub = "file://" + resolve("public");
 const part = (n) => ({ part: n });
 const code = (file) => ({ code: file });
 // title, line under it, picture. A picture is a screenshot in public/shots, one of Vani's six parts,
-// or an excerpt from the project's code.
+// an excerpt from the project's code, or an answer from an example with its sources.
 const cards = {
   home: ["I build voice agents and<br>automate workflows.", "", { row: true }],
   projects: ["Projects by stack", "Find the tool you use. The code is on GitHub.", { row: true }],
@@ -51,6 +53,10 @@ const cards = {
   "forward-deployed-engineer": ["Forward-Deployed Engineer", "Open to remote roles worldwide.", part(1)],
   "developer-advocate": ["Developer Advocate", "Open to remote roles worldwide.", part(5)],
 };
+{
+  const { cases, sources } = familyWords("rag", "en").example;
+  cards["rag-evidence-and-retries"] = ["When RAG sources disagree", "Choosing evidence and retrying.", { answer: cases.conflict, from: families.rag.cases.conflict.from, sources }];
+}
 // The five pages in every other language, with the words from src/i18n. "|" marks where a Japanese line may break,
 // and a word with a hyphen stays whole.
 const whole = (t) => t.replaceAll("|", "<wbr>").replace(/\S+-\S+/g, '<span class="nb">$&</span>');
@@ -64,6 +70,12 @@ for (const lang of localLangs) {
   add("automation", whole(automation.h1), quick, part(4));
   add("apps", whole(apps.h1), quick, part(1));
 }
+// The pages about one service each: the question at the top of the page, its answer and where it comes from
+for (const lang of langs)
+  for (const key of liveFamilies) {
+    const { h1, example } = familyWords(key, lang), [[name, { from }]] = Object.entries(families[key].cases);
+    cards[shareName(lang, key)] = [whole(h1), words[lang].ui.open, { answer: example.cases[name], from, sources: example.sources }, about[lang].html];
+  }
 
 const names = process.argv.slice(2);
 const chosen = Object.entries(cards).filter(([key]) => !names.length || names.some((n) => key.includes(n)));
@@ -73,6 +85,7 @@ const picture = async (p) => {
   if (p.row) return `<div class="row">${[0, 1, 2, 3, 4, 5].map((n) => `<img src="${pub}/art/part${n}.webp">`).join("")}</div>`;
   if (typeof p.part === "number") return `<img class="part" src="${pub}/art/part${p.part}.webp">`;
   if (p.code) return `<div class="shot"><pre>${text(await readFile("src/excerpts/" + p.code, "utf8"))}</pre></div>`;
+  if (p.answer) return `<div class="shot said"><b>${codes(text(p.answer.ask))}</b><i>${codes(text(p.answer.answer))}</i>${p.from.map((id) => `<span><em>${id}</em> ${codes(text(p.sources[id]))}</span>`).join("")}</div>`;
   const { photo, at = "0 0" } = typeof p === "string" ? { photo: `/shots/${p}.webp` } : p;
   return `<div class="shot"><img src="${pub}${photo}" style="object-position:${at}"></div>`;
 };
@@ -100,6 +113,14 @@ p{color:#535d76;letter-spacing:-.01em}
 .shot{position:absolute;left:660px;top:128px;width:640px;height:560px;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px #151d311f,0 24px 60px #1b254030}
 .shot img{height:100%;width:100%;object-fit:cover}
 pre{padding:34px 36px;font:500 21px/1.62 "Geist Mono";letter-spacing:-.02em;color:#151d31}
+.said{padding:44px 40px;font-size:26px;line-height:1.4;display:flex;flex-direction:column;gap:.85em}
+.said>*{max-width:460px}
+.said b{font-weight:600;font-size:1.3em;line-height:1.24;letter-spacing:-.025em}
+.said i{font-style:normal;padding-bottom:.85em;border-bottom:1px solid #151d311f}
+.said>span{font-size:.81em;color:#535d76}
+:lang(ko) .said{word-break:keep-all}
+:lang(ja) .said{word-break:auto-phrase}
+.said em{font:500 .9em "Geist Mono";color:#c4320c;margin-right:8px;white-space:nowrap}
 .wide{position:absolute;left:64px;right:0;top:142px}
 .wide h1{font-size:${title.includes("<br>") || lang !== "en" ? 80 : 118}px;margin-left:-5px;margin-right:64px}
 :lang(en) .wide h1{line-height:1.04;white-space:nowrap}
@@ -155,10 +176,11 @@ try {
     }
     const fonts = await evaluate(`Promise.all([document.fonts.load("600 40px Geist"), document.fonts.load("500 21px 'Geist Mono'"), ...[...document.images].map((i) => i.decode())]).then(() => document.fonts.check("600 40px Geist"))`);
     if (!fonts) throw new Error(key + ": the font did not load.");
-    // A long title gets smaller until it fits: beside the picture, or in two lines above the row of parts.
+    // A long title gets smaller until it fits: beside the picture, or in two lines above the row of parts. So does an answer.
     await evaluate(`(() => {
-      const h1 = document.querySelector("h1"), box = h1.parentElement;
-      const most = box.className === "wide" ? 196 : 500;
+      const h1 = document.querySelector("h1"), box = h1.parentElement, said = document.querySelector(".said");
+      for (let px = 26; said && px > 18 && said.lastElementChild.getBoundingClientRect().bottom > 600; px -= 0.5) said.style.fontSize = px + "px";
+      const most = box.className === "wide" ? 196 : said ? 450 : 500;
       for (let px = parseFloat(getComputedStyle(h1).fontSize); px > 40 && (h1.scrollWidth > h1.clientWidth + 1 || [...box.children].reduce((all, el) => all + el.offsetHeight, 0) > most); px -= 2) h1.style.fontSize = px - 2 + "px";
     })()`);
     const { data } = await send("Page.captureScreenshot", { format: "png" }, sessionId);

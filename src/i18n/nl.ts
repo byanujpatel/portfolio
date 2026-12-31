@@ -73,7 +73,9 @@ export const nl: Local = {
     team: "Besloten teamwerk",
     offer: "Aanbod, nog geen openbaar project",
     example: "Voorbeeld met verzonnen gegevens",
+    proposed: "Een ontwerp, nog niet gebouwd",
   },
+  family: { see: "Bekijk een voorbeeld", sources: "Bronnen", results: "Alle resultaten als tekst", data: "De gegevens", code: "De code" },
   ui: {
     skip: "Naar de inhoud",
     home: "Home",

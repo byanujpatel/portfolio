@@ -75,7 +75,9 @@ export const en: Words = {
     team: "Private team work",
     offer: "An offer, no public project yet",
     example: "Example with invented data",
+    proposed: "A design, not built yet",
   },
+  family: { see: "See an example", sources: "Sources", results: "All results as text", data: "The data", code: "The code" },
   ui: {
     skip: "Skip to content",
     home: "Home",

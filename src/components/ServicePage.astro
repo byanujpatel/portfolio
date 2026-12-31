@@ -7,7 +7,7 @@ import Shot from "./Shot.astro";
 import { site, go } from "../data/site";
 import { faqSchema, personId, plain, trail } from "../data/portfolio";
 import { readings } from "../data/articles";
-import { progress, sectionIds, sections } from "../data/hire";
+import { sectionIds, sections, statusOf } from "../data/hire";
 import { dailyYou, findProject, projectPath } from "../data/projects";
 import { about, headline, pagePath, to, whole, words, type Lang } from "../i18n";
 
@@ -37,7 +37,7 @@ const path = pagePath(lang, page);
 const details = sectionIds.filter((id) => sections[id].page === page).map((id) => {
   const { topic, project } = sections[id];
   const more = to(lang, topic);
-  return { id, project, topic, copy: words[lang].sections[id], more: more.startsWith(path) ? undefined : more, status: status[project ? progress[project] : "offer"] };
+  return { id, project, topic, copy: words[lang].sections[id], more: more.startsWith(path) ? undefined : more, status: status[statusOf(sections[id])] };
 });
 const url = site.url + path;
 const sample = findProject({ automation: "smriti", voice: "vani", apps: "avsar" }[page]);

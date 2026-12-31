@@ -102,7 +102,7 @@ await share(browser, order, async (tab, lang) => {
   at("demo", JSON.stringify({ ...demo, ...after }), demo.open && demo.title && /^https:/.test(demo.source) && after.shut && after.back);
 
   if (lang === "en") {
-    for (const [from, to] of [["/guides/voice-ai-agents-indian-languages/", voice], ["/guides/voice-agent-turn-detection/", voice], ["/guides/", rag], ["/guides/", memory], ["/projects/smriti/", memory], ["/projects/awaaz/", own], ["/roles/developer-advocate/", hire]]) {
+    for (const [from, to] of [["/guides/voice-ai-agents-indian-languages/", voice], ["/guides/voice-agent-turn-detection/", voice], ["/guides/rag-evidence-and-retries/", rag], ["/guides/", rag], ["/guides/", memory], ["/projects/smriti/", memory], ["/projects/awaaz/", own], ["/roles/developer-advocate/", hire]]) {
       await tab.go(address + from);
       at(from, "no link to " + to, await click(to));
       at(from + " → " + to, "ended at " + (await place()), (await place()) === to);

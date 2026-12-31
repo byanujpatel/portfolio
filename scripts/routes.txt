@@ -64,11 +64,24 @@
 /ko/ai-agents-and-apps/
 /id/jasa-ai-agent/
 
+[rag] #documents #multi-source #multi-agent #graph #memory #example
+/rag-development/
+/de/rag-entwicklung/
+/fr/developpement-rag/
+/es/desarrollo-rag/
+/it/sviluppo-rag/
+/nl/rag-ontwikkeling/
+/pt/desenvolvimento-rag/
+/ja/rag-development/
+/ko/rag-development/
+/id/pengembangan-rag/
+
 [only in English]
 /my-story/
 /guides/ #articles
 /guides/voice-ai-agents-indian-languages/
 /guides/voice-agent-turn-detection/
+/guides/rag-evidence-and-retries/
 /projects/
 /projects/vani/ #how
 /projects/awaaz/ #how #android

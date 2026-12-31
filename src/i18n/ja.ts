@@ -73,7 +73,9 @@ export const ja: Local = {
     team: "非公開のチーム業務",
     offer: "対応可能、公開事例はまだなし",
     example: "架空データを使った例",
+    proposed: "設計案、まだ作っていません",
   },
+  family: { see: "例を見る", sources: "出典", results: "すべての結果（テキスト）", data: "データ", code: "コード" },
   ui: {
     skip: "本文へ移動",
     home: "ホーム",

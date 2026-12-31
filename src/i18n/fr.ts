@@ -73,7 +73,9 @@ export const fr: Local = {
     team: "Travail d’équipe privé",
     offer: "Proposé, sans projet public pour l’instant",
     example: "Exemple avec des données inventées",
+    proposed: "Une proposition, pas encore réalisée",
   },
+  family: { see: "Voir un exemple", sources: "Sources", results: "Tous les résultats en texte", data: "Les données", code: "Le code" },
   ui: {
     skip: "Aller au contenu",
     home: "Accueil",

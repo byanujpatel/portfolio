@@ -1,7 +1,9 @@
 // Ten languages. The words for each are in this folder, and the addresses are in ./routes.ts.
+// The pages about one service each (RAG, memory, graphs, private AI) keep theirs in a folder, read through ./families.ts.
 // The English home, voice, automation and apps pages keep their words in ../pages.
 // To change a page, change it in every language, then run npm run check:portfolio.
 import type { Local, Words } from "./words.ts";
+import { ready } from "./ready.ts";
 import { localLangs, type Lang, type LocalLang } from "./routes.ts";
 import { en } from "./en.ts";
 import { de } from "./de.ts";
@@ -17,19 +19,12 @@ import { id } from "./id.ts";
 // A language with a missing or misspelled line stops the build.
 const written: Record<LocalLang, Local> = { de, fr, es, it, nl, pt, ja, ko, id };
 
-// Keeps "95 %", "10 000", "2–3", "2 à 3" and the space before French punctuation on one line.
-function ready<T>(value: T): T {
-  if (typeof value === "string")
-    return value.replace(/ (?=[%:;!?»])|(?<=«) |(?<=\d) (?=\d{3})|(?<=\d) (?=[àao] \d)|(?<=\d [àao]) (?=\d)/g, "\u00a0").replace(/(?<=\d[–〜~])(?=\d)/g, "\u2060") as T;
-  if (Array.isArray(value)) return value.map((v) => ready(v)) as T;
-  return Object.fromEntries(Object.entries(value as object).map(([key, v]) => [key, ready(v)])) as T;
-}
 export const locals = Object.fromEntries(localLangs.map((lang) => [lang, ready(written[lang])])) as Record<LocalLang, Local>;
 export const words: Record<Lang, Words> = { en: ready(en), ...locals };
 export * from "./routes.ts";
 
 // Keeps a code such as S-12 on one line. Browsers may break a line after its hyphen.
-export const whole = (text: string) => text.replace(/([A-Z]{1,4}-)(?=\d)/g, "$1\u2060");
+export const whole = (text: string) => text.replace(/([A-Z]{1,4}-)(?=[A-Z]?\d)/g, "$1\u2060");
 
 // Titles, descriptions and schema leave out the invisible joiner in "2–3".
 export const bare = (text: string) => text.replaceAll("\u2060", "");

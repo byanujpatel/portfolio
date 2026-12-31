@@ -1,0 +1,18 @@
+{
+  "about": "Questions used while writing the rules in search.mjs. They don't count as a test.",
+  "cases": [
+    { "id": "P1", "who": "visitor", "ask": "How long does a refund take?", "expect": { "outcome": "answer", "says": ["10 days"], "from": ["POL-R2.2"] } },
+    { "id": "P2", "who": "visitor", "ask": "How long did a refund take in 2025?", "expect": { "outcome": "answer", "says": ["21 days"], "from": ["POL-R1.2"] } },
+    { "id": "P3", "who": "support", "ask": "When was O-1042 delivered?", "expect": { "outcome": "answer", "says": ["2 May 2026"], "from": ["O-1042"] } },
+    { "id": "P4", "who": "support", "ask": "Can O-1017 still be returned?", "expect": { "outcome": "answer", "says": ["No", "24 February 2026"], "from": ["O-1017", "POL-R1.1"] } },
+    { "id": "P5", "who": "support", "ask": "Is O-1042 under warranty?", "expect": { "outcome": "answer", "says": ["Yes", "2 May 2028"], "from": ["O-1042", "POL-W1.1"] } },
+    { "id": "P6", "who": "visitor", "ask": "What is the price of the M-40?", "expect": { "outcome": "answer", "says": ["489 euros"], "from": ["P-M40"] } },
+    { "id": "P7", "who": "support", "ask": "What price did K-12 get for the F-2?", "expect": { "outcome": "conflict", "says": ["18 euros", "15 euros"], "from": ["P-F2", "T-296"] } },
+    { "id": "P8", "who": "visitor", "ask": "When was O-1042 delivered?", "expect": { "outcome": "declined" } },
+    { "id": "P9", "who": "support", "ask": "What do we pay the supplier for the F-2?", "expect": { "outcome": "declined" } },
+    { "id": "P10", "who": "visitor", "ask": "Can I pay by invoice?", "expect": { "outcome": "declined" } },
+    { "id": "P11", "who": "K-12", "ask": "When was O-9999 delivered?", "expect": { "outcome": "declined" } },
+    { "id": "P12", "who": "support", "ask": "When will O-1060 arrive?", "expect": { "outcome": "answer", "says": ["21 May 2026", "25 May 2026"], "from": ["O-1060", "POL-S1.1"] } },
+    { "id": "P13", "who": "manager", "ask": "When does K-31 get a replacement machine for the fault in T-305?", "expect": { "outcome": "answer", "says": ["15 May 2026"], "from": ["T-305", "CON-7.1"] } }
+  ]
+}

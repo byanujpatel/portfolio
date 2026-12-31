@@ -1,0 +1,90 @@
+import type { RagWords } from "../family.ts";
+
+export const en: RagWords = {
+  name: "RAG development",
+  title: "Freelance RAG Developer: Multi-Source RAG | Anuj Patel",
+  description: "Hire a RAG developer for answers from your documents, tickets and databases, with the source shown and your access rules kept. First version in 2–3 days.",
+  h1: "Freelance RAG developer for your documents and data",
+  lede: "I build AI that answers from your contracts, tickets and databases. Every answer shows its source, and people only see what they may open.",
+  kinds: "Which kind of RAG do you need?",
+  ask: "Can my staff ask questions across contracts, tickets and a product database, see where the answer came from and stay within their access rights?",
+  reply: "Yes. The system picks the sources that can answer, checks what the person may open, then answers with the source next to it. When the sources disagree or say nothing, it tells you.",
+  parts: {
+    documents: {
+      title: "RAG for documents",
+      ask: "What does our returns policy say, and which version applies?",
+      text: "The answer quotes the clause that was in force on the day you ask about. In the example, customers have {30} days now (POL-R2.1) and had {14} in January 2026 (POL-R1.1).",
+      limit: "I built a company assistant at Infolanze that answers from private documents and cites its sources. It stays private, so the example uses invented records.",
+    },
+    "multi-source": {
+      title: "Multi-source RAG",
+      ask: "Can this order still go back, given the policy and what support promised?",
+      text: "One question can need an order, a policy and a ticket. Each source is looked up on its own, with its own access check. Some people call this multi-RAG.",
+      limit: "When a policy and a ticket disagree, you see both, and a person decides.",
+    },
+    "multi-agent": {
+      title: "Multi-agent RAG",
+      ask: "When do several agents pay off?",
+      text: "When a question splits into separate jobs. A planner picks the sources, one agent searches each of them, a reviewer checks every statement against its source, and a person settles what’s left.",
+      limit: "This is a design I’d propose. I haven’t built it as a product. Each agent adds model calls, time and cost, so I’d first compare it with a single search on the same questions. AlphaAudit shows parallel checks and retries in a fixed workflow.",
+    },
+    graph: {
+      title: "GraphRAG",
+      ask: "Which contracts does a change at this supplier affect?",
+      text: "The answer runs from the supplier to parts, products and contracts. A graph stores those links, and the search follows them.",
+      limit: "When one document holds the answer, plain search is enough.",
+    },
+    memory: {
+      title: "AI memory",
+      ask: "What did this customer tell us last time?",
+      text: "Documents are shared by everyone who may read them. Memory belongs to one person: what they said, and on which day.",
+      limit: "Memory needs its own rules for access, correction and deletion.",
+    },
+  },
+  example: {
+    title: "When sources disagree or say nothing",
+    intro: "An invented shop sells coffee machines. It has policies, contracts, orders, tickets and two notes that only managers may open. A short script gives the answers, without a language model, so you can run it and get the same result.",
+    cases: {
+      order: { who: "Support asks", ask: "Can order O-1042 still be returned?", answer: "Yes, until {2026-06-01}. It was delivered on {2026-05-02}, and unused items can go back within {30} days." },
+      conflict: { who: "Support asks", ask: "Can O-1048 still be returned?", answer: "The sources disagree. The policy allows returns until {2026-05-10}. A ticket promises {2026-06-09}. A person should decide." },
+      unknown: { who: "A visitor asks", ask: "Does the M-40 run on 110 volts?", answer: "I can’t find that in the records you can open.", note: "No record mentions the voltage, so there is no guess." },
+      closed: { who: "Support asks", ask: "What do we pay for the M-40?", answer: "I can’t find that in the records you can open.", note: "That price is in a note for managers. The reply sounds the same as for a missing record, so nobody learns that the note exists." },
+    },
+    sources: {
+      "O-1042": "Order, delivered on {2026-05-02}",
+      "POL-R2.1": "Returns policy, version 2: unused items within {30} days of delivery",
+      "O-1048": "Order, delivered on {2026-04-10}",
+      "T-301": "Ticket of {2026-04-28}: support promised {60} days",
+    },
+    after: "The questions were fixed before the first run. The third way still got {5} wrong: {3} used other words than the records, and {2} quoted a line that didn’t answer the question. In a real project, a search by meaning and a second check go after those, and new questions show whether it worked.",
+  },
+  table: {
+    caption: "The same {24} questions, searched in three ways",
+    way: "Search",
+    right: "Right answers",
+    cameUp: "A restricted record came up",
+    ways: { plain: "One index for everything", filtered: "One index with access rules", routed: "Sources chosen for each question" },
+  },
+  steps: [
+    ["A 15-minute call.", "Which documents, who asks, and what does a right answer look like?"],
+    ["Days 1–3.", "A working prototype on a few of your real documents."],
+    ["Then production.", "Tests on questions you already know the answer to, access rules, monitoring and a person for open cases."],
+  ],
+  scope: {
+    prototype: "One or two sources and a handful of real questions. Each answer shows its source, and you see where it fails.",
+    production: "Sign-in and access rights, updates when a document changes, tests on new questions and a log your team can read.",
+    cost: "How many documents there are and how messy, how many systems it connects, who may see what, and where it runs. Model and hosting fees are separate.",
+  },
+  faqs: [
+    ["Can I hire you as a freelance RAG developer?", "Yes. I’m Anuj Patel, a freelance AI engineer, and I take on RAG projects with teams anywhere. The first 15-minute call is free. You usually get a working prototype on your own documents in 2–3 days."],
+    ["What is RAG?", "RAG is short for retrieval-augmented generation. Before the AI answers, it searches your documents and reads the parts that match. It writes the answer from those parts, so you can open the source and check it."],
+    ["What’s the difference between multi-source and multi-agent RAG?", "Multi-source RAG searches several places for one question, such as files, a database and tickets. Multi-agent RAG splits the work between several AI agents, each with its own job. You can have either one without the other."],
+    ["How do you keep a RAG chatbot from making things up?", "It may only answer from the passages it found, and it shows which ones. If nothing matches, it says so. Before launch, we test it on questions you already know the answer to."],
+    ["How does it handle access rights?", "The check comes before the search, so a restricted document never reaches the model. People get the same reply for a restricted record and a missing one."],
+    ["Can it read scans, photos and tables?", "Yes. OCR turns them into text first. At 10x Impact Labs, I extracted structured data from scanned healthcare documents using OCR and language models. When a field is unclear, someone on your team checks it."],
+    ["Should we use RAG or fine-tuning?", "RAG when the facts change or you need to see the source. Fine-tuning when the model has to follow a style or a format. I compare both on the same questions before choosing."],
+    ["Can RAG run on our own servers?", "Yes. The documents, the search and the model can all stay on your hardware. My app Awaaz runs its models on a Mac in the local network."],
+    ["Our RAG system gives wrong answers. Can you fix it?", "Yes. Bring the questions it gets wrong. We check three things: did it find the right passage, did it use it, and do the documents say it at all? That shows what to change first."],
+  ],
+  end: ["Which documents should it read first?", "Book 15 minutes and bring one question your team keeps asking. I’ll tell you honestly whether RAG will help, and what you could be using in 2–3 days."],
+};

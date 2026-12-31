@@ -1,11 +1,11 @@
 {
   "/": {
     "on": "2026-12-31",
-    "print": "57da2c73fc6f"
+    "print": "33372b6a2961"
   },
   "/ai-automation/": {
     "on": "2026-12-31",
-    "print": "427bbc1f9797"
+    "print": "f96bc94b6a35"
   },
   "/ai-mvp-development/": {
     "on": "2026-12-31",
@@ -21,7 +21,7 @@
   },
   "/de/ki-automatisierung/": {
     "on": "2026-12-31",
-    "print": "e3ef46228f78"
+    "print": "f7cc5eef1d0f"
   },
   "/de/ki-freelancer/": {
     "on": "2026-12-31",
@@ -30,6 +30,10 @@
   "/de/ki-telefonassistent/": {
     "on": "2026-12-31",
     "print": "d40018b29c6c"
+  },
+  "/de/rag-entwicklung/": {
+    "on": "2026-12-31",
+    "print": "038218df2cc0"
   },
   "/es/": {
     "on": "2026-12-31",
@@ -45,11 +49,15 @@
   },
   "/es/automatizacion-con-ia/": {
     "on": "2026-12-31",
-    "print": "86a30b60c1fc"
+    "print": "075ca4690da6"
   },
   "/es/desarrollador-ia-freelance/": {
     "on": "2026-12-31",
     "print": "30673b2d9b17"
+  },
+  "/es/desarrollo-rag/": {
+    "on": "2026-12-31",
+    "print": "c98a9b09093c"
   },
   "/fr/": {
     "on": "2026-12-31",
@@ -65,7 +73,11 @@
   },
   "/fr/automatisation-ia/": {
     "on": "2026-12-31",
-    "print": "a7dfa3d5a0de"
+    "print": "671a61b52307"
+  },
+  "/fr/developpement-rag/": {
+    "on": "2026-12-31",
+    "print": "4a40c61c1a26"
   },
   "/fr/ingenieur-ia-freelance/": {
     "on": "2026-12-31",
@@ -77,15 +89,19 @@
   },
   "/guides/": {
     "on": "2026-12-31",
-    "print": "75e1aab5f835"
+    "print": "011051a863f8"
+  },
+  "/guides/rag-evidence-and-retries/": {
+    "on": "2026-12-31",
+    "print": "f21a8bdeacdc"
   },
   "/guides/voice-agent-turn-detection/": {
     "on": "2026-12-29",
-    "print": "e637b77ecf59"
+    "print": "0457a3a265a8"
   },
   "/guides/voice-ai-agents-indian-languages/": {
     "on": "2026-12-29",
-    "print": "cdd85d5220bb"
+    "print": "89f74c86e3d2"
   },
   "/id/": {
     "on": "2026-12-31",
@@ -105,7 +121,11 @@
   },
   "/id/otomatisasi-ai/": {
     "on": "2026-12-31",
-    "print": "dccfb7c958cb"
+    "print": "dc77def08976"
+  },
+  "/id/pengembangan-rag/": {
+    "on": "2026-12-31",
+    "print": "0fd7abd50a31"
   },
   "/it/": {
     "on": "2026-12-31",
@@ -125,7 +145,11 @@
   },
   "/it/automazione-ai/": {
     "on": "2026-12-31",
-    "print": "bcd8d0783630"
+    "print": "5df204777790"
+  },
+  "/it/sviluppo-rag/": {
+    "on": "2026-12-31",
+    "print": "74cc561fd157"
   },
   "/ja/": {
     "on": "2026-12-31",
@@ -137,7 +161,7 @@
   },
   "/ja/ai-automation/": {
     "on": "2026-12-31",
-    "print": "eccd2bf7ac89"
+    "print": "a347462e03ec"
   },
   "/ja/ai-phone-agent/": {
     "on": "2026-12-31",
@@ -146,6 +170,10 @@
   "/ja/freelance-ai-engineer/": {
     "on": "2026-12-31",
     "print": "b8a95ea1d29d"
+  },
+  "/ja/rag-development/": {
+    "on": "2026-12-31",
+    "print": "0658c3d7d641"
   },
   "/ko/": {
     "on": "2026-12-31",
@@ -157,7 +185,7 @@
   },
   "/ko/ai-automation/": {
     "on": "2026-12-31",
-    "print": "42a700bd9db3"
+    "print": "1c338a2d4b4b"
   },
   "/ko/ai-phone-agent/": {
     "on": "2026-12-31",
@@ -166,6 +194,10 @@
   "/ko/freelance-ai-engineer/": {
     "on": "2026-12-31",
     "print": "8c7de1389dc7"
+  },
+  "/ko/rag-development/": {
+    "on": "2026-12-31",
+    "print": "60363e291034"
   },
   "/my-story/": {
     "on": "2026-12-31",
@@ -181,7 +213,7 @@
   },
   "/nl/ai-automatisering/": {
     "on": "2026-12-31",
-    "print": "bbdb4a348226"
+    "print": "6ec162ec9e56"
   },
   "/nl/ai-telefoonassistent/": {
     "on": "2026-12-31",
@@ -190,6 +222,10 @@
   "/nl/freelance-ai-engineer/": {
     "on": "2026-12-31",
     "print": "314de3c7b4aa"
+  },
+  "/nl/rag-ontwikkeling/": {
+    "on": "2026-12-31",
+    "print": "b56825cd1e4f"
   },
   "/projects/": {
     "on": "2026-12-30",
@@ -253,11 +289,19 @@
   },
   "/pt/automacao-com-ia/": {
     "on": "2026-12-31",
-    "print": "df0af93c420d"
+    "print": "9a2d19773360"
+  },
+  "/pt/desenvolvimento-rag/": {
+    "on": "2026-12-31",
+    "print": "839bb3ed8563"
   },
   "/pt/engenheiro-de-ia-freelancer/": {
     "on": "2026-12-31",
     "print": "774a0ebcea6a"
+  },
+  "/rag-development/": {
+    "on": "2026-12-31",
+    "print": "81805c3b87f4"
   },
   "/roles/developer-advocate/": {
     "on": "2026-12-31",

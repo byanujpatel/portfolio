@@ -1,0 +1,13 @@
+---
+// One question from an example, its answer and the record behind each statement.
+import type { Case } from "../i18n/family";
+import { whole } from "../i18n";
+interface Props { copy: Case; from: string[]; sources: Record<string, string>; label: string; question?: boolean; state?: string }
+const { copy, from, sources, label, question = true, state } = Astro.props;
+---
+{question && copy.who && <p class="who">{copy.who}</p>}
+{question && <p class="q">{whole(copy.ask)}</p>}
+<p class="a">{whole(copy.answer)}</p>
+{from.length > 0 && <ul class="from" aria-label={label}>{from.map((id) => <li><span class="chip">{whole(id)}</span> {sources[id]}</li>)}</ul>}
+{copy.note && <p class="note">{copy.note}</p>}
+{state && <p class="state">{state}</p>}

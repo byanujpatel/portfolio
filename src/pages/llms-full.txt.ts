@@ -2,20 +2,43 @@
 import type { APIRoute } from "astro";
 import { articles } from "../data/articles";
 import { site, socials, client, daily, experience, faqs, journey, now, offClock, services, guides, dailyYou } from "../data/site";
-import { offerIds, offers, progress, proof, quote, sectionIds, sections, work, workIds, workStatus } from "../data/hire";
+import { offerIds, offers, progress, proof, quote, sectionIds, sections, statusOf, work, workIds, workStatus } from "../data/hire";
 import { findProject, plain, projects, projectPath, toolIndex } from "../data/projects";
 import { applications, plain as noLinks, rolePath } from "../data/portfolio";
+import { families } from "../data/families";
 import { about, bare, localLangs, locals, pageKeys, pagePath, to, words, type LocalLang, type PageKey } from "../i18n";
+import { familyWords, liveFamilies, type FamilyWords } from "../i18n/families";
 
 export const prerender = true;
 const page = (path: string) => site.url + path;
 const { hire, status } = words.en;
 const links: Record<string, string> = { picked: ` Video: ${proof.residency}`, finalist: ` Post: ${proof.hackathon}` };
 // The work behind a service, and how far it got
-const shows = (project?: string) =>
-  project ? `Shown by ${project === dailyYou.slug ? dailyYou.name : findProject(project).name} (${status[progress[project]]}): ${page(projectPath(project))}` : `${status.offer}.`;
+const shows = (item: Parameters<typeof statusOf>[0]) =>
+  item.project ? `Shown by ${item.project === dailyYou.slug ? dailyYou.name : findProject(item.project).name} (${status[progress[item.project]]}): ${page(projectPath(item.project))}` : `${status[statusOf(item)]}.`;
 
-const wordsOf = (lang: LocalLang, key: PageKey) => locals[lang][key as "home"];
+const wordsOf = (lang: LocalLang, key: PageKey) => {
+  const family = liveFamilies.find((name) => name === key);
+  return family ? familyWords(family, lang) : locals[lang][key as "home"];
+};
+// The pages about one service: what a buyer asks, the parts, the example with its answers, and the questions
+const inDepth = liveFamilies.map((key) => {
+  const copy: FamilyWords = familyWords(key, "en");
+  const { cases, folder } = families[key];
+  return `### ${copy.name}
+${copy.lede} Page: ${page(pagePath("en", key))}
+A buyer might ask: ${copy.ask}
+${copy.reply}
+
+${Object.values(copy.parts).map((part) => `- ${part.title}: ${part.text} Good to know: ${part.limit}`).join("\n")}
+
+Example. ${copy.example.intro}
+${Object.entries(cases).map(([name, got]) => { const { who, ask, answer, note } = copy.example.cases[name]; return `- ${who ? who + ": " : ""}“${ask}” ${answer}${got.from.length ? ` Sources: ${got.from.join(", ")}.` : ""}${note ? " " + note : ""}`; }).join("\n")}
+${copy.example.after}
+All results: ${page(folder + "results.txt")}
+
+${copy.faqs.map(([q, a]) => `Q: ${q}\nA: ${noLinks(a)}`).join("\n\n")}`;
+}).join("\n\n");
 
 export const GET: APIRoute = () => {
   const body = `# ${site.name}: ${site.role}
@@ -30,8 +53,8 @@ Freelance, contract or remote, worldwide. Hiring page: ${page(pagePath("en", "hi
 What he can be hired for, and tools he can work with:
 ${offerIds
   .map((id) => {
-    const { tools, topic, project, job } = offers[id];
-    return `- ${hire.offers[id].join(": ")} Tools: ${tools.join(", ")}. ${job ? `Shown by ${hire.jobs[job][0].toLowerCase()} (${status[workStatus(job)]}).` : shows(project)}${topic ? ` More: ${page(to("en", topic))}` : ""}`;
+    const { tools, topic, job } = offers[id];
+    return `- ${hire.offers[id].join(": ")} Tools: ${tools.join(", ")}. ${job ? `Shown by ${hire.jobs[job][0].toLowerCase()} (${status[workStatus(job)]}).` : shows(offers[id])}${topic ? ` More: ${page(to("en", topic))}` : ""}`;
   })
   .join("\n")}
 
@@ -92,9 +115,13 @@ ${services.map((s) => `- ${s.name}: ${s.text} ${page(`/${s.slug}/`)}`).join("\n"
 ${sectionIds
   .map((id) => {
     const { title, ask, text, limit } = words.en.sections[id];
-    return `### ${title}\nA buyer might ask: ${ask}\n${text}\nGood to know: ${limit}\n${shows(sections[id].project)}\nPage: ${page(to("en", sections[id].topic))}`;
+    return `### ${title}\nA buyer might ask: ${ask}\n${text}\nGood to know: ${limit}\n${shows(sections[id])}\nPage: ${page(to("en", sections[id].topic))}`;
   })
   .join("\n\n")}
+
+## Services in depth
+
+${inDepth}
 
 ## Guides he has written
 ${guides.map((g) => `- ${g.title} (updated ${g.updated}): ${g.description} ${page(`/guides/${g.slug}/`)}`).join("\n")}

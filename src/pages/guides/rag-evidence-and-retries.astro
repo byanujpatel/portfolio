@@ -1,0 +1,148 @@
+---
+// Facts checked 2026-12-31 against Anuj's public code (Smriti, AlphaAudit) and the example in public/examples/rag/,
+// whose numbers are read from its saved results.
+// Targets: "rag conflicting sources", "rag contradicting documents", "rag retry", "rag evidence selection".
+import { Code } from "astro:components";
+import GuideLayout, { type Faq } from "../../components/GuideLayout.astro";
+import { ragTotals as totals } from "../../data/families";
+import { to } from "../../i18n";
+const smriti = "https://github.com/byanujpatel/Smriti-Health-Companion/blob/main/smriti/";
+const audit = "https://github.com/byanujpatel/AlphaAudit/blob/main/backend/graph.py";
+
+const access = String.raw`const openTo = (who) => records.filter((record) => mayOpen(who, record));
+// …
+filtered: (ask, who) => ({ found: search(ask, openTo(who), 4) }),`;
+
+const steps = String.raw`Can O-1048 still be returned?  (asked by support)
+
+orders:           O-1048
+tickets about it: T-301
+policies:         POL-W1.1, POL-R2.3, POL-R1.1, POL-R2.1, POL-R2.4, POL-R1.2`;
+
+const version = String.raw`const inForce = (record, day) =>
+  (record.from ?? day) <= day && day <= (record.until ?? day);`;
+
+const compare = String.raw`const last = plusDays(delivered, rule.facts.return_days);
+// …
+const promised = promise && plusDays(delivered, promise.facts.return_days);
+
+if (promised && promised !== last)
+  return conflict(
+    ${"`The policy allows returns until ${say(last)}.`"},
+    ${"`A ticket promises ${say(promised)}.`"},
+    order, rule, promise,
+  );`;
+
+const threshold = String.raw`ACCEPT_THRESHOLD = 0.45
+MAYBE_THRESHOLD = 0.30
+# …
+status = "rejected"
+if score >= accept_threshold:
+    status = "accepted"
+elif score >= maybe_threshold:
+    status = "maybe"`;
+
+const routing = String.raw`def self_healing_routing(state: GraphState) -> str:
+    # Max retries boundary
+    for vec, count in state.retry_count.items():
+        if count >= 2:
+            # …
+            return "synthesis"
+
+    if "talent_blocked" in state.errors or "pricing_blocked" in state.errors:
+        return "healing"
+
+    return "synthesis"`;
+
+const faqs: Faq[] = [
+  {
+    q: "What should RAG do when two documents contradict each other?",
+    a: "Show both, each with its source and date. If a rule settles it, such as the newest version of a policy, apply the rule and name it. If no rule does, say that the sources disagree and hand the question to a person.",
+  },
+  {
+    q: "How does a RAG system know that it has no answer?",
+    a: "Give the search a lowest score and drop everything under it. If nothing is left, reply that there is no record. Then test that reply with questions your documents don’t answer.",
+  },
+  {
+    q: "How often should a RAG system retry?",
+    a: "Twice at most is a good start, and only when something changes between tries: other words, another source or a wider date range. The same search gives the same result. After the last try, say what is missing.",
+  },
+  {
+    q: "Does multi-source RAG need several agents?",
+    a: "No. A few rules can look up what the question names and search each source on its own. Several agents make sense when the work splits into separate jobs, and each one adds model calls, time and cost.",
+  },
+];
+
+const sources = [
+  { label: "The example: all 24 questions, answers, steps and misses", href: "/examples/rag/results.txt" },
+  { label: "The example: the three ways to search (search.mjs)", href: "/examples/rag/search.mjs" },
+  { label: "Smriti source code: scores and thresholds (smriti/retrieval.py)", href: smriti + "retrieval.py" },
+  { label: "Smriti source code: the prompts and the second try (smriti/clients/llm.py)", href: smriti + "clients/llm.py" },
+  { label: "AlphaAudit source code: the retry loop (backend/graph.py)", href: audit },
+];
+---
+
+<GuideLayout slug="rag-evidence-and-retries" faqs={faqs} sources={sources}>
+  <p>A customer wants to send back a coffee machine. The policy says the last day was 10 May. A support ticket promises 9 June. Today is 20 May.</p>
+  <p>A system that takes whichever text matches best will tell the customer one half of the story, with confidence. This guide covers the steps between the search and the answer: which records count, what to do when they disagree, when to say nothing, and when to try again.</p>
+  <p>The code comes from three places: a small <a href={to("en", "rag") + "#example"}>example shop with invented records</a> that you can run yourself, and two of my projects, <a href="/projects/smriti/">Smriti</a> and <a href="/projects/alphaaudit/">AlphaAudit</a>.</p>
+
+  <h2>Check access before you search</h2>
+  <p>If the check comes after the search, a restricted record has already been read. In the example, one index over everything brought up a record the person may not open for {totals.plain.cameUp} of 24 questions, and quoted one in {totals.plain.quoted} answers. With the check first, both numbers are {totals.filtered.cameUp}.</p>
+  <Code code={access} lang="js" theme="css-variables" />
+  <p>Give the same reply for a restricted record and a missing one. “You may not see that” already tells people that there’s something to see.</p>
+
+  <h2>Let the question pick the sources</h2>
+  <p>“Can O-1048 still be returned?” names an order. Look that order up by its number, get the tickets about it, then search the policies. These are the real steps:</p>
+  <Code code={steps} lang="text" theme="css-variables" />
+  <p>With one index and the four best matches, the same question brought up the ticket, the order and two policy clauses. The clause in force wasn’t among them, so there was no answer. On questions that need several sources, this way got {totals.routed["cross-source"]} of 6 right, and one index with access rules got {totals.filtered["cross-source"]}. That’s a small sample, so test it on your own questions.</p>
+
+  <h2>Keep the version that was in force</h2>
+  <p>The shop gave 14 days for returns until February 2026 and 30 days since March. Both clauses match the question equally well. Store when a rule starts and ends, and compare that with the day the question is about: the delivery date for a return, today for a general question.</p>
+  <Code code={version} lang="js" theme="css-variables" />
+
+  <h2>When two sources disagree, show both</h2>
+  <p>Don’t ask the model whether the texts agree. Pull out the values that should match and compare those. Here, that’s two dates:</p>
+  <Code code={compare} lang="js" theme="css-variables" />
+  <p>The answer then reads: “The sources disagree. The policy allows returns until 10 May 2026. A ticket promises 9 June 2026. A person should decide.” Each sentence has its record next to it.</p>
+  <p>Smriti does it differently. Its prompt says: “Prefer later entries when records conflict.” That suits one person’s own notes, where the newer note usually replaces the older one. For a policy and a promise, it would hide the problem.</p>
+
+  <h2>Know when there isn’t enough</h2>
+  <p>A search for the closest match always returns something, even when nothing fits. So decide what’s good enough to use. Smriti scores each note it finds. From 0.45 up, a note is used. From 0.30, it’s a “maybe”: it’s listed for debugging and stays out of the answer.</p>
+  <Code code={threshold} lang="python" theme="css-variables" />
+  <p>If nothing is left, the prompt tells the model what to say: “I don’t have a record of that.”</p>
+  <p>AlphaAudit shows what happens without that way out. Its prompt asks for exactly three claims from search results about a company’s filing, and lets the model write a typical one when there are none. That kept a hackathon demo going. For real work, every step has to be able to come back empty.</p>
+
+  <h2>Retry with something new, and count</h2>
+  <p>AlphaAudit checks open jobs, store prices and shipping news side by side. If a site blocks a page, a repair step switches the region and sends the checks round again, twice at most:</p>
+  <Code code={routing} lang="python" theme="css-variables" />
+  <p>The count keeps it from going in circles. Two things still to improve:</p>
+  <ul>
+    <li><strong>Repeat only what failed.</strong> The repair step sends all three checks round again, also the ones that had already worked.</li>
+    <li><strong>Count every kind of failure.</strong> Only a blocked page starts a second try. A check that stops with an error doesn’t start one.</li>
+  </ul>
+  <p>For a document search, the same rule holds: change something between tries. Smriti adds Hindi and English words with the same meaning before it searches, so “chakkar” also finds “dizzy”. You can also try another source or a wider date range. After the last try, say what’s missing.</p>
+  <p>Retries help with the model’s output too. When Smriti’s model returns broken JSON, it gets one more try, with the error message in the prompt. If that fails too, the note is kept word for word, so nothing is lost.</p>
+
+  <h2>Fix the questions before you test</h2>
+  <p>The example has 24 questions, fixed before the first run: direct facts, questions across sources, conflicts and gaps, and questions people may not ask. The same reader answered all of them after three kinds of search:</p>
+  <ul>
+    <li><strong>One index for everything:</strong> {totals.plain.right} of 24 right.</li>
+    <li><strong>One index with access rules:</strong> {totals.filtered.right} of 24 right.</li>
+    <li><strong>Sources chosen for each question:</strong> {totals.routed.right} of 24 right.</li>
+  </ul>
+  <p>The five misses say more than the score. Three used other words than the records, like “send back” for “return”. Two quoted a line that was about the right order and didn’t answer the question. A search by meaning goes after the first kind, and a check of the passage against the question goes after the second. <a href="/examples/rag/results.txt">All 24 answers with their steps</a> are public.</p>
+  <p>There’s no language model in this example, so it says nothing about how well a model writes. That needs its own test.</p>
+
+  <h2>A checklist</h2>
+  <ul>
+    <li>Access is checked before the search, and a refusal sounds like a gap.</li>
+    <li>IDs in the question are looked up, and only then comes the search.</li>
+    <li>Every rule knows when it starts and ends.</li>
+    <li>Values that should agree are compared in code.</li>
+    <li>Every step may come back empty.</li>
+    <li>A retry changes something, and there’s a limit.</li>
+    <li>The test questions were written before the first run.</li>
+  </ul>
+  <p>Want this on your own documents? <a href={to("en", "rag")}>Here’s how I build RAG systems</a>.</p>
+</GuideLayout>
