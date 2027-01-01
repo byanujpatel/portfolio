@@ -209,6 +209,14 @@ export const POST: APIRoute = async ({ request }) => {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 10000);
 
+  // Why an answer came from the backup. Never the question, the key or the provider’s own text.
+  const started = Date.now();
+  let status: number | undefined, retryAfter: string | undefined;
+  const backup = (reason: "refused" | "empty" | "timeout" | "error") => {
+    console.error("chat fallback", JSON.stringify({ reason, status, retryAfter, ms: Date.now() - started }));
+    return Response.json({ answer: fallbackAnswer(trimmed, lang), mode: "fallback" });
+  };
+
   try {
     const send = () => fetch("https://api.groq.com/openai/v1/chat/completions", {
       method: "POST",
@@ -261,18 +269,15 @@ ${knowledge(trimmed, lang)}`,
       await new Promise((ok) => setTimeout(ok, pause * 1000 + 300));
       res = await send();
     }
-    if (!res.ok) {
-      console.error("Groq answered", res.status, (await res.text()).slice(0, 300));
-      return Response.json({ answer: fallbackAnswer(trimmed, lang), mode: "fallback" });
-    }
+    status = res.status;
+    retryAfter = res.headers.get("retry-after") ?? undefined;
+    if (!res.ok) return backup("refused");
     const data = await res.json();
     const answer = data?.choices?.[0]?.message?.content?.trim();
-    return Response.json({
-      answer: answer ? checkAttribution(answer, trimmed, lang) : fallbackAnswer(trimmed, lang),
-      mode: answer ? "live" : "fallback",
-    });
+    if (!answer) return backup("empty");
+    return Response.json({ answer: checkAttribution(answer, trimmed, lang), mode: "live" });
   } catch {
-    return Response.json({ answer: fallbackAnswer(trimmed, lang), mode: "fallback" });
+    return backup(controller.signal.aborted ? "timeout" : "error");
   } finally {
     clearTimeout(timeout);
   }
